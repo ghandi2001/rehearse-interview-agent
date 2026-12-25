@@ -1,3 +1,8 @@
+import { questionById } from './agent/questionBank'
+import { technicalFeedback } from './agent/technicalFeedback'
+import { resolveRole } from './agent/roleDetector'
+import { fa } from '@/i18n/fa'
+import sources from './data/sources.json'
 import {
   ArrowRight,
   ArrowDownToLine,
@@ -22,7 +27,34 @@ import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from '@/
 import { sessionText as t } from '@/i18n/fa'
 import { faNumber as n } from '@/lib/persian'
 
-function tip(turn: Turn) {
+function tip(turn: Turn, turns: Turn[]) {
+  if (turn.questionId) {
+    const q = questionById(turn.questionId)!
+    const combined = turns
+      .filter((t) => t.questionId === q.id && !t.skipped)
+      .map((t) => t.answer)
+      .join(' ')
+    const { found, missing } = technicalFeedback(q, combined)
+    const source =
+      q.source.dataset === 'landthelab'
+        ? sources.landthelab
+        : q.source.dataset === 'interviewforge'
+          ? sources.interviewforge
+          : null
+    return [
+      found.length && t.found + ' — ' + found.join('، '),
+      missing.length && t.missing + ' — ' + missing.join('، '),
+      t.reference + ' — ' + q.reference_answer_fa,
+      source
+        ? t.adaptation + ' ' + source.author + ' · ' + source.license + ' · ' + n(q.source.row!)
+        : t.original,
+      q.reported_frequency &&
+        t.reported + ' — ' + (q.reported_frequency === 'High' ? t.high : t.veryHigh),
+    ]
+      .filter(Boolean)
+      .join('\n')
+  }
+
   return t.tips[turn.skipped ? 'skipped' : interpret(turn.answer!)]
 }
 
@@ -30,13 +62,17 @@ export function Session({
   setup,
   answers,
   update,
+  retry,
   reset,
 }: {
   setup: Setup
   answers: string[]
   update: (a: string[]) => void
+  retry: (count: number) => void
   reset: () => void
 }) {
+  const technical = setup.mode === 'technical'
+  const role = useMemo(() => (technical ? resolveRole(setup) : undefined), [technical, setup])
   const [draft, setDraft] = useState('')
   const { turns, done } = useMemo(
     () => interview({ ...setup, language: 'fa' }, answers),
@@ -60,31 +96,34 @@ export function Session({
       <p dir="auto" className="mb-0! whitespace-pre-wrap text-neutral-300">
         {turn.skipped ? t.skipped : turn.answer}
       </p>
-      {done && (
+      {done && (!technical || !turn.followUp) && (
         <Alert role="note" className="bg-secondary">
           <Lightbulb />
-          <AlertTitle>{t.practiceTip}</AlertTitle>
-          <AlertDescription className="text-neutral-300">{tip(turn)}</AlertDescription>
+          <AlertTitle>{technical ? t.technicalTip : t.practiceTip}</AlertTitle>
+          <AlertDescription className="whitespace-pre-line leading-7 text-neutral-300">
+            {tip(turn, turns)}
+          </AlertDescription>
         </Alert>
       )}
     </section>
   ))
   if (done) {
     const total = turns.filter((turn) => !turn.skipped).length
-    const report = turns
-      .map(
-        (turn, i) =>
-          n(i + 1) +
-          '. ' +
-          turn.question +
-          '\n' +
-          (turn.skipped ? t.skipped : turn.answer) +
-          '\n' +
-          t.practiceTip +
-          ' — ' +
-          tip(turn),
-      )
-      .join('\n\n')
+    const report =
+      (technical ? t.disclaimer + '\n\n' : '') +
+      turns
+        .map(
+          (turn, i) =>
+            n(i + 1) +
+            '. ' +
+            turn.question +
+            '\n' +
+            (turn.skipped ? t.skipped : turn.answer) +
+            (technical && turn.followUp
+              ? ''
+              : '\n' + (technical ? t.technicalTip : t.practiceTip) + ' — ' + tip(turn, turns)),
+        )
+        .join('\n\n')
     return (
       <div className="mx-auto max-w-3xl pt-10">
         <Badge variant="outline" className="mb-3 gap-1.5 px-3 py-1">
@@ -95,6 +134,7 @@ export function Session({
         <p className="mt-2 text-base text-muted-foreground">
           به {n(total)} سؤال از {n(setup.length)} سؤال پاسخ دادید.
         </p>
+        {technical && <p className="mt-2 text-sm text-neutral-400">{t.disclaimer}</p>}
         {turns.length ? (
           <Card className="mt-7 gap-0 rounded-2xl sm:[--card-spacing:1.5rem]">
             <CardHeader className="flex items-center justify-between border-b border-white/10">
@@ -117,7 +157,7 @@ export function Session({
           <Button
             size="lg"
             onClick={() => {
-              update([])
+              retry(turns.filter((t) => !t.followUp).length)
               window.scrollTo(0, 0)
             }}
           >
@@ -152,13 +192,18 @@ export function Session({
               <bdi>{next.followUp ? t.follow : next.topic}</bdi>
             </Badge>
           </div>
+          {role && (
+            <p className="text-sm text-neutral-400">
+              {role.fa} · {fa.levels[setup.level ?? 'mid']}
+            </p>
+          )}
           <h1
             className="text-xl leading-[1.9] font-bold sm:text-2xl sm:leading-[1.85]"
             aria-live="polite"
           >
             {next.question}
           </h1>
-          {import.meta.env.VITE_COACH === 'true' && (
+          {(technical || import.meta.env.VITE_COACH === 'true') && (
             <Coach key={turns.length + next.question} turn={next} />
           )}
         </CardHeader>

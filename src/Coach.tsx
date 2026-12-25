@@ -1,3 +1,4 @@
+import { questionById } from './agent/questionBank'
 import { useState } from 'react'
 import { Lightbulb } from 'lucide-react'
 import type { Turn } from './agent'
@@ -12,6 +13,10 @@ export function Coach({ turn }: { turn: Turn }) {
   async function showHint() {
     if (hint) {
       setHint('')
+      return
+    }
+    if (turn.questionId) {
+      setHint(questionById(turn.questionId)!.hint_fa)
       return
     }
     setPending(true)

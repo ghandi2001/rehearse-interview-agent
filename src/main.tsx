@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client'
 import { ChartNoAxesColumn, MessagesSquare, CircleHelp } from 'lucide-react'
 import '@fontsource-variable/vazirmatn'
 import './styles.css'
+import type { Setup } from './agent'
 import { SetupPage } from './Setup'
 import { Session } from './Interview'
 import { Evaluations } from './Evaluations'
@@ -21,7 +22,7 @@ import { fa } from '@/i18n/fa'
 
 function App() {
   const [page, setPage] = useState('practice')
-  const [setup, setSetup] = useState({ job: '', resume: '', length: 6 })
+  const [setup, setSetup] = useState<Setup>({ job: '', resume: '', length: 6 })
   const [answers, setAnswers] = useState<string[] | null>(null)
   return (
     <DirectionProvider dir="rtl">
@@ -71,7 +72,8 @@ function App() {
                 ))}
                 {import.meta.env.VITE_COACH === 'true' && (
                   <p className="text-sm leading-7 text-muted-foreground">
-                    برای دریافت راهنما، فقط ویژگی‌های عددی موضوع و نوع سؤال به سرویس محلی فرستاده می‌شود.
+                    برای دریافت راهنمای تجربهٔ شغلی، فقط ویژگی‌های عددی موضوع و نوع سؤال به سرویس محلی
+                    فرستاده می‌شود.
                   </p>
                 )}
               </DialogContent>
@@ -83,7 +85,7 @@ function App() {
             {answers === null ? (
               <SetupPage
                 setup={setup}
-                change={(s) => setSetup((old) => ({ ...old, ...s }))}
+                change={(s) => setSetup((old) => ({ ...old, ...s, offset: 0 }))}
                 start={() => {
                   setAnswers([])
                   window.scrollTo(0, 0)
@@ -94,6 +96,11 @@ function App() {
                 setup={setup}
                 answers={answers}
                 update={setAnswers}
+                retry={(count) => {
+                  if (setup.mode === 'technical')
+                    setSetup((old) => ({ ...old, offset: (old.offset ?? 0) + count }))
+                  setAnswers([])
+                }}
                 reset={() => {
                   setAnswers(null)
                   window.scrollTo(0, 0)

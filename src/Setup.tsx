@@ -1,4 +1,6 @@
-import { useRef, useState } from 'react'
+import { resolveRole, roles } from './agent/roleDetector'
+import { Select, SelectTrigger, SelectValue, SelectContent, SelectItem } from '@/components/ui/select'
+import { useRef, useState, useMemo } from 'react'
 import {
   ArrowLeft,
   BriefcaseBusiness,
@@ -33,6 +35,8 @@ export function SetupPage({
   change: (s: Partial<Setup>) => void
   start: () => void
 }) {
+  const technical = setup.mode === 'technical'
+  const role = useMemo(() => (technical ? resolveRole(setup) : undefined), [technical, setup])
   const job = useRef<HTMLInputElement>(null),
     resume = useRef<HTMLInputElement>(null)
   const refs = { job, resume }
@@ -70,7 +74,7 @@ export function SetupPage({
         <div>
           <h1 className="text-3xl leading-relaxed font-extrabold sm:text-[2.4rem]">{fa.title}</h1>
           <p className="mt-2 max-w-lg text-balance text-sm leading-7 text-neutral-400 sm:text-base sm:leading-8">
-            {fa.subtitle}
+            {technical ? fa.technicalIntro : fa.subtitle}
           </p>
         </div>
         <div
@@ -111,11 +115,105 @@ export function SetupPage({
           {sample ? fa.undo : fa.example}
         </Button>
       </div>
+      <div className="mb-5 flex flex-wrap items-end gap-4">
+        <div className="grid w-full gap-2 sm:w-auto">
+          <Label id="mode-label">{fa.mode}</Label>
+          <ToggleGroup
+            type="single"
+            dir="rtl"
+            aria-labelledby="mode-label"
+            spacing={1}
+            className="w-full rounded-xl bg-card p-1 ring-1 ring-white/10"
+            value={setup.mode ?? 'practice'}
+            onValueChange={(v) => {
+              if (v === 'technical' || v === 'practice') {
+                change({ mode: v })
+                setValidate(false)
+              }
+            }}
+          >
+            {(['practice', 'technical'] as const).map((v) => (
+              <ToggleGroupItem
+                key={v}
+                value={v}
+                className="h-9 flex-1 rounded-lg px-5 text-neutral-400 data-[state=on]:bg-neutral-700 data-[state=on]:text-white"
+              >
+                {v === 'practice' ? fa.experience : fa.technical}
+              </ToggleGroupItem>
+            ))}
+          </ToggleGroup>
+        </div>
+        {technical && (
+          <>
+            <div className="grid min-w-0 grow gap-2">
+              <Label htmlFor="role">{fa.role}</Label>
+              <Select
+                dir="rtl"
+                value={setup.role ?? 'auto'}
+                onValueChange={(v) => change({ role: v === 'auto' ? undefined : v })}
+              >
+                <SelectTrigger
+                  id="role"
+                  aria-label={fa.role}
+                  aria-invalid={validate && !role}
+                  className="w-full rounded-xl data-[size=default]:h-11"
+                >
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent dir="rtl" position="popper" className="max-h-72">
+                  <SelectItem value="auto">{fa.auto}</SelectItem>
+                  {roles.map((item) => (
+                    <SelectItem key={item.id} value={item.id}>
+                      {item.fa}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
+            <div className="grid grow gap-2">
+              <Label htmlFor="level">{fa.level}</Label>
+              <Select
+                dir="rtl"
+                value={setup.level ?? 'mid'}
+                onValueChange={(v) => change({ level: v as Setup['level'] })}
+              >
+                <SelectTrigger
+                  id="level"
+                  aria-label={fa.level}
+                  className="w-full rounded-xl data-[size=default]:h-11"
+                >
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent dir="rtl" position="popper">
+                  {Object.entries(fa.levels).map(([v, label]) => (
+                    <SelectItem key={v} value={v}>
+                      {label}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
+            <p className="w-full text-sm leading-7 text-neutral-400" aria-live="polite">
+              {role && !setup.role && (
+                <strong className="me-3 text-neutral-100">
+                  {fa.detected} — {role.fa}
+                </strong>
+              )}
+              {fa.optional}
+            </p>
+            {validate && !role && (
+              <Alert variant="destructive">
+                <AlertDescription>{fa.missingRole}</AlertDescription>
+              </Alert>
+            )}
+          </>
+        )}
+      </div>
       <div className="grid gap-5 md:grid-cols-2">
         {(['job', 'resume'] as const).map((field) => {
           const Icon = field === 'job' ? BriefcaseBusiness : FileText
           const value = setup[field],
-            error = errors[field] || (validate && !value.trim() ? fa.required[field] : '')
+            error = errors[field] || (validate && !technical && !value.trim() ? fa.required[field] : '')
           return (
             <Card
               key={field}
@@ -153,8 +251,11 @@ export function SetupPage({
               <CardContent>
                 <Textarea
                   id={field}
-                  dir={value ? "auto" : "rtl"}
-                  className="h-36 resize-none rounded-xl border-white/10 p-4 leading-7 placeholder:text-neutral-400 md:h-[clamp(10rem,22vh,16rem)] dark:bg-neutral-800"
+                  dir={value ? 'auto' : 'rtl'}
+                  className={
+                    'resize-none rounded-xl border-white/10 p-4 leading-7 placeholder:text-neutral-400 dark:bg-neutral-800 ' +
+                    (technical ? 'h-24' : 'h-36 md:h-[clamp(10rem,22vh,16rem)]')
+                  }
                   disabled={pending === field}
                   placeholder={fa.placeholders[field]}
                   value={value}
@@ -229,7 +330,10 @@ export function SetupPage({
           className="h-12 w-full gap-6 rounded-xl px-6 text-base font-bold sm:w-auto"
           disabled={!!pending}
           onClick={() => {
-            if (!setup.job.trim() || !setup.resume.trim()) {
+            if (technical && !role) {
+              setValidate(true)
+              document.getElementById('role')?.focus()
+            } else if (!technical && (!setup.job.trim() || !setup.resume.trim())) {
               setValidate(true)
               document.getElementById(!setup.job.trim() ? 'job' : 'resume')?.focus()
             } else start()
