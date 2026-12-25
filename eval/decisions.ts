@@ -33,4 +33,5 @@ export const decisions = [
   'Cannot write expresses a gap even with a skill keyword. Include cannot in the negative cues.',
   'A missed deadline is more informative than the pronoun we. Keep the obstacle classification ahead of team ownership.',
   'Require documents only for experience interviews. In technical practice, use the requested skill and probe the concept missing from the answer.',
+  'Two complete answers prompted the same generic Python probe. Tie the next probe to the default list and enforce distinct probes per role and level.',
 ]

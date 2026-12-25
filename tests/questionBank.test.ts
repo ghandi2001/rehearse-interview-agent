@@ -76,3 +76,13 @@ test('each reference covers both keywords and either missing keyword leads to it
     assert.equal(technicalFeedback(q, q.expected_concepts[0]).followUp, q.follow_ups[1], q.id)
   }
 })
+
+test('no two questions in the same role and level can repeat a follow-up', () => {
+  const seen = new Set<string>()
+  for (const q of questions)
+    for (const probe of q.follow_ups) {
+      const key = [q.role, q.level, normalize(probe)].join('/')
+      assert.ok(!seen.has(key), q.id)
+      seen.add(key)
+    }
+})

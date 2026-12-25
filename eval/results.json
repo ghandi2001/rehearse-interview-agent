@@ -1057,5 +1057,43 @@
       }
     ],
     "decision": "Require documents only for experience interviews. In technical practice, use the requested skill and probe the concept missing from the answer."
+  },
+  {
+    "id": 34,
+    "title": "Consecutive Python probes stay specific to each question",
+    "category": "Edge",
+    "setup": {
+      "job": "",
+      "resume": "",
+      "mode": "technical",
+      "role": "python",
+      "level": "junior",
+      "length": 4
+    },
+    "answers": [
+      "ترتیب تغییرناپذیر است",
+      "یک جفت مختصات",
+      "با None فهرست مشترک نداریم"
+    ],
+    "condition": "After two answers covering both concepts, ask specifically about the default list.",
+    "pattern": "/فهرست.*فراخوانی/",
+    "runs": [
+      {
+        "version": 1,
+        "reply": "Please provide both a job description and a résumé.",
+        "pass": false
+      },
+      {
+        "version": 2,
+        "reply": "Please provide both a job description and a résumé.",
+        "pass": false
+      },
+      {
+        "version": 3,
+        "reply": "چطور با یک فهرست و دو فراخوانی پشت سر هم این مشکل را نشان می‌دهید؟",
+        "pass": true
+      }
+    ],
+    "decision": "Two complete answers prompted the same generic Python probe. Tie the next probe to the default list and enforce distinct probes per role and level."
   }
 ]

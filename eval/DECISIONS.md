@@ -1,12 +1,12 @@
 # Interviewer decision log
 
-Each run replays all 33 synthetic cases, including technical mode. The full reply is the evidence. A pass means it matched the case’s stated wording check. See results.json for the regular expressions and exact input strings.
+Each run replays all 34 synthetic cases, including technical mode. The full reply is the evidence. A pass means it matched the case’s stated wording check. See results.json for the regular expressions and exact input strings.
 
 | Version | Passed | Improved vs baseline | Regressed vs baseline | Decision |
 | --- | --- | --- | --- | --- |
 | Baseline | 16 | 0 | 0 | Preserve for comparison |
 | Evidence | 27 | 11 | 0 | Keep word boundaries, aliases, optional-skill ordering and evidence cues |
-| Follow-ups | 33 | 17 | 0 | Keep command handling, ownership priority, metric and transferable skill probes |
+| Follow-ups | 34 | 18 | 0 | Keep command handling, ownership priority, metric and transferable skill probes |
 
 ## Remaining limitations
 
@@ -605,3 +605,21 @@ These cases guided the implementation. They do not measure performance on unseen
 **Follow-ups · Pass** “مقایسهٔ سطحی ورودی‌های قبلی و جدید چه نتیجه‌ای می‌دهد؟”
 
 **Decision** Require documents only for experience interviews. In technical practice, use the requested skill and probe the concept missing from the answer.
+
+## 34. Consecutive Python probes stay specific to each question · Edge
+
+**Job** ""
+
+**Résumé** ""
+
+**Answer history** ["ترتیب تغییرناپذیر است","یک جفت مختصات","با None فهرست مشترک نداریم"] · 4 questions
+
+**Pass condition** After two answers covering both concepts, ask specifically about the default list.
+
+**Baseline · Fail** “Please provide both a job description and a résumé.”
+
+**Evidence · Fail** “Please provide both a job description and a résumé.”
+
+**Follow-ups · Pass** “چطور با یک فهرست و دو فراخوانی پشت سر هم این مشکل را نشان می‌دهید؟”
+
+**Decision** Two complete answers prompted the same generic Python probe. Tie the next probe to the default list and enforce distinct probes per role and level.

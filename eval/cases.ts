@@ -294,4 +294,12 @@ export const cases: Case[] = [
     condition: 'Ask about shallow comparison after the candidate mentions reference identity.',
     check: /مقایسهٔ سطحی/,
   },
+  {
+    title: 'Consecutive Python probes stay specific to each question',
+    category: 'Edge',
+    setup: { job: '', resume: '', mode: 'technical', role: 'python', level: 'junior', length: 4 },
+    answers: ['ترتیب تغییرناپذیر است', 'یک جفت مختصات', 'با None فهرست مشترک نداریم'],
+    condition: 'After two answers covering both concepts, ask specifically about the default list.',
+    check: /فهرست.*فراخوانی/,
+  },
 ]
