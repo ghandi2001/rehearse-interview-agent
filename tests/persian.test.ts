@@ -57,3 +57,29 @@ test('Persian rephrasing saves a turn, skipping advances and stopping closes', (
   assert.equal(r.turns[0].skipped, true)
   assert.match(r.turns[0].question, /ساده‌تر/)
 })
+
+import { pdfPageText } from '../src/files'
+test('PDF text runs are read right to left without reversing Latin tool names or English lines', () => {
+  const run = (str: string, x: number, dir = 'rtl', hasEOL = false) => ({
+    str,
+    dir,
+    transform: [1, 0, 0, 1, x, 0],
+    hasEOL,
+  })
+  assert.equal(
+    pdfPageText([
+      run('کاربر', 20),
+      run(' ', 43, 'ltr'),
+      run('پژوهش', 45, 'rtl', true),
+      run('SQL', 10, 'ltr'),
+      run('Server', 30, 'ltr'),
+      run('با', 60),
+      run('کار', 80, 'rtl', true),
+      run('Python', 5, 'ltr'),
+      run('developer', 20, 'ltr', true),
+      run('طراحی', 90),
+      run('محصول', 55),
+    ]),
+    'پژوهش کاربر\nکار با SQL Server\nPython developer\nطراحی محصول',
+  )
+})

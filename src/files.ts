@@ -11,10 +11,7 @@ export async function readDocument(file: File) {
       const doc = await task.promise
       for (let page = 1; page <= doc.numPages && text.length <= 50000; page++) {
         const content = await (await doc.getPage(page)).getTextContent()
-        for (const item of content.items) {
-          if ('str' in item) text += item.str + (item.hasEOL ? '\n' : ' ')
-        }
-        text += '\n'
+        text += pdfPageText(content.items) + '\n'
       }
     } catch {
       throw Error(fa.errors.pdf)
@@ -34,4 +31,34 @@ export function download(name: string, text: string) {
   a.download = name
   a.click()
   setTimeout(() => URL.revokeObjectURL(url), 1000)
+}
+
+// A PDF can store separate words in visual order. Preserve the text within
+// each run and the order of consecutive Latin words on a Persian line.
+type PdfRun = { str: string; dir: string; transform: number[]; hasEOL: boolean }
+export function pdfPageText(items: (PdfRun | { type: string })[]) {
+  const lines: string[] = []
+  let line: PdfRun[] = []
+  function flush() {
+    if (!line.length) return
+    if (line.some((r) => r.dir === 'rtl')) {
+      line.sort((a, b) => a.transform[4] - b.transform[4])
+      const groups: string[][] = []
+      let latin = false
+      for (const run of line) {
+        if (!latin || run.dir !== 'ltr') groups.push([])
+        groups.at(-1)!.push(run.str.trim())
+        latin = run.dir === 'ltr'
+      }
+      lines.push(groups.reverse().flat().join(' '))
+    } else lines.push(line.map((r) => r.str.trim()).join(' '))
+    line = []
+  }
+  for (const item of items) {
+    if (!('str' in item)) continue
+    if (item.str.trim()) line.push(item)
+    if (item.hasEOL) flush()
+  }
+  flush()
+  return lines.join('\n')
 }
