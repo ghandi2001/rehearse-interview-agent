@@ -7,3 +7,5 @@
 !public/
 !eval/
 !server/
+!components.json
+!vite.config.ts
