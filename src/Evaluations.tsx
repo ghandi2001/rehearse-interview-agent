@@ -1,6 +1,10 @@
+import technicalResults from '../eval/technical.results.json'
+import technicalLog from '../eval/TECHNICAL.md?raw'
+import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
+import { fa } from '@/i18n/fa'
 import { useState } from 'react'
-import results from '../eval/results.fa.json'
-import log from '../eval/DECISIONS.fa.md?raw'
+import practiceResults from '../eval/results.fa.json'
+import practiceLog from '../eval/DECISIONS.fa.md?raw'
 import { download } from './files'
 import { ArrowDownToLine, Search, ArrowLeft } from 'lucide-react'
 import { faNumber as n, normalize } from '@/lib/persian'
@@ -12,7 +16,7 @@ import { Input } from '@/components/ui/input'
 import { Select, SelectTrigger, SelectValue, SelectContent, SelectItem } from '@/components/ui/select'
 import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from '@/components/ui/accordion'
 
-const names = ['نسخهٔ اولیه', 'بررسی رزومه', 'پیگیری پاسخ']
+const practiceNames = ['نسخهٔ اولیه', 'بررسی رزومه', 'پیگیری پاسخ']
 const filters: Record<string, string> = {
   all: 'همهٔ آزمون‌ها',
   Routine: 'معمولی',
@@ -22,6 +26,9 @@ const filters: Record<string, string> = {
 }
 const verdict = (pass: boolean) => (pass ? 'موفق' : 'ناموفق')
 export function Evaluations() {
+  const [technical, setTechnical] = useState(false)
+  const results = technical ? technicalResults : practiceResults
+  const names = technical ? ['نقش و سطح', 'انتخاب سؤال', 'متن و پیگیری'] : practiceNames
   const [query, setQuery] = useState('')
   const [filter, setFilter] = useState('all')
   const rows = results.filter(
@@ -40,15 +47,54 @@ export function Evaluations() {
         <Button
           variant="outline"
           className="h-10 gap-2"
-          onClick={() => download('گزارش-ارزیابی.md', log)}
+          onClick={() =>
+            download(
+              technical ? 'ارزیابی-فنی.md' : 'گزارش-ارزیابی.md',
+              technical ? technicalLog : practiceLog,
+            )
+          }
         >
           <ArrowDownToLine />
           دانلود گزارش
         </Button>
       </div>
+      <ToggleGroup
+        type="single"
+        dir="rtl"
+        aria-label="گروه ارزیابی"
+        spacing={1}
+        className="mt-6 rounded-xl bg-card p-1 ring-1 ring-white/10"
+        value={technical ? 'technical' : 'practice'}
+        onValueChange={(v) => {
+          if (v) {
+            setTechnical(v === 'technical')
+            setFilter('all')
+            setQuery('')
+          }
+        }}
+      >
+        {(['practice', 'technical'] as const).map((v) => (
+          <ToggleGroupItem
+            key={v}
+            value={v}
+            className="h-9 rounded-lg px-4 text-neutral-400 data-[state=on]:bg-neutral-700 data-[state=on]:text-white"
+          >
+            {v === 'technical' ? fa.technical : fa.experience}
+          </ToggleGroupItem>
+        ))}
+      </ToggleGroup>
       <p className="mt-3 leading-7 text-muted-foreground sm:text-base">
-        پاسخ‌های سه نسخهٔ مصاحبه‌گر را در {n(results.length)} آزمون فارسی مقایسه کنید. برای دیدن دلیل هر
-        تغییر، روی عنوان آزمون بزنید.
+        {technical ? (
+          <>
+            در {n(results.length)} آزمون فنی، نقش و سطح، شناسهٔ سؤال و رفتار مصاحبه‌گر جداگانه بررسی
+            می‌شوند. برای مشاهدهٔ ورودی و پاسخ، آزمون را باز کنید.
+          </>
+        ) : (
+          <>
+            پاسخ‌های سه نسخهٔ مصاحبه‌گر را در {n(results.length)} آزمون فارسی مقایسه کنید. برای دیدن دلیل
+            هر تغییر، روی عنوان آزمون بزنید.
+          </>
+        )}
       </p>
       <div className="mt-7 grid grid-cols-3 gap-2 sm:gap-5">
         {names.map((name, i) => {
@@ -93,11 +139,13 @@ export function Evaluations() {
             <SelectValue />
           </SelectTrigger>
           <SelectContent dir="rtl" position="popper" align="end">
-            {Object.entries(filters).map(([v, label]) => (
-              <SelectItem key={v} value={v} className="py-2">
-                {label}
-              </SelectItem>
-            ))}
+            {Object.entries(filters)
+              .filter(([v]) => !technical || v !== 'improved')
+              .map(([v, label]) => (
+                <SelectItem key={v} value={v} className="py-2">
+                  {label}
+                </SelectItem>
+              ))}
           </SelectContent>
         </Select>
       </div>
@@ -121,9 +169,15 @@ export function Evaluations() {
                     variant="secondary"
                     className="gap-1.5 px-2 py-1 text-[11px] sm:px-3 sm:text-xs"
                   >
-                    {verdict(r.runs[0].pass)}
-                    <ArrowLeft />
-                    {verdict(r.runs[2].pass)}
+                    {technical ? (
+                      verdict(r.runs.every((run) => run.pass))
+                    ) : (
+                      <>
+                        {verdict(r.runs[0].pass)}
+                        <ArrowLeft />
+                        {verdict(r.runs[2].pass)}
+                      </>
+                    )}
                   </Badge>
                 </AccordionTrigger>
                 <AccordionContent className="pb-5 leading-7 wrap-anywhere">
@@ -132,6 +186,9 @@ export function Evaluations() {
                       ['دسته', filters[r.category]],
                       ['شرح شغل', r.setup.job.trim() || 'خالی'],
                       ['رزومه', r.setup.resume.trim() || 'خالی'],
+                      ...('level' in r.setup
+                        ? [[fa.level, fa.levels[r.setup.level as keyof typeof fa.levels]]]
+                        : []),
                       ['تعداد سؤال‌ها', n(r.setup.length)],
                       ...r.answers.map((a, i) => ['پاسخ ' + n(i + 1), a]),
                       ['شرط موفقیت', r.condition],
@@ -149,7 +206,9 @@ export function Evaluations() {
                           <strong>{names[i]}</strong>
                           <Badge variant={run.pass ? 'default' : 'outline'}>{verdict(run.pass)}</Badge>
                         </CardHeader>
-                        <CardContent className="leading-7 text-neutral-300">{run.reply}</CardContent>
+                        <CardContent className="leading-7 text-neutral-300">
+                          <bdi>{run.reply}</bdi>
+                        </CardContent>
                       </Card>
                     ))}
                   </div>
