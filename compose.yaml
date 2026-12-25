@@ -4,9 +4,11 @@ services:
     ports:
       - "127.0.0.1:${REHEARSE_PORT:-8080}:8080"
     environment:
+      BACKEND_URL: http://backend:3000
       QDRANT_URL: http://qdrant:6333
     depends_on:
       - qdrant
+      - backend
     read_only: true
     init: true
     healthcheck:
@@ -15,6 +17,61 @@ services:
       timeout: 5s
       start_period: 30s
       retries: 5
+
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    environment:
+      PGHOST: postgres
+      PGUSER: rehearse
+      PGDATABASE: rehearse
+      PGPASSWORD_FILE: /credentials/password
+    volumes:
+      - postgres_credentials:/credentials:ro
+    depends_on:
+      postgres:
+        condition: service_healthy
+    read_only: true
+    init: true
+    restart: on-failure
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/api/health').then(r=>process.exit(r.ok?0:1))"]
+      interval: 5s
+      timeout: 4s
+      retries: 10
+
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: rehearse
+      POSTGRES_DB: rehearse
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - postgres_credentials:/credentials
+    # Persist a per-installation password without putting a shared default in Git.
+    entrypoint:
+      - /bin/sh
+      - -ec
+      - |
+        if [ ! -s /credentials/password ]; then
+          umask 077
+          if [ -n "$$POSTGRES_PASSWORD" ]; then
+            printf '%s' "$$POSTGRES_PASSWORD" > /credentials/password
+          else
+            head -c 36 /dev/urandom | base64 > /credentials/password
+          fi
+        fi
+        chown 1000:1000 /credentials/password
+        chmod 400 /credentials/password
+        export POSTGRES_PASSWORD="$$(cat /credentials/password)"
+        exec docker-entrypoint.sh postgres
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U rehearse -d rehearse"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
 
   qdrant:
     image: qdrant/qdrant:v1.15.5
@@ -25,3 +82,5 @@ services:
 
 volumes:
   coaching:
+  postgres_data:
+  postgres_credentials:

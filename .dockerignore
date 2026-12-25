@@ -9,3 +9,7 @@
 !server/
 !components.json
 !vite.config.ts
+
+!backend/
+backend/node_modules/
+backend/.env*

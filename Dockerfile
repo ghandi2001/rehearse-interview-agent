@@ -7,6 +7,7 @@ COPY public/ public/
 COPY src/ src/
 COPY eval/ eval/
 ENV VITE_COACH=true
+ENV VITE_DATABASE=true
 RUN npm run build
 
 FROM node:24-alpine
