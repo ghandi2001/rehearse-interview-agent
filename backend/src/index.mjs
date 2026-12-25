@@ -1,3 +1,4 @@
+import { migrate } from './migrate.mjs'
 import { createServer } from 'node:http'
 import { pool } from './database.mjs'
 
@@ -20,5 +21,6 @@ export function createApi(db) {
 }
 
 if (import.meta.main) {
+  await migrate(pool)
   createApi(pool).listen(3000, '0.0.0.0')
 }
