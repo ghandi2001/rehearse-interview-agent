@@ -6,12 +6,16 @@ import { resolveRole } from './roleDetector'
 export type Question = (typeof questions)[number]
 export type Level = 'junior' | 'mid' | 'senior'
 const byId = new Map(questions.map((q) => [q.id, q]))
-export const questionById = (id: string) => byId.get(id)
+export const questionById = (id: string, catalog?: Question[]) =>
+  catalog?.find((q) => q.id === id) ?? byId.get(id)
 
 export function selectQuestions(setup: Setup) {
   const role = resolveRole(setup)
   if (!role) return []
-  const items = questions.filter((q) => q.role === role.id && q.level === (setup.level ?? 'mid'))
+  const eligible = (q: Question) => q.role === role.id && q.level === (setup.level ?? 'mid')
+  const supplied = setup.catalog?.filter(eligible)
+  const items = supplied?.length ? supplied : questions.filter(eligible)
+  if (!items.length) return []
   const job = phraseMatcher(setup.job),
     resume = phraseMatcher(setup.resume)
   const weight = (q: Question, matches: (term: string) => boolean) =>

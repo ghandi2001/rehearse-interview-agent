@@ -34,4 +34,6 @@ export const decisions = [
   'A missed deadline is more informative than the pronoun we. Keep the obstacle classification ahead of team ownership.',
   'Require documents only for experience interviews. In technical practice, use the requested skill and probe the concept missing from the answer.',
   'Two complete answers prompted the same generic Python probe. Tie the next probe to the default list and enforce distinct probes per role and level.',
+  'The bundled question hid edits made in the supplied catalog. Use the fixed database snapshot throughout the session, including for hints and feedback.',
+  'Use the bundled role and level when the database returns an empty list. Preserve the existing follow-up logic.',
 ]

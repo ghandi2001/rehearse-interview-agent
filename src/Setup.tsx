@@ -1,6 +1,7 @@
 import { resolveRole, roles } from './agent/roleDetector'
 import { Select, SelectTrigger, SelectValue, SelectContent, SelectItem } from '@/components/ui/select'
-import { useRef, useState, useMemo } from 'react'
+import { databaseEnabled, fetchRoles, lastProgress } from './api'
+import { useRef, useState, useMemo, useEffect } from 'react'
 import {
   ArrowLeft,
   BriefcaseBusiness,
@@ -30,13 +31,40 @@ export function SetupPage({
   setup,
   change,
   start,
+  loading,
 }: {
   setup: Setup
   change: (s: Partial<Setup>) => void
-  start: () => void
+  loading: boolean
+  start: (available: typeof roles) => void
 }) {
+  const [last, setLast] = useState<Awaited<ReturnType<typeof lastProgress>>>()
+  const [fallback, setFallback] = useState(false)
+  const [available, setAvailable] = useState(setup.availableRoles ?? roles)
+  useEffect(() => {
+    if (!databaseEnabled) return
+    let active = true
+    fetchRoles()
+      .then((list) => {
+        if (active) setAvailable(list)
+      })
+      .catch(() => {
+        if (active) setFallback(true)
+      })
+    lastProgress()
+      .then((progress) => {
+        if (active) setLast(progress)
+      })
+      .catch(() => {})
+    return () => {
+      active = false
+    }
+  }, [])
   const technical = setup.mode === 'technical'
-  const role = useMemo(() => (technical ? resolveRole(setup) : undefined), [technical, setup])
+  const role = useMemo(
+    () => (technical ? resolveRole({ ...setup, availableRoles: available }) : undefined),
+    [technical, setup, available],
+  )
   const job = useRef<HTMLInputElement>(null),
     resume = useRef<HTMLInputElement>(null)
   const refs = { job, resume }
@@ -69,7 +97,7 @@ export function SetupPage({
     }
   }
   return (
-    <>
+    <fieldset disabled={loading} inert={loading} className="min-w-0">
       <section className="flex items-center justify-between gap-5 pt-9 pb-7 sm:pt-14 sm:pb-10">
         <div>
           <h1 className="text-3xl leading-relaxed font-extrabold sm:text-[2.4rem]">{fa.title}</h1>
@@ -103,6 +131,16 @@ export function SetupPage({
           })}
         </div>
       </section>
+      {last && (
+        <p className="mb-5 text-sm leading-7 text-neutral-400">
+          {fa.previous} —{' '}
+          {available.find((r) => r.id === last.role)?.fa ??
+            (last.mode === 'technical' ? fa.technical : fa.experience)}{' '}
+          · {faNumber(last.answers.filter((a) => !a.skipped).length)} {fa.answered} ·{' '}
+          {last.finished_at ? fa.completed : fa.unfinished}
+        </p>
+      )}
+      {fallback && technical && <p className="mb-4 text-sm text-neutral-400">{fa.localRoles}</p>}
       <div className="mb-4 flex items-center justify-between gap-2">
         <h2 className="text-base font-bold sm:text-xl">{fa.setup}</h2>
         <Button
@@ -162,7 +200,7 @@ export function SetupPage({
                 </SelectTrigger>
                 <SelectContent dir="rtl" position="popper" className="max-h-72">
                   <SelectItem value="auto">{fa.auto}</SelectItem>
-                  {roles.map((item) => (
+                  {available.map((item) => (
                     <SelectItem key={item.id} value={item.id}>
                       {item.fa}
                     </SelectItem>
@@ -336,17 +374,17 @@ export function SetupPage({
             } else if (!technical && (!setup.job.trim() || !setup.resume.trim())) {
               setValidate(true)
               document.getElementById(!setup.job.trim() ? 'job' : 'resume')?.focus()
-            } else start()
+            } else start(available)
           }}
         >
-          {fa.start}
+          {loading ? fa.loadingSession : fa.start}
           <ArrowLeft className="size-5" />
         </Button>
       </div>
       <p className="mt-9 flex items-center justify-center gap-2 text-xs text-neutral-400 sm:text-sm">
-        <LockKeyhole size={15} />
-        {fa.privacy}
+        <LockKeyhole className="shrink-0" size={15} />
+        {databaseEnabled ? fa.databasePrivacy : fa.privacy}
       </p>
-    </>
+    </fieldset>
   )
 }

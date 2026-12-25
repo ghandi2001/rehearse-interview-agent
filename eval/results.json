@@ -1095,5 +1095,104 @@
       }
     ],
     "decision": "Two complete answers prompted the same generic Python probe. Tie the next probe to the default list and enforce distinct probes per role and level."
+  },
+  {
+    "id": 35,
+    "title": "The current database question takes precedence over the bundled copy",
+    "category": "Routine",
+    "setup": {
+      "job": "",
+      "resume": "",
+      "mode": "technical",
+      "role": "frontend",
+      "level": "junior",
+      "length": 4,
+      "catalog": [
+        {
+          "id": "frontend-01",
+          "role": "frontend",
+          "level": "junior",
+          "category": "HTML",
+          "skills": [
+            "HTML"
+          ],
+          "question_fa": "برای ورودی نام چه برچسبی انتخاب می‌کنید؟",
+          "question_en": "How do you label the name field?",
+          "expected_concepts": [
+            "label",
+            "id"
+          ],
+          "reference_answer_fa": "برای label از id ورودی استفاده می‌کنم.",
+          "hint_fa": "نام قابل دسترس را در نظر بگیرید.",
+          "follow_ups": [
+            "نقش برچسب چیست؟",
+            "شناسه را کجا می‌گذارید؟",
+            "با صفحه‌خوان چگونه آزمایش می‌کنید؟"
+          ],
+          "source": {
+            "dataset": "original"
+          },
+          "reported_frequency": null
+        }
+      ]
+    },
+    "answers": [],
+    "condition": "Use the supplied Persian question, keeping the same stable identifier.",
+    "pattern": "/ورودی نام چه برچسبی/",
+    "runs": [
+      {
+        "version": 1,
+        "reply": "Please provide both a job description and a résumé.",
+        "pass": false
+      },
+      {
+        "version": 2,
+        "reply": "Please provide both a job description and a résumé.",
+        "pass": false
+      },
+      {
+        "version": 3,
+        "reply": "برای ورودی نام چه برچسبی انتخاب می‌کنید؟",
+        "pass": true
+      }
+    ],
+    "decision": "The bundled question hid edits made in the supplied catalog. Use the fixed database snapshot throughout the session, including for hints and feedback."
+  },
+  {
+    "id": 36,
+    "title": "An empty database response keeps the local interview available",
+    "category": "Edge",
+    "setup": {
+      "job": "React.memo",
+      "resume": "",
+      "role": "react",
+      "mode": "technical",
+      "level": "mid",
+      "length": 4,
+      "catalog": []
+    },
+    "answers": [
+      "مرجع ورودی عوض می‌شود"
+    ],
+    "condition": "Keep the local comparison probe when no database questions are available.",
+    "pattern": "/مقایسهٔ سطحی/",
+    "runs": [
+      {
+        "version": 1,
+        "reply": "Please provide both a job description and a résumé.",
+        "pass": false
+      },
+      {
+        "version": 2,
+        "reply": "Please provide both a job description and a résumé.",
+        "pass": false
+      },
+      {
+        "version": 3,
+        "reply": "مقایسهٔ سطحی ورودی‌های قبلی و جدید چه نتیجه‌ای می‌دهد؟",
+        "pass": true
+      }
+    ],
+    "decision": "Use the bundled role and level when the database returns an empty list. Preserve the existing follow-up logic."
   }
 ]

@@ -1,12 +1,12 @@
 # Interviewer decision log
 
-Each run replays all 34 synthetic cases, including technical mode. The full reply is the evidence. A pass means it matched the case’s stated wording check. See results.json for the regular expressions and exact input strings.
+Each run replays all 36 synthetic cases, including technical mode. The full reply is the evidence. A pass means it matched the case’s stated wording check. See results.json for the regular expressions and exact input strings.
 
 | Version | Passed | Improved vs baseline | Regressed vs baseline | Decision |
 | --- | --- | --- | --- | --- |
 | Baseline | 16 | 0 | 0 | Preserve for comparison |
 | Evidence | 27 | 11 | 0 | Keep word boundaries, aliases, optional-skill ordering and evidence cues |
-| Follow-ups | 34 | 18 | 0 | Keep command handling, ownership priority, metric and transferable skill probes |
+| Follow-ups | 36 | 20 | 0 | Keep command handling, ownership priority, metric and transferable skill probes |
 
 ## Remaining limitations
 
@@ -623,3 +623,39 @@ These cases guided the implementation. They do not measure performance on unseen
 **Follow-ups · Pass** “چطور با یک فهرست و دو فراخوانی پشت سر هم این مشکل را نشان می‌دهید؟”
 
 **Decision** Two complete answers prompted the same generic Python probe. Tie the next probe to the default list and enforce distinct probes per role and level.
+
+## 35. The current database question takes precedence over the bundled copy · Routine
+
+**Job** ""
+
+**Résumé** ""
+
+**Answer history** [] · 4 questions
+
+**Pass condition** Use the supplied Persian question, keeping the same stable identifier.
+
+**Baseline · Fail** “Please provide both a job description and a résumé.”
+
+**Evidence · Fail** “Please provide both a job description and a résumé.”
+
+**Follow-ups · Pass** “برای ورودی نام چه برچسبی انتخاب می‌کنید؟”
+
+**Decision** The bundled question hid edits made in the supplied catalog. Use the fixed database snapshot throughout the session, including for hints and feedback.
+
+## 36. An empty database response keeps the local interview available · Edge
+
+**Job** "React.memo"
+
+**Résumé** ""
+
+**Answer history** ["مرجع ورودی عوض می‌شود"] · 4 questions
+
+**Pass condition** Keep the local comparison probe when no database questions are available.
+
+**Baseline · Fail** “Please provide both a job description and a résumé.”
+
+**Evidence · Fail** “Please provide both a job description and a résumé.”
+
+**Follow-ups · Pass** “مقایسهٔ سطحی ورودی‌های قبلی و جدید چه نتیجه‌ای می‌دهد؟”
+
+**Decision** Use the bundled role and level when the database returns an empty list. Preserve the existing follow-up logic.

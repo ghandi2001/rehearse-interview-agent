@@ -1,4 +1,4 @@
-import { questionById } from './agent/questionBank'
+import { questionById, type Question } from './agent/questionBank'
 import { useState } from 'react'
 import { Lightbulb } from 'lucide-react'
 import type { Turn } from './agent'
@@ -6,7 +6,7 @@ import { coachVector } from './coachVector'
 import { Button } from '@/components/ui/button'
 import { Alert, AlertDescription } from '@/components/ui/alert'
 
-export function Coach({ turn }: { turn: Turn }) {
+export function Coach({ turn, catalog }: { turn: Turn; catalog?: Question[] }) {
   const [hint, setHint] = useState('')
   const [pending, setPending] = useState(false)
   const [error, setError] = useState(false)
@@ -16,7 +16,7 @@ export function Coach({ turn }: { turn: Turn }) {
       return
     }
     if (turn.questionId) {
-      setHint(questionById(turn.questionId)!.hint_fa)
+      setHint(questionById(turn.questionId, catalog)!.hint_fa)
       return
     }
     setPending(true)

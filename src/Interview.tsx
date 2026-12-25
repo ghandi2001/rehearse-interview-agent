@@ -1,3 +1,4 @@
+import type { SaveState } from './api'
 import { questionById } from './agent/questionBank'
 import { technicalFeedback } from './agent/technicalFeedback'
 import { resolveRole } from './agent/roleDetector'
@@ -27,9 +28,9 @@ import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from '@/
 import { sessionText as t } from '@/i18n/fa'
 import { faNumber as n } from '@/lib/persian'
 
-function tip(turn: Turn, turns: Turn[]) {
+function tip(turn: Turn, turns: Turn[], catalog: Setup['catalog']) {
   if (turn.questionId) {
-    const q = questionById(turn.questionId)!
+    const q = questionById(turn.questionId, catalog)!
     const combined = turns
       .filter((t) => t.questionId === q.id && !t.skipped)
       .map((t) => t.answer)
@@ -61,11 +62,15 @@ function tip(turn: Turn, turns: Turn[]) {
 export function Session({
   setup,
   answers,
+  loading,
+  status: saveState,
   update,
   retry,
   reset,
 }: {
   setup: Setup
+  status: SaveState
+  loading: boolean
   answers: string[]
   update: (a: string[]) => void
   retry: (count: number) => void
@@ -84,6 +89,11 @@ export function Session({
     setDraft('')
     window.scrollTo(0, 0)
   }
+  const storage = saveState !== 'local' && (
+    <p aria-live="polite" className="mt-3 text-sm leading-6 text-neutral-400">
+      {fa.storage[saveState]}
+    </p>
+  )
   const previous = done ? turns : turns.slice(0, -1)
   const transcript = previous.map((turn, i) => (
     <section
@@ -101,7 +111,7 @@ export function Session({
           <Lightbulb />
           <AlertTitle>{technical ? t.technicalTip : t.practiceTip}</AlertTitle>
           <AlertDescription className="whitespace-pre-line leading-7 text-neutral-300">
-            {tip(turn, turns)}
+            {tip(turn, turns, setup.catalog)}
           </AlertDescription>
         </Alert>
       )}
@@ -121,7 +131,10 @@ export function Session({
             (turn.skipped ? t.skipped : turn.answer) +
             (technical && turn.followUp
               ? ''
-              : '\n' + (technical ? t.technicalTip : t.practiceTip) + ' — ' + tip(turn, turns)),
+              : '\n' +
+                (technical ? t.technicalTip : t.practiceTip) +
+                ' — ' +
+                tip(turn, turns, setup.catalog)),
         )
         .join('\n\n')
     return (
@@ -134,6 +147,7 @@ export function Session({
         <p className="mt-2 text-base text-muted-foreground">
           به {n(total)} سؤال از {n(setup.length)} سؤال پاسخ دادید.
         </p>
+        {storage}
         {technical && <p className="mt-2 text-sm text-neutral-400">{t.disclaimer}</p>}
         {turns.length ? (
           <Card className="mt-7 gap-0 rounded-2xl sm:[--card-spacing:1.5rem]">
@@ -150,11 +164,12 @@ export function Session({
           <p className="my-8">{t.empty}</p>
         )}
         <div className="mt-5 flex items-center justify-between gap-2">
-          <Button variant="ghost" onClick={reset}>
+          <Button disabled={loading || saveState === 'saving'} variant="ghost" onClick={reset}>
             <ArrowRight />
             {t.edit}
           </Button>
           <Button
+            disabled={loading || saveState === 'saving'}
             size="lg"
             onClick={() => {
               retry(turns.filter((t) => !t.followUp).length)
@@ -162,7 +177,7 @@ export function Session({
             }}
           >
             <RefreshCcw />
-            {t.retry}
+            {loading ? fa.loadingSession : t.retry}
           </Button>
         </div>
       </div>
@@ -178,6 +193,7 @@ export function Session({
           {t.finish}
         </Button>
       </div>
+      {storage}
       <Progress
         aria-label={status}
         className="mt-3 mb-7 h-1.5"
@@ -204,7 +220,7 @@ export function Session({
             {next.question}
           </h1>
           {(technical || import.meta.env.VITE_COACH === 'true') && (
-            <Coach key={turns.length + next.question} turn={next} />
+            <Coach key={turns.length + next.question} turn={next} catalog={setup.catalog} />
           )}
         </CardHeader>
         <CardContent>

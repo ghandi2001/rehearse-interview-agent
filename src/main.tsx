@@ -1,4 +1,6 @@
-import { useState } from 'react'
+import { useState, useRef } from 'react'
+import { beginSession, databaseEnabled, type SaveState } from './api'
+import { interview } from './agent'
 import { createRoot } from 'react-dom/client'
 import { ChartNoAxesColumn, MessagesSquare, CircleHelp } from 'lucide-react'
 import '@fontsource-variable/vazirmatn'
@@ -24,6 +26,39 @@ function App() {
   const [page, setPage] = useState('practice')
   const [setup, setSetup] = useState<Setup>({ job: '', resume: '', length: 6 })
   const [answers, setAnswers] = useState<string[] | null>(null)
+  const [loading, setLoading] = useState(false)
+  const [status, setStatus] = useState<SaveState>('local')
+  const session = useRef<Awaited<ReturnType<typeof beginSession>> | undefined>(undefined)
+  const generation = useRef(0)
+  async function start(count = 0, availableRoles = setup.availableRoles) {
+    if (loading) return
+    const current = ++generation.current
+    const next: Setup = {
+      ...setup,
+      availableRoles,
+      language: 'fa',
+      catalog: undefined,
+      offset: (setup.offset ?? 0) + count,
+    }
+    session.current = undefined
+    if (databaseEnabled) {
+      setLoading(true)
+      try {
+        session.current = await beginSession(next, (state) => {
+          if (generation.current === current) setStatus(state)
+        })
+        next.catalog = session.current.catalog
+        setStatus('connected')
+      } catch {
+        setStatus('offline')
+      } finally {
+        setLoading(false)
+      }
+    }
+    setSetup(next)
+    setAnswers([])
+    window.scrollTo(0, 0)
+  }
   return (
     <DirectionProvider dir="rtl">
       <Tabs dir="rtl" value={page} onValueChange={setPage} className="min-h-dvh flex-col gap-0">
@@ -86,22 +121,23 @@ function App() {
               <SetupPage
                 setup={setup}
                 change={(s) => setSetup((old) => ({ ...old, ...s, offset: 0 }))}
-                start={() => {
-                  setAnswers([])
-                  window.scrollTo(0, 0)
-                }}
+                loading={loading}
+                start={(available) => start(0, available)}
               />
             ) : (
               <Session
                 setup={setup}
                 answers={answers}
-                update={setAnswers}
-                retry={(count) => {
-                  if (setup.mode === 'technical')
-                    setSetup((old) => ({ ...old, offset: (old.offset ?? 0) + count }))
-                  setAnswers([])
+                status={status}
+                loading={loading}
+                update={(history) => {
+                  session.current?.record(interview(setup, history))
+                  setAnswers(history)
                 }}
+                retry={start}
                 reset={() => {
+                  session.current = undefined
+                  setSetup((old) => ({ ...old, catalog: undefined, offset: 0 }))
                   setAnswers(null)
                   window.scrollTo(0, 0)
                 }}

@@ -1,4 +1,4 @@
-import { selectQuestions, type Level } from './questionBank'
+import { selectQuestions, type Level, type Question } from './questionBank'
 import { technicalFeedback } from './technicalFeedback'
 import { faNumber, normalize } from '../lib/persian'
 import { probesFa, generalFa, commandsFa, restateFa } from './fa'
@@ -12,6 +12,8 @@ export interface Setup {
   role?: string
   level?: Level
   offset?: number
+  catalog?: Question[]
+  availableRoles?: import('./roleDetector').Role[]
   job: string
   resume: string
   length: number

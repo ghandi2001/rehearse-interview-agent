@@ -119,3 +119,68 @@ test('technical session accepts optional documents, handles commands and respect
   assert.ok(stopped.done)
   assert.deepEqual(stopped.turns, turns.slice(0, 2))
 })
+
+import { beginSession, sessionFields, progressFields } from '../src/api'
+import { selectQuestions } from '../src/agent/questionBank'
+const privateSetup = {
+  mode: 'technical' as const,
+  role: 'react',
+  job: 'React.memo private description',
+  resume: 'private résumé',
+  length: 4,
+}
+test('progress requests contain only structural fields and two concept flags', () => {
+  assert.deepEqual(sessionFields(privateSetup), {
+    mode: 'technical',
+    role: 'react',
+    level: 'mid',
+    length: 4,
+  })
+  const turn = interview(privateSetup, ['مرجع خصوصی']).turns[0]
+  assert.deepEqual(progressFields(turn, 1), {
+    turn: 1,
+    questionId: 'react-10',
+    skipped: false,
+    followUp: false,
+    matched: [true, false],
+  })
+  assert.equal(progressFields({ ...turn, skipped: true }, 1).matched, null)
+  assert.equal(progressFields(interview(setup, ['private']).turns[0], 1).matched, null)
+})
+
+test('queued writes respect skip, clarification and completion and never send the transcript', async (t) => {
+  const sent: { url: string; body?: string }[] = []
+  const statuses: string[] = []
+  t.mock.method(globalThis, 'fetch', async (url: string, opts: RequestInit) => {
+    sent.push({ url, body: opts.body as string })
+    if (url.includes('questions?')) return Response.json(selectQuestions(privateSetup))
+    if (url === '/api/interviews') return Response.json({ id: 'session', token: 'example' })
+    return Response.json({})
+  })
+  const session = await beginSession(privateSetup, (s) => statuses.push(s))
+  const inputs = ['ساده‌تر بپرس', 'private answer', 'بعدی', 'بعدی', 'پایان مصاحبه']
+  await Promise.all(
+    inputs.map((_, i) => session.record(interview(privateSetup, inputs.slice(0, i + 1)))),
+  )
+  assert.equal(sent.filter((s) => s.url.endsWith('/answers')).length, 3)
+  assert.equal(sent.at(-1)?.url, '/api/interviews/session/finish')
+  assert.doesNotMatch(JSON.stringify(sent), /private|پایان مصاحبه|بعدی|React\.memo/)
+  assert.equal(statuses.at(-1), 'saved')
+})
+test('a failed store leaves local replay usable and stops subsequent writes', async (t) => {
+  let requests = 0
+  const states: string[] = []
+  t.mock.method(globalThis, 'fetch', async () => {
+    requests++
+    return requests === 1
+      ? Response.json({ id: 'session', token: 'example' })
+      : new Response(null, { status: 503 })
+  })
+  const session = await beginSession(setup, (s) => states.push(s))
+  await session.record(interview(setup, ['yes']))
+  const final = interview(setup, ['yes', 'no', 'skip', 'skip'])
+  await session.record(final)
+  assert.ok(final.done)
+  assert.equal(requests, 2)
+  assert.equal(states.at(-1), 'offline')
+})

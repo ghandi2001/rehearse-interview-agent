@@ -86,3 +86,25 @@ test('no two questions in the same role and level can repeat a follow-up', () =>
       seen.add(key)
     }
 })
+
+import { questionById } from '../src/agent/questionBank'
+import { resolveRole } from '../src/agent/roleDetector'
+
+test('fresh database values override bundled prompts and hints for only that session', () => {
+  const local = questionById('react-10')!
+  const catalog = [{ ...local, question_fa: 'آزمون تازه؟', hint_fa: 'راهنمای تازه' }]
+  const setup = { job: 'React.memo', resume: '', role: 'react', length: 4, catalog }
+  assert.equal(selectQuestions(setup)[0].question_fa, 'آزمون تازه؟')
+  assert.equal(questionById(local.id, catalog)?.hint_fa, 'راهنمای تازه')
+  assert.equal(questionById(local.id), local)
+  for (const fallback of [[], [questions[0]]])
+    assert.equal(selectQuestions({ ...setup, catalog: fallback })[0].id, 'react-10')
+})
+test('API roles can supply extra aliases without mutating local detection', () => {
+  const availableRoles = roles.map((r) =>
+    r.id === 'qa' ? { ...r, aliases: [...r.aliases, 'آزماینده نمونه'] } : r,
+  )
+  const input = { job: 'آزماینده نمونه', resume: '' }
+  assert.equal(resolveRole({ ...input, availableRoles })?.id, 'qa')
+  assert.equal(resolveRole(input), undefined)
+})
