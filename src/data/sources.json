@@ -1,0 +1,29 @@
+{
+  "original": {
+    "title": "Rehearse",
+    "note": "پرسش تمرینی تألیفی و بدون ادعای فراوانی"
+  },
+  "interviewforge": {
+    "title": "InterviewForge_GenDS",
+    "author": "Davichick",
+    "url": "https://huggingface.co/datasets/Davichick/InterviewForge_GenDS",
+    "revision": "25f0a5432554234fcd4cd86c90ab9ed5216a9efa",
+    "file": "interview_forge_v3_complete.csv",
+    "rows": 20444,
+    "changes": "اقتباس از سناریوهای مصنوعی، بازنویسی و کوتاه‌سازی دو‌زبانه، افزودن سطح، راهنما، پیگیری و پاسخ تمرینی. شمارهٔ رکورد از یک و بدون سرستون است.",
+    "license": "MIT",
+    "notice": "Copyright (c) Davichick. Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the \"Software\"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions: The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software. THE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE."
+  },
+  "landthelab": {
+    "title": "AI Lab Interview Questions 2026",
+    "author": "Land the Lab",
+    "homepage": "https://landthelab.com",
+    "url": "https://huggingface.co/datasets/landthelab/ai-lab-interview-questions",
+    "revision": "9bf78b8b90cb4a848f9631b74e20c37e80ebcfe8",
+    "file": "questions.csv",
+    "rows": 2322,
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "changes": "اقتباس از عنوان و موضوع، بازنویسی دو‌زبانه و افزودن نقش، سطح، پاسخ، راهنما و پیگیری. فراوانی فقط به گزارش اصلی مربوط است. شمارهٔ رکورد از یک و بدون سرستون است."
+  }
+}

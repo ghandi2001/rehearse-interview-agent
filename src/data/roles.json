@@ -1,0 +1,343 @@
+[
+  {
+    "id": "frontend",
+    "en": "Frontend Developer",
+    "fa": "توسعه‌دهنده فرانت‌اند",
+    "aliases": [
+      "front end",
+      "frontend",
+      "front-end",
+      "فرانت اند",
+      "فرانتند"
+    ],
+    "skills": [
+      "CSS",
+      "HTML",
+      "JavaScript",
+      "Accessibility"
+    ]
+  },
+  {
+    "id": "backend",
+    "en": "Backend Developer",
+    "fa": "توسعه‌دهنده بک‌اند",
+    "aliases": [
+      "backend",
+      "back end",
+      "back-end",
+      "بک اند",
+      "بکند"
+    ],
+    "skills": [
+      "API",
+      "REST",
+      "SQL",
+      "gRPC"
+    ]
+  },
+  {
+    "id": "fullstack",
+    "en": "Full Stack Developer",
+    "fa": "توسعه‌دهنده فول‌استک",
+    "aliases": [
+      "full stack",
+      "fullstack",
+      "full-stack",
+      "فول استک"
+    ],
+    "skills": [
+      "API",
+      "React",
+      "Node.js"
+    ]
+  },
+  {
+    "id": "react",
+    "en": "React Developer",
+    "fa": "توسعه‌دهنده ری‌اکت",
+    "aliases": [
+      "react developer",
+      "react engineer",
+      "توسعه دهنده ری اکت"
+    ],
+    "skills": [
+      "React",
+      "ReactJS",
+      "ری اکت",
+      "ریکت",
+      "Redux"
+    ]
+  },
+  {
+    "id": "node",
+    "en": "Node.js Developer",
+    "fa": "توسعه‌دهنده نود جی‌اس",
+    "aliases": [
+      "node.js developer",
+      "nodejs developer",
+      "node developer",
+      "برنامه نویس نود"
+    ],
+    "skills": [
+      "Node.js",
+      "NodeJS",
+      "نود جی اس",
+      "Express"
+    ]
+  },
+  {
+    "id": "python",
+    "en": "Python Developer",
+    "fa": "توسعه‌دهنده پایتون",
+    "aliases": [
+      "python developer",
+      "python engineer",
+      "برنامه نویس پایتون"
+    ],
+    "skills": [
+      "Python",
+      "پایتون",
+      "Django",
+      "Flask"
+    ]
+  },
+  {
+    "id": "java",
+    "en": "Java Developer",
+    "fa": "توسعه‌دهنده جاوا",
+    "aliases": [
+      "java developer",
+      "java engineer",
+      "برنامه نویس جاوا"
+    ],
+    "skills": [
+      "Java",
+      "جاوا",
+      "Spring Boot",
+      "JVM"
+    ]
+  },
+  {
+    "id": "dotnet",
+    "en": ".NET Developer",
+    "fa": "توسعه‌دهنده دات‌نت",
+    "aliases": [
+      ".net developer",
+      "dotnet developer",
+      "c# developer",
+      "برنامه نویس دات نت"
+    ],
+    "skills": [
+      ".NET",
+      "ASP.NET",
+      "C#",
+      "دات نت",
+      "سی شارپ"
+    ]
+  },
+  {
+    "id": "android",
+    "en": "Android Developer",
+    "fa": "توسعه‌دهنده اندروید",
+    "aliases": [
+      "android",
+      "اندروید"
+    ],
+    "skills": [
+      "Kotlin",
+      "Compose",
+      "Android",
+      "اندروید"
+    ]
+  },
+  {
+    "id": "ios",
+    "en": "iOS Developer",
+    "fa": "توسعه‌دهنده iOS",
+    "aliases": [
+      "ios",
+      "آی او اس"
+    ],
+    "skills": [
+      "Swift",
+      "SwiftUI",
+      "UIKit",
+      "iOS"
+    ]
+  },
+  {
+    "id": "devops",
+    "en": "DevOps Engineer",
+    "fa": "مهندس دواپس",
+    "aliases": [
+      "devops",
+      "dev ops",
+      "دواپس",
+      "دوآپس",
+      "sre"
+    ],
+    "skills": [
+      "Docker",
+      "Kubernetes",
+      "CI/CD",
+      "دواپس"
+    ]
+  },
+  {
+    "id": "cloud",
+    "en": "Cloud Engineer",
+    "fa": "مهندس رایانش ابری",
+    "aliases": [
+      "cloud engineer",
+      "cloud infrastructure",
+      "cloud architect",
+      "مهندس ابر",
+      "زیرساخت ابری"
+    ],
+    "skills": [
+      "AWS",
+      "Azure",
+      "GCP",
+      "Cloud"
+    ]
+  },
+  {
+    "id": "dataeng",
+    "en": "Data Engineer",
+    "fa": "مهندس داده",
+    "aliases": [
+      "data engineer",
+      "مهندسی داده"
+    ],
+    "skills": [
+      "ETL",
+      "Spark",
+      "Airflow",
+      "Kafka"
+    ]
+  },
+  {
+    "id": "datasci",
+    "en": "Data Scientist",
+    "fa": "دانشمند داده",
+    "aliases": [
+      "data scientist",
+      "data science",
+      "علم داده"
+    ],
+    "skills": [
+      "Statistics",
+      "آمار",
+      "Pandas",
+      "A/B testing"
+    ]
+  },
+  {
+    "id": "ai",
+    "en": "AI Engineer",
+    "fa": "مهندس هوش مصنوعی",
+    "aliases": [
+      "ai engineer",
+      "artificial intelligence engineer",
+      "llm engineer",
+      "مهندس هوش مصنوعی"
+    ],
+    "skills": [
+      "LLM",
+      "RAG",
+      "Agent",
+      "مدل زبانی"
+    ]
+  },
+  {
+    "id": "ml",
+    "en": "Machine Learning Engineer",
+    "fa": "مهندس یادگیری ماشین",
+    "aliases": [
+      "machine learning engineer",
+      "ml engineer",
+      "یادگیری ماشین",
+      "مهندس یادگیری ماشین"
+    ],
+    "skills": [
+      "ML",
+      "Machine Learning",
+      "MLOps",
+      "PyTorch"
+    ]
+  },
+  {
+    "id": "dba",
+    "en": "Database Administrator",
+    "fa": "مدیر پایگاه داده",
+    "aliases": [
+      "dba",
+      "database administrator",
+      "مدیر دیتابیس",
+      "مدیر پایگاه داده"
+    ],
+    "skills": [
+      "PostgreSQL",
+      "MySQL",
+      "SQL",
+      "پایگاه داده"
+    ]
+  },
+  {
+    "id": "qa",
+    "en": "QA Engineer",
+    "fa": "مهندس تضمین کیفیت",
+    "aliases": [
+      "qa",
+      "quality assurance",
+      "test engineer",
+      "software tester",
+      "sdet",
+      "تضمین کیفیت",
+      "تست نرم افزار"
+    ],
+    "skills": [
+      "Selenium",
+      "Playwright",
+      "Testing",
+      "آزمون نرم افزار"
+    ]
+  },
+  {
+    "id": "architect",
+    "en": "Software Architect",
+    "fa": "معمار نرم‌افزار",
+    "aliases": [
+      "software architect",
+      "solutions architect",
+      "معمار نرم افزار",
+      "معماری نرم افزار"
+    ],
+    "skills": [
+      "System Design",
+      "Microservices",
+      "طراحی سیستم"
+    ]
+  },
+  {
+    "id": "design",
+    "en": "Product Designer",
+    "fa": "طراح محصول",
+    "aliases": [
+      "product designer",
+      "ux designer",
+      "ui designer",
+      "ux/ui",
+      "طراح محصول",
+      "طراح رابط کاربری",
+      "طراح تجربه کاربری"
+    ],
+    "skills": [
+      "Figma",
+      "UX",
+      "UI",
+      "فیگما",
+      "طراحی محصول"
+    ]
+  }
+]
