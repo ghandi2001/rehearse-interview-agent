@@ -57,13 +57,31 @@ createServer(async (req, res) => {
       return reply(503, { error: 'Index unavailable' })
     }
   }
+  const session = /^\/api\/interviews(?:\/[a-f0-9-]+(?:\/(answers|finish))?)?$/.test(req.url)
+  const catalog = /^\/api\/(health|roles|skills|questions(?:\/[a-z0-9-]+)?)$/.test(path)
   if (
     process.env.BACKEND_URL &&
-    /^\/api\/(health|roles|skills|questions(?:\/[a-z0-9-]+)?)$/.test(path) &&
-    req.method === 'GET'
+    ((catalog && req.method === 'GET') || (session && ['GET', 'POST'].includes(req.method)))
   ) {
     try {
+      let body
+      const headers = {}
+      if (session && req.headers.authorization) headers.authorization = req.headers.authorization
+      if (req.method === 'POST') {
+        if (req.headers['content-type'] !== 'application/json')
+          return reply(415, { error: 'نوع داده نامعتبر است.' })
+        headers['content-type'] = 'application/json'
+        body = ''
+        req.setEncoding('utf8')
+        for await (const chunk of req) {
+          body += chunk
+          if (body.length > 1024) return reply(413, { error: 'درخواست بزرگ است.' })
+        }
+      }
       const result = await fetch(process.env.BACKEND_URL + req.url, {
+        method: req.method,
+        headers,
+        body,
         signal: AbortSignal.timeout(4000),
       })
       res.setHeader('Cache-Control', 'no-store')
