@@ -46,3 +46,13 @@ Rehearse helps a candidate practise a job interview. Keep feedback specific to t
 ## Verification
 
 Use Node 24 and `npm ci` for local work. Run `npm test`, `npm run eval` and `npm run build` as applicable. For deployment changes run `docker compose config -q`, `docker compose up -d --build --wait` and `docker compose exec -T app node server/smoke.mjs`. Check that the hint button returns relevant guidance and that moving to the next question clears the prior hint. Report any skipped checks.
+
+## Docker architecture
+
+- Use Docker Compose for application services. Publish only the app on loopback. Keep the backend, PostgreSQL and Qdrant private on the Compose network.
+- The app serves the Persian frontend and proxies the backend API. The Node backend owns PostgreSQL access. The existing numeric coaching API continues to use Qdrant.
+- Keep PostgreSQL data and the Qdrant coaching index in separate named volumes. Do not remove persistent volumes during routine builds or verification. Supply credentials through environment variables or mounted secrets. Never commit credentials.
+- Apply versioned SQL migrations and repeatable, validated imports on startup. Seed the curated bank in `src/data/` and preserve question IDs and provenance. Never import raw downloads from `tmp/` into active interviews.
+- Persist only anonymous structured progress. Keep documents, free-text answers, names and contact details in the browser. Restrict session reads and writes to the session holder. Keep local practice usable when services are unavailable.
+- The roadmap reserves Compose services for embeddings (Phase 3), optional Ollama (Phase 4), a background worker (Phase 5) and AI evaluations (Phase 6). These are future phases requiring their own approval.
+- Verify migrations, repeatable seeds, session access, persistence across restarts and the offline fallback alongside the existing checks. Use synthetic sessions for testing.
