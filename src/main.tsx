@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { ChartNoAxesColumn, MessagesSquare, CircleHelp, X } from 'lucide-react'
-import '@fontsource-variable/geist'
+import '@fontsource-variable/vazirmatn'
 import './styles.css'
 import { SetupPage } from './Setup'
 import { Session } from './Interview'
