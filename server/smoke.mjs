@@ -28,3 +28,16 @@ for (const invalid of [[], [1, 2], Array(19).fill(0), { text: 'unexpected' }]) {
 }
 assert.equal((await fetch(base + '/server/index.mjs')).status, 404)
 console.log('Passed UI, readiness, six vector searches, four invalid inputs and source isolation.')
+
+const api = async (path) => {
+  const response = await fetch(base + '/api/' + path)
+  assert.equal(response.status, 200)
+  return response.json()
+}
+assert.equal((await api('health')).ready, true)
+assert.equal((await api('roles')).length, 20)
+assert.equal((await api('questions')).length, 500)
+assert.ok((await api('skills')).includes('React.memo'))
+assert.equal((await api('questions?role=react&level=mid&skill=React.memo'))[0].id, 'react-10')
+assert.equal((await api('questions/react-10')).category, 'React.memo')
+console.log('Passed PostgreSQL readiness and catalog checks.')

@@ -1,3 +1,4 @@
+import { catalog } from './questions.mjs'
 import { seed } from './seed.mjs'
 import { migrate } from './migrate.mjs'
 import { createServer } from 'node:http'
@@ -11,9 +12,10 @@ export function createApi(db) {
         .end(JSON.stringify(data))
     try {
       if (req.method === 'GET' && req.url === '/api/health') {
-        await db.query('SELECT 1')
+        await db.query('SELECT id FROM questions LIMIT 1')
         return reply(200, { ready: true })
       }
+      if (req.method === 'GET') return await catalog(db, new URL(req.url, 'http://backend'), reply)
       return reply(404, { error: 'یافت نشد.' })
     } catch {
       return reply(503, { error: 'پایگاه داده در دسترس نیست.' })
