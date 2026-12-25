@@ -1,0 +1,69 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
+import { interview, type Version } from '../src/agent'
+import { requirements, evidence } from '../src/agent/topics'
+import { classify } from '../src/agent/classifier'
+import { cases } from '../eval/cases'
+import { decisions } from '../eval/decisions'
+
+const setup = { job: 'Analytics engineer with SQL and Python', resume: 'Built SQL reports', length: 4 }
+
+test('published evidence agrees with all three versions', () => {
+  const results = JSON.parse(readFileSync('eval/results.json', 'utf8'))
+  assert.ok(cases.length >= 20)
+  assert.equal(new Set(cases.map((c) => JSON.stringify([c.setup, c.answers]))).size, cases.length)
+  assert.equal(cases.length, results.length)
+  cases.forEach(({ check, ...c }, i) => {
+    const runs = ([1, 2, 3] as Version[]).map((version) => {
+      const reply = interview(c.setup, c.answers, version).message
+      return { version, reply, pass: check.test(reply) }
+    })
+    assert.deepEqual(results[i], {
+      id: i + 1,
+      ...c,
+      pattern: check.toString(),
+      runs,
+      decision: decisions[i],
+    })
+    assert.ok(decisions[i].length > 0)
+  })
+})
+test('current version meets the reviewed conditions', () => {
+  for (const c of cases) assert.match(interview(c.setup, c.answers).message, c.check, c.title)
+})
+test('matches punctuation and keeps the longest phrase', () => {
+  assert.deepEqual(requirements('C++, C#, user research, and C++.'), ['C++', 'C#', 'user research'])
+  assert.equal(evidence('I used JavaScript', 'Java'), 'requirement')
+})
+test('learned classifier works independently of policy overrides', () => {
+  assert.equal(classify('Our team delivered a dashboard.'), 'team')
+  assert.equal(classify('I created a report.'), 'action')
+  assert.equal(classify('The deployment failed.'), 'obstacle')
+})
+test('a clarification consumes no question and a skip does', () => {
+  const result = interview(setup, ['rephrase', 'skip', 'yes'])
+  assert.equal(result.turns.length, 3)
+  assert.equal(result.turns[0].skipped, true)
+  assert.deepEqual(
+    result.turns.map((t) => t.topic),
+    ['SQL', 'Python', 'Python'],
+  )
+  assert.ok(result.turns[2].followUp)
+})
+test('the transcript closes at the limit and ignores subsequent answers', () => {
+  const answers = ['We built a pipeline.', 'I led the work.', 'No.', 'I would take a class.']
+  const result = interview(setup, answers)
+  assert.ok(result.done)
+  assert.deepEqual(
+    result.turns.map((t) => t.answer),
+    answers,
+  )
+  assert.deepEqual(interview(setup, [...answers, 'extra']), result)
+})
+test('commands cannot be triggered by an ordinary sentence', () => {
+  assert.equal(interview(setup, ['I had to stop a rollout.']).done, false)
+  const end = interview(setup, ['Yes', 'stop'])
+  assert.equal(end.done, true)
+  assert.equal(end.turns.length, 1)
+})
