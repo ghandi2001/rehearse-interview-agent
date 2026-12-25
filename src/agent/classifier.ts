@@ -1,3 +1,5 @@
+import { examplesFa } from './fa'
+import { normalize as normalizeFa } from '../lib/persian'
 // Labelled answer fragments, separate from the evaluation inputs.
 const examples = {
   gap: [
@@ -72,51 +74,59 @@ const examples = {
 }
 export type Intent = keyof typeof examples
 type Vector = Map<string, number>
-const rows = Object.entries(examples).flatMap(([label, samples]) =>
-  samples.map((sample) => ({ label: label as Intent, tokens: features(sample) })),
-)
+const fit = (samplesByIntent: Record<Intent, string[]>, persian: boolean) => {
+  const rows = Object.entries(samplesByIntent).flatMap(([label, samples]) =>
+    samples.map((sample) => ({ label: label as Intent, tokens: features(sample) })),
+  )
 
-function features(text: string) {
-  const tokens =
-    text
-      .toLowerCase()
-      .replaceAll('’', "'")
-      .match(/[a-z']+/g) ?? []
-  return [...new Set([...tokens, ...tokens.slice(1).map((w, i) => tokens[i] + ' ' + w)])]
-}
-
-// Fit a nearest-centroid classifier in TF-IDF space once, at module load.
-const df: Vector = new Map()
-for (const { tokens } of rows) for (const t of tokens) df.set(t, (df.get(t) ?? 0) + 1)
-function normalize(v: Vector) {
-  const length = Math.hypot(...v.values()) || 1
-  for (const [t, weight] of v) v.set(t, weight / length)
-  return v
-}
-function vector(tokens: string[]) {
-  const v: Vector = new Map()
-  for (const t of tokens) if (df.has(t)) v.set(t, Math.log((rows.length + 1) / (1 + df.get(t)!)) + 1)
-  return normalize(v)
-}
-const centroids = new Map<Intent, Vector>()
-for (const { label, tokens } of rows) {
-  const center: Vector = centroids.get(label) ?? new Map()
-  for (const [t, value] of vector(tokens)) center.set(t, (center.get(t) ?? 0) + value)
-  centroids.set(label, center)
-}
-for (const v of centroids.values()) normalize(v)
-
-export function classify(answer: string): Intent {
-  const v = vector(features(answer))
-  let best: Intent = 'vague',
-    score = 0.1
-  for (const [label, center] of centroids) {
-    let similarity = 0
-    for (const [t, value] of v) similarity += value * (center.get(t) ?? 0)
-    if (similarity > score) {
-      best = label
-      score = similarity
-    }
+  function features(text: string) {
+    const tokens = persian
+      ? (normalizeFa(text).match(/[\p{L}']+/gu) ?? [])
+      : (text
+          .toLowerCase()
+          .replaceAll('’', "'")
+          .match(/[a-z']+/g) ?? [])
+    return [...new Set([...tokens, ...tokens.slice(1).map((w, i) => tokens[i] + ' ' + w)])]
   }
-  return best
+
+  // Fit a nearest-centroid classifier in TF-IDF space once, at module load.
+  const df: Vector = new Map()
+  for (const { tokens } of rows) for (const t of tokens) df.set(t, (df.get(t) ?? 0) + 1)
+  function normalize(v: Vector) {
+    const length = Math.hypot(...v.values()) || 1
+    for (const [t, weight] of v) v.set(t, weight / length)
+    return v
+  }
+  function vector(tokens: string[]) {
+    const v: Vector = new Map()
+    for (const t of tokens) if (df.has(t)) v.set(t, Math.log((rows.length + 1) / (1 + df.get(t)!)) + 1)
+    return normalize(v)
+  }
+  const centroids = new Map<Intent, Vector>()
+  for (const { label, tokens } of rows) {
+    const center: Vector = centroids.get(label) ?? new Map()
+    for (const [t, value] of vector(tokens)) center.set(t, (center.get(t) ?? 0) + value)
+    centroids.set(label, center)
+  }
+  for (const v of centroids.values()) normalize(v)
+
+  return (answer: string): Intent => {
+    const v = vector(features(answer))
+    let best: Intent = 'vague',
+      score = 0.1
+    for (const [label, center] of centroids) {
+      let similarity = 0
+      for (const [t, value] of v) similarity += value * (center.get(t) ?? 0)
+      if (similarity > score) {
+        best = label
+        score = similarity
+      }
+    }
+    return best
+  }
+}
+const english = fit(examples, false)
+const persian = fit(examplesFa, true)
+export function classify(answer: string) {
+  return /[\u0600-\u06ff]/.test(answer) ? persian(answer) : english(answer)
 }

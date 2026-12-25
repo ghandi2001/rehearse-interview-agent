@@ -67,3 +67,11 @@ test('commands cannot be triggered by an ordinary sentence', () => {
   assert.equal(end.done, true)
   assert.equal(end.turns.length, 1)
 })
+
+test('an English résumé can be used in a Persian session without changing English replay', () => {
+  const english = interview(setup)
+  const persian = interview({ ...setup, language: 'fa' })
+  assert.match(persian.message, /رزومه.*SQL/)
+  assert.match(english.message, /résumé mentions SQL/)
+  assert.deepEqual(interview(setup), english)
+})

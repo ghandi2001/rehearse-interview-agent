@@ -1,8 +1,11 @@
+import { faNumber, normalize } from '../lib/persian'
+import { probesFa, generalFa, commandsFa, restateFa } from './fa'
 import { classify, type Intent } from './classifier'
-import { topics, requirements, evidence } from './topics'
+import { topics, requirements, evidence, requirementsFa, evidenceFa } from './topics'
 
 export type Version = 1 | 2 | 3
 export interface Setup {
+  language?: 'en' | 'fa'
   job: string
   resume: string
   length: number
@@ -28,6 +31,30 @@ const general = [
   'Which part of this role would stretch your skills the most?',
 ]
 function opening(setup: Setup, position: number, version: Version): Turn {
+  if (setup.language === 'fa') {
+    const list = version === 1 ? topics(setup.job) : requirementsFa(setup.job)
+    const topic = list[position]
+    if (!topic)
+      return {
+        kind: 'general',
+        topic: 'تجربهٔ کاری',
+        question: generalFa[(position - list.length) % generalFa.length],
+      }
+    const kind =
+      version === 1
+        ? setup.resume.toLowerCase().includes(topic.toLowerCase())
+          ? 'match'
+          : 'assumed'
+        : evidenceFa(setup.resume, topic)
+    const questions = {
+      match: 'در رزومه‌تان از ' + topic + ' نام برده‌اید. می‌توانید مثالی از کاربرد آن در کارتان بزنید؟',
+      assumed: 'در آخرین پروژه چطور از ' + topic + ' استفاده کردید؟',
+      requirement: 'آیا تا به حال در یک پروژهٔ شخصی یا شغلی با ' + topic + ' کار کرده‌اید؟',
+      gap: 'برای یادگیری ' + topic + ' چه قدمی برمی‌دارید؟',
+      learning: 'در مسیر یادگیری ' + topic + ' تا امروز چه تمرینی انجام داده‌اید؟',
+    }
+    return { topic, kind, question: questions[kind] }
+  }
   const list = version === 1 ? topics(setup.job) : requirements(setup.job)
   const topic = list[position]
   if (!topic)
@@ -62,10 +89,12 @@ const probes: Record<Intent, string> = {
   vague: 'Could you share a specific example?',
 }
 
-const complete = (turns: Turn[]): Result => ({
+const complete = (turns: Turn[], fa = false): Result => ({
   turns,
   done: true,
-  message: 'Thank you. Your practice interview is complete.',
+  message: fa
+    ? 'مصاحبه به پایان رسید. ممنون از وقتی که گذاشتید.'
+    : 'Thank you. Your practice interview is complete.',
 })
 const skip =
   /^(?:please )?(?:skip|pass|next)(?: (?:this one|this question|question))?(?:,? please)?[.!]?$/i
@@ -75,6 +104,22 @@ const clarify =
 
 export function interpret(answer: string) {
   const intent = classify(answer)
+  if (/[\u0600-\u06ff]/.test(answer)) {
+    const text = normalize(answer)
+    if (
+      /^(?:نه|خیر)(?:$|[،,.! ]|؟)|ندارم|نکرده ام|کار نکردم|بلد نیستم|نمی دانم|نمی توانم|نمی دونم|تجربه نداشتم/.test(
+        text,
+      )
+    )
+      return 'gap'
+    if (intent === 'obstacle' || /شکست|با مشکل|اختلاف نظر/.test(text)) return 'obstacle'
+    if (
+      /(?:^| )(?:ما|تیم ما|گروه ما|تیممان)(?: |$)|کردیم|دادیم|ساختیم|توانستیم|\bwe\b/.test(text) &&
+      !/(^| )(من|خودم)( |$)/.test(text)
+    )
+      return 'team'
+    if (/\d+(?:\.\d+)?\s*(?:%|درصد|ثانیه|ساعت|دقیقه|تومان)/.test(text)) return 'impact'
+  }
   if (
     /^(?:no[,.! ]|no$)|\b(?:never (?:used|tried|worked)|no experience|haven['’]t used|have not used)\b/i.test(
       answer,
@@ -86,6 +131,27 @@ export function interpret(answer: string) {
   if (/\d+(?:[.,]\d+)?\s*(?:%|percent|hours?|minutes?|seconds?|ms\b)|[$€£]\d/i.test(answer))
     return 'impact'
   return intent
+}
+
+function followUpFa(turn: Turn, answer: string, previous: Turn[]): Turn {
+  const { topic } = turn
+  const kind = interpret(answer)
+  const metric = normalize(answer).match(/(\d+(?:\.\d+)?)\s*(?:%|درصد)/)?.[1]
+  const other = requirementsFa(answer).find((s) => s !== topic)
+  const repeat = previous.some((t) => t.followUp && t.kind === kind)
+  const general = topic === 'تجربهٔ کاری'
+  let question = repeat ? restateFa[kind] : probesFa[kind]
+  if (kind === 'impact' && metric) {
+    question =
+      'این تغییر ' + faNumber(Number(metric)) + '٪ را چطور اندازه گرفتید و با چه مقداری مقایسه کردید؟'
+  } else if (kind === 'gap' && !general) {
+    question = other
+      ? 'چه چیزی از تجربهٔ کار با ' + other + ' به یادگیری ' + topic + ' کمک می‌کند؟'
+      : 'برای یادگیری ' + topic + ' از کجا شروع می‌کنید؟'
+  } else if (kind === 'vague' && !general && !repeat) {
+    question = 'می‌توانید یک مثال مشخص از تجربه‌تان با ' + topic + ' بزنید؟'
+  }
+  return { kind, topic, question, followUp: true }
 }
 
 function followUp(turn: Turn, answer: string, previous: Turn[]): Turn {
@@ -121,15 +187,38 @@ function followUp(turn: Turn, answer: string, previous: Turn[]): Turn {
 
 export function interview(setup: Setup, answers: string[] = [], version: Version = 3): Result {
   const turns: Turn[] = []
+  const fa =
+    setup.language === 'fa' ||
+    (setup.language === undefined && /[\u0600-\u06ff]/.test(setup.job + setup.resume))
+  if (fa) setup = { ...setup, language: 'fa' }
   if (!setup.job.trim() || !setup.resume.trim())
-    return { turns, done: false, message: 'Please provide both a job description and a résumé.' }
+    return {
+      turns,
+      done: false,
+      message: fa
+        ? 'شرح شغل و رزومه را وارد کنید.'
+        : 'Please provide both a job description and a résumé.',
+    }
   let position = 0
   let next = opening(setup, position, version)
   for (const raw of answers) {
     const answer = raw.trim()
     if (!answer) break
     if (version === 3) {
-      if (stop.test(answer)) return complete(turns)
+      const command = fa ? normalize(answer) : answer
+      if (stop.test(answer) || (fa && commandsFa.stop.test(command))) return complete(turns, fa)
+      if (fa && (commandsFa.clarify.test(command) || clarify.test(answer))) {
+        const subject = next.topic === 'تجربهٔ کاری' ? 'این شغل' : next.topic
+        next = {
+          ...next,
+          question:
+            'به زبان ساده‌تر، ' +
+            (next.followUp
+              ? restateFa[next.kind as Intent]
+              : 'چه تجربه‌ای در زمینهٔ ' + subject + ' دارید؟'),
+        }
+        continue
+      }
       if (clarify.test(answer)) {
         const subject = next.topic === 'Experience' ? 'a relevant task' : next.topic
         next = {
@@ -140,20 +229,21 @@ export function interview(setup: Setup, answers: string[] = [], version: Version
         }
         continue
       }
-      const skipped = skip.test(answer)
+      const skipped = skip.test(answer) || (fa && commandsFa.skip.test(command))
       turns.push({ ...next, answer, skipped })
-      if (turns.length >= setup.length) return complete(turns)
+      if (turns.length >= setup.length) return complete(turns, fa)
       next =
-        skipped || next.followUp ? opening(setup, ++position, version) : followUp(next, answer, turns)
+        skipped || next.followUp
+          ? opening(setup, ++position, version)
+          : (fa ? followUpFa : followUp)(next, answer, turns)
       continue
     }
     turns.push({ ...next, answer })
-    if (turns.length >= setup.length)
-      return { turns, done: true, message: 'Thank you. Your practice interview is complete.' }
+    if (turns.length >= setup.length) return complete(turns, fa)
     if (turns.length % 2 === 0) next = opening(setup, ++position, version)
     else {
       const kind = classify(answer)
-      next = { kind, topic: next.topic, question: probes[kind] }
+      next = { kind, topic: next.topic, question: fa ? probesFa[kind] : probes[kind] }
     }
   }
   return { turns: [...turns, next], done: false, message: next.question }

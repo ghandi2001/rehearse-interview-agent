@@ -38,7 +38,10 @@ export function Session({
   reset: () => void
 }) {
   const [draft, setDraft] = useState('')
-  const { turns, done } = useMemo(() => interview(setup, answers), [setup, answers])
+  const { turns, done } = useMemo(
+    () => interview({ ...setup, language: 'fa' }, answers),
+    [setup, answers],
+  )
   function submit(value: string) {
     if (!value.trim()) return
     update([...answers, value.trim()])
@@ -131,11 +134,7 @@ export function Session({
     <div className="mx-auto max-w-3xl pt-8 sm:pt-14">
       <div className="flex items-center justify-between">
         <strong className="text-base">{status}</strong>
-        <Button
-          variant="ghost"
-          className="text-muted-foreground"
-          onClick={() => submit('End interview')}
-        >
+        <Button variant="ghost" className="text-muted-foreground" onClick={() => submit('پایان مصاحبه')}>
           {t.finish}
         </Button>
       </div>
@@ -185,7 +184,7 @@ export function Session({
             maxLength={10000}
           />
           <div className="mt-5 flex flex-wrap items-center justify-between gap-2">
-            <Button variant="ghost" className="px-1 text-neutral-300" onClick={() => submit('skip')}>
+            <Button variant="ghost" className="px-1 text-neutral-300" onClick={() => submit('بعدی')}>
               <SkipBack />
               {t.skip}
             </Button>
