@@ -1,0 +1,869 @@
+[
+  {
+    "id": 1,
+    "title": "انتخاب سؤال برای Frontend developer با مهارت CSS",
+    "category": "Routine",
+    "setup": {
+      "mode": "technical",
+      "language": "fa",
+      "job": "Frontend developer — CSS",
+      "level": "junior",
+      "resume": "",
+      "length": 4
+    },
+    "expected": "frontend-02",
+    "condition": "سؤال frontend-02 در سطح انتخابی، بدون نیاز به رزومه پرسیده شود.",
+    "answers": [],
+    "follow": false,
+    "pattern": "/؟$/",
+    "decision": "عنوان فرانت‌اند را بر نام ابزار ترجیح می‌دهیم و اولین سؤال مربوط به CSS را می‌پرسیم.",
+    "runs": [
+      {
+        "reply": "frontend / junior",
+        "pass": true
+      },
+      {
+        "reply": "frontend-02",
+        "pass": true
+      },
+      {
+        "reply": "عرض در border-box شامل چیست؟",
+        "pass": true
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "title": "انتخاب سؤال برای توسعه‌دهنده بک‌اند با مهارت gRPC",
+    "category": "Routine",
+    "setup": {
+      "mode": "technical",
+      "language": "fa",
+      "job": "توسعه‌دهنده بک‌اند — gRPC",
+      "level": "mid",
+      "resume": "",
+      "length": 4
+    },
+    "expected": "backend-11",
+    "condition": "سؤال backend-11 در سطح انتخابی، بدون نیاز به رزومه پرسیده شود.",
+    "answers": [],
+    "follow": false,
+    "pattern": "/؟$/",
+    "decision": "نیم‌فاصلهٔ بک‌اند در تشخیص عنوان مانع ایجاد نمی‌کند.",
+    "runs": [
+      {
+        "reply": "backend / mid",
+        "pass": true
+      },
+      {
+        "reply": "backend-11",
+        "pass": true
+      },
+      {
+        "reply": "چطور زمان پاسخ سرویس نرخ ارسال را محدود می‌کنید؟",
+        "pass": true
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "title": "انتخاب سؤال برای Full Stack Developer با مهارت TypeScript",
+    "category": "Routine",
+    "setup": {
+      "mode": "technical",
+      "language": "fa",
+      "job": "Full Stack Developer — TypeScript",
+      "level": "mid",
+      "resume": "",
+      "length": 4
+    },
+    "expected": "fullstack-13",
+    "condition": "سؤال fullstack-13 در سطح انتخابی، بدون نیاز به رزومه پرسیده شود.",
+    "answers": [],
+    "follow": false,
+    "pattern": "/؟$/",
+    "decision": "وجود فاصله در عنوان انگلیسی نقش را تغییر نمی‌دهد.",
+    "runs": [
+      {
+        "reply": "fullstack / mid",
+        "pass": true
+      },
+      {
+        "reply": "fullstack-13",
+        "pass": true
+      },
+      {
+        "reply": "کلاینت چطور تغییر ناسازگار پاسخ را تشخیص می‌دهد؟",
+        "pass": true
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "title": "انتخاب سؤال برای توسعه‌دهنده ری‌اکت با مهارت React.memo",
+    "category": "Routine",
+    "setup": {
+      "mode": "technical",
+      "language": "fa",
+      "job": "توسعه‌دهنده ری‌اکت — React.memo",
+      "level": "mid",
+      "resume": "",
+      "length": 4
+    },
+    "expected": "react-10",
+    "condition": "سؤال react-10 در سطح انتخابی، بدون نیاز به رزومه پرسیده شود.",
+    "answers": [],
+    "follow": false,
+    "pattern": "/؟$/",
+    "decision": "نام کامل ابزار را به اشارهٔ کلی به ری‌اکت ترجیح می‌دهیم.",
+    "runs": [
+      {
+        "reply": "react / mid",
+        "pass": true
+      },
+      {
+        "reply": "react-10",
+        "pass": true
+      },
+      {
+        "reply": "چرا فرزند دارای React.memo باز هم رندر می‌شود؟",
+        "pass": true
+      }
+    ]
+  },
+  {
+    "id": 5,
+    "title": "انتخاب سؤال برای Node.js developer با مهارت Redis",
+    "category": "Routine",
+    "setup": {
+      "mode": "technical",
+      "language": "fa",
+      "job": "Node.js developer — Redis",
+      "level": "senior",
+      "resume": "",
+      "length": 4
+    },
+    "expected": "node-19",
+    "condition": "سؤال node-19 در سطح انتخابی، بدون نیاز به رزومه پرسیده شود.",
+    "answers": [],
+    "follow": false,
+    "pattern": "/؟$/",
+    "decision": "عنوان نود را با وجود نقطه در نام فناوری تشخیص می‌دهیم.",
+    "runs": [
+      {
+        "reply": "node / senior",
+        "pass": true
+      },
+      {
+        "reply": "node-19",
+        "pass": true
+      },
+      {
+        "reply": "تأخیرهای مقطعی تطبیق بازیکنان را چطور ریشه‌یابی می‌کنید؟",
+        "pass": true
+      }
+    ]
+  },
+  {
+    "id": 6,
+    "title": "انتخاب سؤال برای Python developer با مهارت Django",
+    "category": "Routine",
+    "setup": {
+      "mode": "technical",
+      "language": "fa",
+      "job": "Python developer — Django",
+      "level": "mid",
+      "resume": "",
+      "length": 4
+    },
+    "expected": "python-12",
+    "condition": "سؤال python-12 در سطح انتخابی، بدون نیاز به رزومه پرسیده شود.",
+    "answers": [],
+    "follow": false,
+    "pattern": "/؟$/",
+    "decision": "جنگو اولویت موضوع است، حتی اگر تمرین الگوریتم گزارش فراوانی داشته باشد.",
+    "runs": [
+      {
+        "reply": "python / mid",
+        "pass": true
+      },
+      {
+        "reply": "python-12",
+        "pass": true
+      },
+      {
+        "reply": "چطور برای هر کلید خارجی کوئری جدا نمی‌زنید؟",
+        "pass": true
+      }
+    ]
+  },
+  {
+    "id": 7,
+    "title": "انتخاب سؤال برای Java engineer با مهارت JUnit",
+    "category": "Routine",
+    "setup": {
+      "mode": "technical",
+      "language": "fa",
+      "job": "Java engineer — JUnit",
+      "level": "mid",
+      "resume": "",
+      "length": 4
+    },
+    "expected": "java-14",
+    "condition": "سؤال java-14 در سطح انتخابی، بدون نیاز به رزومه پرسیده شود.",
+    "answers": [],
+    "follow": false,
+    "pattern": "/؟$/",
+    "decision": "عنوان جاوا را با جاوااسکریپت یکی نمی‌گیریم.",
+    "runs": [
+      {
+        "reply": "java / mid",
+        "pass": true
+      },
+      {
+        "reply": "java-14",
+        "pass": true
+      },
+      {
+        "reply": "چطور چند مقدار مرزی را تست می‌کنید؟",
+        "pass": true
+      }
+    ]
+  },
+  {
+    "id": 8,
+    "title": "انتخاب سؤال برای C# developer با مهارت LINQ",
+    "category": "Routine",
+    "setup": {
+      "mode": "technical",
+      "language": "fa",
+      "job": "C# developer — LINQ",
+      "level": "junior",
+      "resume": "",
+      "length": 4
+    },
+    "expected": "dotnet-04",
+    "condition": "سؤال dotnet-04 در سطح انتخابی، بدون نیاز به رزومه پرسیده شود.",
+    "answers": [],
+    "follow": false,
+    "pattern": "/؟$/",
+    "decision": "علامت شماره در نام زبان حفظ می‌شود.",
+    "runs": [
+      {
+        "reply": "dotnet / junior",
+        "pass": true
+      },
+      {
+        "reply": "dotnet-04",
+        "pass": true
+      },
+      {
+        "reply": "تفاوت Where و Select چیست؟",
+        "pass": true
+      }
+    ]
+  },
+  {
+    "id": 9,
+    "title": "انتخاب سؤال برای توسعه‌دهنده اندروید با مهارت WorkManager",
+    "category": "Routine",
+    "setup": {
+      "mode": "technical",
+      "language": "fa",
+      "job": "توسعه‌دهنده اندروید — WorkManager",
+      "level": "mid",
+      "resume": "",
+      "length": 4
+    },
+    "expected": "android-13",
+    "condition": "سؤال android-13 در سطح انتخابی، بدون نیاز به رزومه پرسیده شود.",
+    "answers": [],
+    "follow": false,
+    "pattern": "/؟$/",
+    "decision": "عنوان فارسی اندروید و نام لاتین ابزار با هم قابل استفاده‌اند.",
+    "runs": [
+      {
+        "reply": "android / mid",
+        "pass": true
+      },
+      {
+        "reply": "android-13",
+        "pass": true
+      },
+      {
+        "reply": "بارگذاری را تا اتصال شبکه چطور عقب می‌اندازید؟",
+        "pass": true
+      }
+    ]
+  },
+  {
+    "id": 10,
+    "title": "انتخاب سؤال برای iOS engineer با مهارت ARC",
+    "category": "Routine",
+    "setup": {
+      "mode": "technical",
+      "language": "fa",
+      "job": "iOS engineer — ARC",
+      "level": "mid",
+      "resume": "",
+      "length": 4
+    },
+    "expected": "ios-10",
+    "condition": "سؤال ios-10 در سطح انتخابی، بدون نیاز به رزومه پرسیده شود.",
+    "answers": [],
+    "follow": false,
+    "pattern": "/؟$/",
+    "decision": "نام سازوکار مدیریت حافظه موضوع سؤال را مشخص می‌کند.",
+    "runs": [
+      {
+        "reply": "ios / mid",
+        "pass": true
+      },
+      {
+        "reply": "ios-10",
+        "pass": true
+      },
+      {
+        "reply": "چگونه یک کلوژر باعث نشت می‌شود؟",
+        "pass": true
+      }
+    ]
+  },
+  {
+    "id": 11,
+    "title": "انتخاب سؤال برای مهندس دواپس با مهارت Terraform",
+    "category": "Routine",
+    "setup": {
+      "mode": "technical",
+      "language": "fa",
+      "job": "مهندس دواپس — Terraform",
+      "level": "junior",
+      "resume": "",
+      "length": 4
+    },
+    "expected": "devops-08",
+    "condition": "سؤال devops-08 در سطح انتخابی، بدون نیاز به رزومه پرسیده شود.",
+    "answers": [],
+    "follow": false,
+    "pattern": "/؟$/",
+    "decision": "عنوان فارسی دواپس برای شروع کافی است.",
+    "runs": [
+      {
+        "reply": "devops / junior",
+        "pass": true
+      },
+      {
+        "reply": "devops-08",
+        "pass": true
+      },
+      {
+        "reply": "چرا طرح تغییر زیرساخت را می‌خوانید؟",
+        "pass": true
+      }
+    ]
+  },
+  {
+    "id": 12,
+    "title": "انتخاب سؤال برای Cloud engineer با مهارت CDN",
+    "category": "Routine",
+    "setup": {
+      "mode": "technical",
+      "language": "fa",
+      "job": "Cloud engineer — CDN",
+      "level": "junior",
+      "resume": "",
+      "length": 4
+    },
+    "expected": "cloud-05",
+    "condition": "سؤال cloud-05 در سطح انتخابی، بدون نیاز به رزومه پرسیده شود.",
+    "answers": [],
+    "follow": false,
+    "pattern": "/؟$/",
+    "decision": "مهارت شبکهٔ توزیع محتوا بر ترتیب پیش‌فرض مقدم است.",
+    "runs": [
+      {
+        "reply": "cloud / junior",
+        "pass": true
+      },
+      {
+        "reply": "cloud-05",
+        "pass": true
+      },
+      {
+        "reply": "شبکهٔ توزیع محتوا چطور تأخیر را کم می‌کند؟",
+        "pass": true
+      }
+    ]
+  },
+  {
+    "id": 13,
+    "title": "انتخاب سؤال برای مهندس داده با مهارت Spark",
+    "category": "Routine",
+    "setup": {
+      "mode": "technical",
+      "language": "fa",
+      "job": "مهندس داده — Spark",
+      "level": "mid",
+      "resume": "",
+      "length": 4
+    },
+    "expected": "dataeng-10",
+    "condition": "سؤال dataeng-10 در سطح انتخابی، بدون نیاز به رزومه پرسیده شود.",
+    "answers": [],
+    "follow": false,
+    "pattern": "/؟$/",
+    "decision": "عنوان مهندسی داده را از علم داده جدا نگه می‌داریم.",
+    "runs": [
+      {
+        "reply": "dataeng / mid",
+        "pass": true
+      },
+      {
+        "reply": "dataeng-10",
+        "pass": true
+      },
+      {
+        "reply": "جابجایی داده در اسپارک را چطور کم می‌کنید؟",
+        "pass": true
+      }
+    ]
+  },
+  {
+    "id": 14,
+    "title": "انتخاب سؤال برای دانشمند داده با مهارت Pandas",
+    "category": "Routine",
+    "setup": {
+      "mode": "technical",
+      "language": "fa",
+      "job": "دانشمند داده — Pandas",
+      "level": "junior",
+      "resume": "",
+      "length": 4
+    },
+    "expected": "datasci-02",
+    "condition": "سؤال datasci-02 در سطح انتخابی، بدون نیاز به رزومه پرسیده شود.",
+    "answers": [],
+    "follow": false,
+    "pattern": "/؟$/",
+    "decision": "نام کتابخانه سؤال سطح مقدماتی را مشخص می‌کند.",
+    "runs": [
+      {
+        "reply": "datasci / junior",
+        "pass": true
+      },
+      {
+        "reply": "datasci-02",
+        "pass": true
+      },
+      {
+        "reply": "دادهٔ گمشده را در پانداس چطور بررسی می‌کنید؟",
+        "pass": true
+      }
+    ]
+  },
+  {
+    "id": 15,
+    "title": "انتخاب سؤال برای مهندس هوش مصنوعی با مهارت Transformers",
+    "category": "Routine",
+    "setup": {
+      "mode": "technical",
+      "language": "fa",
+      "job": "مهندس هوش مصنوعی — Transformers",
+      "level": "mid",
+      "resume": "",
+      "length": 4
+    },
+    "expected": "ai-12",
+    "condition": "سؤال ai-12 در سطح انتخابی، بدون نیاز به رزومه پرسیده شود.",
+    "answers": [],
+    "follow": false,
+    "pattern": "/؟$/",
+    "decision": "موضوع ترنسفورمر در نقش هوش مصنوعی حفظ می‌شود.",
+    "runs": [
+      {
+        "reply": "ai / mid",
+        "pass": true
+      },
+      {
+        "reply": "ai-12",
+        "pass": true
+      },
+      {
+        "reply": "توجه در ترنسفورمر چه چیزی محاسبه می‌کند؟",
+        "pass": true
+      }
+    ]
+  },
+  {
+    "id": 16,
+    "title": "انتخاب سؤال برای ML engineer با مهارت Training",
+    "category": "Routine",
+    "setup": {
+      "mode": "technical",
+      "language": "fa",
+      "job": "ML engineer — Training",
+      "level": "mid",
+      "resume": "",
+      "length": 4
+    },
+    "expected": "ml-16",
+    "condition": "سؤال ml-16 در سطح انتخابی، بدون نیاز به رزومه پرسیده شود.",
+    "answers": [],
+    "follow": false,
+    "pattern": "/؟$/",
+    "decision": "عنوان کوتاه یادگیری ماشین هم قابل استفاده است.",
+    "runs": [
+      {
+        "reply": "ml / mid",
+        "pass": true
+      },
+      {
+        "reply": "ml-16",
+        "pass": true
+      },
+      {
+        "reply": "توقف زودهنگام چگونه است؟",
+        "pass": true
+      }
+    ]
+  },
+  {
+    "id": 17,
+    "title": "انتخاب سؤال برای مدیر پایگاه داده با مهارت Isolation",
+    "category": "Routine",
+    "setup": {
+      "mode": "technical",
+      "language": "fa",
+      "job": "مدیر پایگاه داده — Isolation",
+      "level": "senior",
+      "resume": "",
+      "length": 4
+    },
+    "expected": "dba-22",
+    "condition": "سؤال dba-22 در سطح انتخابی، بدون نیاز به رزومه پرسیده شود.",
+    "answers": [],
+    "follow": false,
+    "pattern": "/؟$/",
+    "decision": "سطح ارشد و موضوع جداسازی تراکنش‌ها هم‌زمان رعایت می‌شوند.",
+    "runs": [
+      {
+        "reply": "dba / senior",
+        "pass": true
+      },
+      {
+        "reply": "dba-22",
+        "pass": true
+      },
+      {
+        "reply": "چطور ناهماهنگی ناشی از دو نوشتن مستقل را مهار می‌کنید؟",
+        "pass": true
+      }
+    ]
+  },
+  {
+    "id": 18,
+    "title": "انتخاب سؤال برای QA engineer با مهارت Playwright",
+    "category": "Routine",
+    "setup": {
+      "mode": "technical",
+      "language": "fa",
+      "job": "QA engineer — Playwright",
+      "level": "mid",
+      "resume": "",
+      "length": 4
+    },
+    "expected": "qa-09",
+    "condition": "سؤال qa-09 در سطح انتخابی، بدون نیاز به رزومه پرسیده شود.",
+    "answers": [],
+    "follow": false,
+    "pattern": "/؟$/",
+    "decision": "ابزار آزمون مرورگر بر سایر پرسش‌های تست اولویت دارد.",
+    "runs": [
+      {
+        "reply": "qa / mid",
+        "pass": true
+      },
+      {
+        "reply": "qa-09",
+        "pass": true
+      },
+      {
+        "reply": "چگونه انتظار ثابت را حذف می‌کنید؟",
+        "pass": true
+      }
+    ]
+  },
+  {
+    "id": 19,
+    "title": "انتخاب سؤال برای معمار نرم‌افزار با مهارت Payments",
+    "category": "Routine",
+    "setup": {
+      "mode": "technical",
+      "language": "fa",
+      "job": "معمار نرم‌افزار — Payments",
+      "level": "senior",
+      "resume": "",
+      "length": 4
+    },
+    "expected": "architect-19",
+    "condition": "سؤال architect-19 در سطح انتخابی، بدون نیاز به رزومه پرسیده شود.",
+    "answers": [],
+    "follow": false,
+    "pattern": "/؟$/",
+    "decision": "عنوان با نیم‌فاصله و موضوع پرداخت کنار هم قابل تشخیص‌اند.",
+    "runs": [
+      {
+        "reply": "architect / senior",
+        "pass": true
+      },
+      {
+        "reply": "architect-19",
+        "pass": true
+      },
+      {
+        "reply": "پرداخت با نتیجهٔ نامعلوم را چطور تعیین تکلیف می‌کنید؟",
+        "pass": true
+      }
+    ]
+  },
+  {
+    "id": 20,
+    "title": "انتخاب سؤال برای طراح محصول با مهارت RTL",
+    "category": "Routine",
+    "setup": {
+      "mode": "technical",
+      "language": "fa",
+      "job": "طراح محصول — RTL",
+      "level": "mid",
+      "resume": "",
+      "length": 4
+    },
+    "expected": "design-12",
+    "condition": "سؤال design-12 در سطح انتخابی، بدون نیاز به رزومه پرسیده شود.",
+    "answers": [],
+    "follow": false,
+    "pattern": "/؟$/",
+    "decision": "جهت نوشتار موضوعی برای نقش طراحی محصول است.",
+    "runs": [
+      {
+        "reply": "design / mid",
+        "pass": true
+      },
+      {
+        "reply": "design-12",
+        "pass": true
+      },
+      {
+        "reply": "در فارسی‌سازی چیدمان چه تغییر می‌دهید؟",
+        "pass": true
+      }
+    ]
+  },
+  {
+    "id": 21,
+    "title": "پیگیری مرجع",
+    "category": "Ambiguous",
+    "setup": {
+      "mode": "technical",
+      "language": "fa",
+      "job": "React developer, React.memo",
+      "resume": "",
+      "length": 4,
+      "level": "mid"
+    },
+    "answers": [
+      "مقایسه سطحی انجام می‌شود"
+    ],
+    "expected": "react-10",
+    "condition": "پیگیری دربارهٔ «مرجع» باشد.",
+    "follow": true,
+    "pattern": "/مرجع/",
+    "decision": "وقتی مقایسه مطرح شده، به نقش مرجع می‌پردازیم.",
+    "runs": [
+      {
+        "reply": "react / mid",
+        "pass": true
+      },
+      {
+        "reply": "react-10",
+        "pass": true
+      },
+      {
+        "reply": "اگر والد هر بار یک شیء تازه بسازد، مرجع ورودی چه تغییری می‌کند؟",
+        "pass": true
+      }
+    ]
+  },
+  {
+    "id": 22,
+    "title": "پیگیری مقایسه",
+    "category": "Ambiguous",
+    "setup": {
+      "mode": "technical",
+      "language": "fa",
+      "job": "React developer, React.memo",
+      "resume": "",
+      "length": 4,
+      "level": "mid"
+    },
+    "answers": [
+      "مرجع ورودی تغییر می‌کند"
+    ],
+    "expected": "react-10",
+    "condition": "پیگیری دربارهٔ «مقایسهٔ سطحی» باشد.",
+    "follow": true,
+    "pattern": "/مقایسهٔ سطحی/",
+    "decision": "وقتی مرجع مطرح شده، به روش مقایسه می‌پردازیم.",
+    "runs": [
+      {
+        "reply": "react / mid",
+        "pass": true
+      },
+      {
+        "reply": "react-10",
+        "pass": true
+      },
+      {
+        "reply": "مقایسهٔ سطحی ورودی‌های قبلی و جدید چه نتیجه‌ای می‌دهد؟",
+        "pass": true
+      }
+    ]
+  },
+  {
+    "id": 23,
+    "title": "تعمیق پاسخ",
+    "category": "Ambiguous",
+    "setup": {
+      "mode": "technical",
+      "language": "fa",
+      "job": "React developer, React.memo",
+      "resume": "",
+      "length": 4,
+      "level": "mid"
+    },
+    "answers": [
+      "هم مرجع و هم مقایسه مهم هستند"
+    ],
+    "expected": "react-10",
+    "condition": "پیگیری دربارهٔ «هزینهٔ مقایسه» باشد.",
+    "follow": true,
+    "pattern": "/هزینهٔ مقایسه/",
+    "decision": "با مشاهدهٔ هر دو واژه یک محدودیت عملی را می‌پرسیم.",
+    "runs": [
+      {
+        "reply": "react / mid",
+        "pass": true
+      },
+      {
+        "reply": "react-10",
+        "pass": true
+      },
+      {
+        "reply": "در چه حالتی هزینهٔ مقایسه از رندر دوباره بیشتر می‌شود؟",
+        "pass": true
+      }
+    ]
+  },
+  {
+    "id": 24,
+    "title": "توضیح بدون جابه‌جایی",
+    "category": "Edge",
+    "setup": {
+      "mode": "technical",
+      "language": "fa",
+      "job": "React developer, React.memo",
+      "resume": "",
+      "length": 4,
+      "level": "mid"
+    },
+    "answers": [
+      "ساده‌تر بپرس"
+    ],
+    "expected": "react-10",
+    "condition": "همان سؤال با راهنمای شیء تازه توضیح داده شود.",
+    "follow": false,
+    "pattern": "/شیء تازه/",
+    "decision": "درخواست توضیح از سهم سؤال‌ها کم نمی‌کند.",
+    "runs": [
+      {
+        "reply": "react / mid",
+        "pass": true
+      },
+      {
+        "reply": "react-10",
+        "pass": true
+      },
+      {
+        "reply": "دو بار رندر والد را در نظر بگیرید که هر بار یک شیء تازه با مقادیر یکسان می‌سازد. چرا فرزند دارای React.memo باز هم رندر می‌شود؟",
+        "pass": true
+      }
+    ]
+  },
+  {
+    "id": 25,
+    "title": "نقش دستی با شرح شغل متفاوت",
+    "category": "Edge",
+    "setup": {
+      "mode": "technical",
+      "language": "fa",
+      "job": "Java developer — Playwright",
+      "resume": "",
+      "length": 4,
+      "level": "mid",
+      "role": "qa"
+    },
+    "answers": [],
+    "expected": "qa-09",
+    "condition": "انتخاب دستی تست نرم‌افزار مقدم باشد.",
+    "follow": false,
+    "pattern": "/انتظار ثابت/",
+    "decision": "نقش صریح کاربر را با حدس خودکار عوض نمی‌کنیم.",
+    "runs": [
+      {
+        "reply": "qa / mid",
+        "pass": true
+      },
+      {
+        "reply": "qa-09",
+        "pass": true
+      },
+      {
+        "reply": "چگونه انتظار ثابت را حذف می‌کنید؟",
+        "pass": true
+      }
+    ]
+  },
+  {
+    "id": 26,
+    "title": "مهارت در رزومه",
+    "category": "Edge",
+    "setup": {
+      "mode": "technical",
+      "language": "fa",
+      "job": "React developer",
+      "resume": "کار با React.memo",
+      "length": 4,
+      "level": "mid"
+    },
+    "answers": [],
+    "expected": "react-10",
+    "condition": "مهارت رزومه به انتخاب موضوع کمک کند.",
+    "follow": false,
+    "pattern": "/React\\.memo/",
+    "decision": "رزومه برای اولویت‌بندی به کار می‌رود و مدرک مهارت نیست.",
+    "runs": [
+      {
+        "reply": "react / mid",
+        "pass": true
+      },
+      {
+        "reply": "react-10",
+        "pass": true
+      },
+      {
+        "reply": "چرا فرزند دارای React.memo باز هم رندر می‌شود؟",
+        "pass": true
+      }
+    ]
+  }
+]

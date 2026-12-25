@@ -44,7 +44,7 @@ function reply(
     length,
   )
 }
-export const cases = [
+export const cases: Case[] = [
   test(
     'Shared technical skill',
     'Routine',
@@ -280,4 +280,18 @@ export const cases = [
     'Ask how they responded to the setback.',
     /respond|recover/i,
   ),
+  {
+    title: 'Technical mode follows the missing comparison concept',
+    category: 'Routine',
+    setup: {
+      job: 'React developer, React.memo',
+      resume: '',
+      mode: 'technical',
+      level: 'mid',
+      length: 4,
+    },
+    answers: ['مرجع ورودی تغییر می‌کند'],
+    condition: 'Ask about shallow comparison after the candidate mentions reference identity.',
+    check: /مقایسهٔ سطحی/,
+  },
 ]

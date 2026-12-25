@@ -363,3 +363,12 @@ export function evidenceFa(raw: string, topic: string) {
   }
   return 'requirement'
 }
+
+// Match whole phrases in either script, keeping punctuation inside names such as C# and Node.js.
+export function phraseMatcher(input: string) {
+  const text = normalize(input)
+  return (phrase: string) => {
+    const key = normalize(phrase).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+    return !!key && new RegExp('(?:^|[^\\p{L}\\p{N}])' + key + '(?=$|[^\\p{L}\\p{N}])', 'u').test(text)
+  }
+}

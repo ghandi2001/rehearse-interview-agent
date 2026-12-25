@@ -26,7 +26,7 @@ const log = [
   '# Interviewer decision log',
   'Each run replays all ' +
     cases.length +
-    ' synthetic English cases. The full reply is the evidence. A pass means it matched the case’s stated wording check. See results.json for the regular expressions and exact input strings.',
+    ' synthetic cases, including technical mode. The full reply is the evidence. A pass means it matched the case’s stated wording check. See results.json for the regular expressions and exact input strings.',
   '| Version | Passed | Improved vs baseline | Regressed vs baseline | Decision |',
   '| --- | --- | --- | --- | --- |',
   ...summary.map(({ passed, improved, regressed }, i) =>
@@ -115,3 +115,60 @@ for (const row of persian) {
 }
 writeFileSync('eval/results.fa.json', JSON.stringify(persian, null, 2) + '\n')
 writeFileSync('eval/DECISIONS.fa.md', report.join('\n\n') + '\n')
+
+import { technicalCases } from './technical.cases'
+import { technicalDecisions } from './technical.decisions'
+import { questionById } from '../src/agent/questionBank'
+if (technicalCases.length !== technicalDecisions.length) throw Error('Missing technical decision')
+const technical = technicalCases.map(({ check, ...fixture }, i) => {
+  const { setup, answers, expected, follow } = fixture
+  const { turns, message } = interview(setup, answers)
+  const current = turns.at(-1)
+  const question = questionById(current?.questionId ?? '')
+  const expectedRole = expected.split('-')[0]
+  return {
+    id: i + 1,
+    ...fixture,
+    pattern: check.toString(),
+    decision: technicalDecisions[i],
+    runs: [
+      {
+        reply: question ? question.role + ' / ' + question.level : '—',
+        pass: question?.role === expectedRole && question?.level === setup.level,
+      },
+      { reply: current?.questionId ?? '—', pass: current?.questionId === expected },
+      {
+        reply: message,
+        pass:
+          !!current &&
+          !!current.followUp === follow &&
+          check.test(message) &&
+          (answers[0] !== 'ساده‌تر بپرس' || turns.length === 1),
+      },
+    ],
+  }
+})
+const checks = ['نقش و سطح', 'انتخاب سؤال', 'متن و پیگیری']
+const totals = checks.map((name, i) => ({
+  name,
+  passed: technical.filter((row) => row.runs[i].pass).length,
+}))
+console.table(totals)
+const techReport = [
+  '# ارزیابی تمرین فنی',
+  'سه بررسی مستقل روی ' +
+    faNumber(technical.length) +
+    ' نمونهٔ ساختگی انجام شد. این بررسی‌ها نمرهٔ کارجو یا برآورد کیفیت علمی پاسخ‌ها نیستند.',
+  ...totals.map((t) => t.name + ' — ' + faNumber(t.passed) + ' موفق'),
+  ...technical.flatMap((r) => [
+    '## ' + faNumber(r.id) + ' ـ ' + r.title,
+    '**ورودی** ' + JSON.stringify(r.setup),
+    '**پاسخ‌ها** ' + JSON.stringify(r.answers),
+    '**شرط** ' + r.condition,
+    ...r.runs.map((run, i) => '**' + checks[i] + ' · ' + verdict(run.pass) + '** ' + run.reply),
+    '**تصمیم** ' + r.decision,
+  ]),
+]
+writeFileSync('eval/technical.results.json', JSON.stringify(technical, null, 2) + '\n')
+writeFileSync('eval/TECHNICAL.md', techReport.join('\n\n') + '\n')
+if (technical.some((r) => r.runs.some((run) => !run.pass))) process.exitCode = 1

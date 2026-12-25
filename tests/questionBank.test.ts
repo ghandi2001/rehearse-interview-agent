@@ -39,3 +39,40 @@ test('bilingual prompts, concepts, coaching and attribution are complete', () =>
     } else assert.equal(q.reported_frequency, null)
   }
 })
+
+import { detectRole } from '../src/agent/roleDetector'
+import { selectQuestions } from '../src/agent/questionBank'
+import { technicalFeedback } from '../src/agent/technicalFeedback'
+
+test('role detection handles both scripts and keeps language names distinct', () => {
+  for (const role of roles) {
+    for (const name of [role.en, role.fa]) assert.equal(detectRole(name)?.id, role.id, name)
+  }
+  assert.equal(detectRole('JavaScript')?.id, 'frontend')
+  assert.equal(detectRole('react')?.id, 'react')
+  assert.equal(detectRole('reactive'), undefined)
+  assert.equal(detectRole('كتابدار'), undefined)
+  assert.equal(detectRole('توسعه‌دهنده پايتون')?.id, 'python')
+})
+test('skill ordering is deterministic and repeated sessions rotate through every level', () => {
+  for (const role of roles)
+    for (const level of ['junior', 'mid', 'senior'] as const) {
+      const setup = { role: role.id, level, job: '', resume: '', length: 8 }
+      const group = selectQuestions(setup)
+      assert.equal(group.length, level === 'mid' ? 9 : 8)
+      for (const [offset, q] of group.entries()) {
+        assert.equal(q.role, role.id)
+        assert.equal(q.level, level)
+        assert.equal(selectQuestions({ ...setup, offset })[0].id, q.id)
+      }
+    }
+})
+test('each reference covers both keywords and either missing keyword leads to its own probe', () => {
+  for (const q of questions) {
+    const all = technicalFeedback(q, q.reference_answer_fa)
+    assert.deepEqual(all.missing, [], q.id)
+    assert.equal(all.followUp, q.follow_ups[2])
+    assert.equal(technicalFeedback(q, '').followUp, q.follow_ups[0])
+    assert.equal(technicalFeedback(q, q.expected_concepts[0]).followUp, q.follow_ups[1], q.id)
+  }
+})

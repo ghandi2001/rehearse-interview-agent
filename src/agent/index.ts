@@ -1,3 +1,5 @@
+import { selectQuestions, type Level } from './questionBank'
+import { technicalFeedback } from './technicalFeedback'
 import { faNumber, normalize } from '../lib/persian'
 import { probesFa, generalFa, commandsFa, restateFa } from './fa'
 import { classify, type Intent } from './classifier'
@@ -6,11 +8,16 @@ import { topics, requirements, evidence, requirementsFa, evidenceFa } from './to
 export type Version = 1 | 2 | 3
 export interface Setup {
   language?: 'en' | 'fa'
+  mode?: 'practice' | 'technical'
+  role?: string
+  level?: Level
+  offset?: number
   job: string
   resume: string
   length: number
 }
 export interface Turn {
+  questionId?: string
   question: string
   topic: string
   kind: string
@@ -187,11 +194,14 @@ function followUp(turn: Turn, answer: string, previous: Turn[]): Turn {
 
 export function interview(setup: Setup, answers: string[] = [], version: Version = 3): Result {
   const turns: Turn[] = []
+  const bank = version === 3 && setup.mode === 'technical' ? selectQuestions(setup) : undefined
   const fa =
+    !!bank ||
     setup.language === 'fa' ||
     (setup.language === undefined && /[\u0600-\u06ff]/.test(setup.job + setup.resume))
   if (fa) setup = { ...setup, language: 'fa' }
-  if (!setup.job.trim() || !setup.resume.trim())
+  if (bank && !bank.length) return { turns, done: false, message: 'نقش شغلی را انتخاب کنید.' }
+  if (!bank && (!setup.job.trim() || !setup.resume.trim()))
     return {
       turns,
       done: false,
@@ -200,7 +210,12 @@ export function interview(setup: Setup, answers: string[] = [], version: Version
         : 'Please provide both a job description and a résumé.',
     }
   let position = 0
-  let next = opening(setup, position, version)
+  function ask(): Turn {
+    if (!bank) return opening(setup, position, version)
+    const q = bank[position]
+    return { question: q.question_fa, topic: q.category, questionId: q.id, kind: 'technical' }
+  }
+  let next = ask()
   for (const raw of answers) {
     const answer = raw.trim()
     if (!answer) break
@@ -208,6 +223,14 @@ export function interview(setup: Setup, answers: string[] = [], version: Version
       const command = fa ? normalize(answer) : answer
       if (stop.test(answer) || (fa && commandsFa.stop.test(command))) return complete(turns, fa)
       if (fa && (commandsFa.clarify.test(command) || clarify.test(answer))) {
+        if (bank) {
+          const q = bank[position]
+          const prompt = next.followUp
+            ? technicalFeedback(q, turns.at(-1)!.answer!).followUp
+            : q.question_fa
+          next = { ...next, question: q.hint_fa + ' ' + prompt }
+          continue
+        }
         const subject = next.topic === 'تجربهٔ کاری' ? 'این شغل' : next.topic
         next = {
           ...next,
@@ -232,10 +255,13 @@ export function interview(setup: Setup, answers: string[] = [], version: Version
       const skipped = skip.test(answer) || (fa && commandsFa.skip.test(command))
       turns.push({ ...next, answer, skipped })
       if (turns.length >= setup.length) return complete(turns, fa)
-      next =
-        skipped || next.followUp
-          ? opening(setup, ++position, version)
-          : (fa ? followUpFa : followUp)(next, answer, turns)
+      if (skipped || next.followUp) {
+        position++
+        if (bank && position >= bank.length) return complete(turns, fa)
+        next = ask()
+      } else if (bank) {
+        next = { ...next, followUp: true, question: technicalFeedback(bank[position], answer).followUp }
+      } else next = (fa ? followUpFa : followUp)(next, answer, turns)
       continue
     }
     turns.push({ ...next, answer })

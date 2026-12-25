@@ -32,4 +32,5 @@ export const decisions = [
   'Keep whitespace from advancing the interview. The same opening remains available.',
   'Cannot write expresses a gap even with a skill keyword. Include cannot in the negative cues.',
   'A missed deadline is more informative than the pronoun we. Keep the obstacle classification ahead of team ownership.',
+  'Require documents only for experience interviews. In technical practice, use the requested skill and probe the concept missing from the answer.',
 ]

@@ -75,3 +75,47 @@ test('an English résumé can be used in a Persian session without changing Engl
   assert.match(english.message, /résumé mentions SQL/)
   assert.deepEqual(interview(setup), english)
 })
+
+import { technicalCases } from '../eval/technical.cases'
+import { technicalDecisions } from '../eval/technical.decisions'
+import technicalResults from '../eval/technical.results.json'
+
+test('technical evaluation records reproduce the selected question and probe', () => {
+  assert.equal(technicalCases.length, technicalResults.length)
+  technicalCases.forEach(({ setup, answers, check, expected, follow }, i) => {
+    const reply = interview(setup, answers)
+    const turn = reply.turns.at(-1)!
+    assert.equal(turn.questionId, expected)
+    assert.equal(!!turn.followUp, follow)
+    assert.match(reply.message, check)
+    const published = technicalResults[i]
+    assert.deepEqual(published.setup, setup)
+    assert.deepEqual(published.answers, answers)
+    assert.equal(published.decision, technicalDecisions[i])
+    assert.equal(published.runs[2].reply, reply.message)
+    assert.ok(published.runs.every((r) => r.pass))
+  })
+})
+
+test('technical session accepts optional documents, handles commands and respects the turn limit', () => {
+  const setup = {
+    mode: 'technical' as const,
+    role: 'react',
+    level: 'junior' as const,
+    job: '',
+    resume: '',
+    length: 8,
+  }
+  assert.equal(interview({ ...setup, role: undefined }).turns.length, 0)
+  const skipped = interview(setup, Array(8).fill('بعدی'))
+  assert.ok(skipped.done)
+  assert.equal(new Set(skipped.turns.map((t) => t.questionId)).size, 8)
+  const history = ['مثال', 'ساده‌تر بپرس', 'بعدی', 'ساده‌تر بپرس']
+  const { turns } = interview(setup, history)
+  assert.equal(turns.length, 3)
+  assert.ok(turns[1].followUp && turns[1].skipped)
+  assert.notEqual(turns[0].questionId, turns[2].questionId)
+  const stopped = interview(setup, [...history, 'پایان مصاحبه'])
+  assert.ok(stopped.done)
+  assert.deepEqual(stopped.turns, turns.slice(0, 2))
+})

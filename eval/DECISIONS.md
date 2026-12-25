@@ -1,12 +1,12 @@
 # Interviewer decision log
 
-Each run replays all 32 synthetic English cases. The full reply is the evidence. A pass means it matched the case’s stated wording check. See results.json for the regular expressions and exact input strings.
+Each run replays all 33 synthetic cases, including technical mode. The full reply is the evidence. A pass means it matched the case’s stated wording check. See results.json for the regular expressions and exact input strings.
 
 | Version | Passed | Improved vs baseline | Regressed vs baseline | Decision |
 | --- | --- | --- | --- | --- |
 | Baseline | 16 | 0 | 0 | Preserve for comparison |
 | Evidence | 27 | 11 | 0 | Keep word boundaries, aliases, optional-skill ordering and evidence cues |
-| Follow-ups | 32 | 16 | 0 | Keep command handling, ownership priority, metric and transferable skill probes |
+| Follow-ups | 33 | 17 | 0 | Keep command handling, ownership priority, metric and transferable skill probes |
 
 ## Remaining limitations
 
@@ -587,3 +587,21 @@ These cases guided the implementation. They do not measure performance on unseen
 **Follow-ups · Pass** “How did you respond to that challenge?”
 
 **Decision** A missed deadline is more informative than the pronoun we. Keep the obstacle classification ahead of team ownership.
+
+## 33. Technical mode follows the missing comparison concept · Routine
+
+**Job** "React developer, React.memo"
+
+**Résumé** ""
+
+**Answer history** ["مرجع ورودی تغییر می‌کند"] · 4 questions
+
+**Pass condition** Ask about shallow comparison after the candidate mentions reference identity.
+
+**Baseline · Fail** “Please provide both a job description and a résumé.”
+
+**Evidence · Fail** “Please provide both a job description and a résumé.”
+
+**Follow-ups · Pass** “مقایسهٔ سطحی ورودی‌های قبلی و جدید چه نتیجه‌ای می‌دهد؟”
+
+**Decision** Require documents only for experience interviews. In technical practice, use the requested skill and probe the concept missing from the answer.

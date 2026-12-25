@@ -1022,5 +1022,40 @@
       }
     ],
     "decision": "A missed deadline is more informative than the pronoun we. Keep the obstacle classification ahead of team ownership."
+  },
+  {
+    "id": 33,
+    "title": "Technical mode follows the missing comparison concept",
+    "category": "Routine",
+    "setup": {
+      "job": "React developer, React.memo",
+      "resume": "",
+      "mode": "technical",
+      "level": "mid",
+      "length": 4
+    },
+    "answers": [
+      "مرجع ورودی تغییر می‌کند"
+    ],
+    "condition": "Ask about shallow comparison after the candidate mentions reference identity.",
+    "pattern": "/مقایسهٔ سطحی/",
+    "runs": [
+      {
+        "version": 1,
+        "reply": "Please provide both a job description and a résumé.",
+        "pass": false
+      },
+      {
+        "version": 2,
+        "reply": "Please provide both a job description and a résumé.",
+        "pass": false
+      },
+      {
+        "version": 3,
+        "reply": "مقایسهٔ سطحی ورودی‌های قبلی و جدید چه نتیجه‌ای می‌دهد؟",
+        "pass": true
+      }
+    ],
+    "decision": "Require documents only for experience interviews. In technical practice, use the requested skill and probe the concept missing from the answer."
   }
 ]
