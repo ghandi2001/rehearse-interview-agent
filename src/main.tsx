@@ -1,98 +1,112 @@
-import { useRef, useState } from 'react'
+import { useState } from 'react'
 import { createRoot } from 'react-dom/client'
-import { ChartNoAxesColumn, MessagesSquare, CircleHelp, X } from 'lucide-react'
+import { ChartNoAxesColumn, MessagesSquare, CircleHelp } from 'lucide-react'
 import '@fontsource-variable/vazirmatn'
 import './styles.css'
 import { SetupPage } from './Setup'
 import { Session } from './Interview'
 import { Evaluations } from './Evaluations'
+import { DirectionProvider } from '@/components/ui/direction'
+import { Button } from '@/components/ui/button'
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
+import {
+  Dialog,
+  DialogTrigger,
+  DialogContent,
+  DialogTitle,
+  DialogHeader,
+  DialogDescription,
+} from '@/components/ui/dialog'
+import { fa } from '@/i18n/fa'
 
 function App() {
-  const [page, setPage] = useState('Practice')
+  const [page, setPage] = useState('practice')
   const [setup, setSetup] = useState({ job: '', resume: '', length: 6 })
   const [answers, setAnswers] = useState<string[] | null>(null)
-  const help = useRef<HTMLDialogElement>(null)
   return (
-    <>
-      <header>
-        <div className="bar row">
-          <button className="brand" onClick={() => setPage('Practice')}>
-            <img src="/mark.svg" alt="" width="36" height="36" />
-            Rehearse
-          </button>
-          <nav>
-            {['Practice', 'Evaluations'].map((name, i) => {
-              const Icon = i ? ChartNoAxesColumn : MessagesSquare
-              return (
-                <button
-                  key={name}
-                  onClick={() => setPage(name)}
-                  aria-current={page === name ? 'page' : undefined}
+    <DirectionProvider dir="rtl">
+      <Tabs dir="rtl" value={page} onValueChange={setPage} className="min-h-dvh flex-col gap-0">
+        <header className="border-b border-white/10 bg-neutral-950">
+          <div className="mx-auto grid max-w-6xl grid-cols-2 items-center gap-y-3 px-5 py-4 sm:grid-cols-[1fr_auto_1fr] sm:px-9 sm:py-5">
+            <Button
+              variant="ghost"
+              className="h-10 justify-self-start gap-2.5 px-0 text-2xl font-extrabold hover:bg-transparent"
+              onClick={() => setPage('practice')}
+            >
+              <img src="/mark.svg" alt="" width="36" height="36" />
+              {fa.brand}
+            </Button>
+            <TabsList
+              aria-label="بخش‌های برنامه"
+              className="order-last col-span-2 group-data-horizontal/tabs:h-11 w-full rounded-xl bg-card p-1 ring-1 ring-white/10 sm:order-none sm:col-span-1 sm:w-auto"
+            >
+              {(['practice', 'evaluations'] as const).map((key) => (
+                <TabsTrigger
+                  key={key}
+                  value={key}
+                  className="gap-2 rounded-lg px-5 text-sm dark:data-active:bg-neutral-700/70"
                 >
-                  <Icon size={18} />
-                  {name}
-                </button>
-              )
-            })}
-          </nav>
-          <button className="help" onClick={() => help.current?.showModal()}>
-            <CircleHelp size={17} />
-            How it works
-          </button>
-        </div>
-      </header>
-      <main hidden={page !== 'Practice'}>
-        {answers === null ? (
-          <SetupPage
-            setup={setup}
-            change={(s) => setSetup((prev) => ({ ...prev, ...s }))}
-            start={() => {
-              setAnswers([])
-              window.scrollTo(0, 0)
-            }}
-          />
-        ) : (
-          <Session
-            setup={setup}
-            answers={answers}
-            update={setAnswers}
-            reset={() => {
-              setAnswers(null)
-              window.scrollTo(0, 0)
-            }}
-          />
-        )}
-      </main>
-      {page === 'Evaluations' && (
-        <main>
-          <Evaluations />
+                  {key === 'practice' ? <MessagesSquare /> : <ChartNoAxesColumn />}
+                  {fa[key]}
+                </TabsTrigger>
+              ))}
+            </TabsList>
+            <Dialog>
+              <DialogTrigger asChild>
+                <Button variant="ghost" className="justify-self-end gap-2 text-muted-foreground">
+                  <CircleHelp className="size-4.5" />
+                  {fa.help}
+                </Button>
+              </DialogTrigger>
+              <DialogContent dir="rtl" className="max-h-[85dvh] overflow-y-auto p-6 sm:max-w-lg">
+                <DialogHeader>
+                  <DialogTitle className="text-xl">{fa.help}</DialogTitle>
+                  <DialogDescription>از آماده‌سازی تا مرور پاسخ‌ها</DialogDescription>
+                </DialogHeader>
+                {fa.steps.map(([title, text]) => (
+                  <section key={title}>
+                    <h3 className="font-bold">{title}</h3>
+                    <p className="mt-1 text-sm leading-7 text-neutral-300">{text}</p>
+                  </section>
+                ))}
+                {import.meta.env.VITE_COACH === 'true' && (
+                  <p className="text-sm leading-7 text-muted-foreground">
+                    برای دریافت راهنما، فقط ویژگی‌های عددی موضوع و نوع سؤال به سرویس محلی فرستاده می‌شود.
+                  </p>
+                )}
+              </DialogContent>
+            </Dialog>
+          </div>
+        </header>
+        <main className="mx-auto w-full max-w-6xl px-5 pb-12 sm:px-9">
+          <TabsContent value="practice" forceMount hidden={page !== 'practice'}>
+            {answers === null ? (
+              <SetupPage
+                setup={setup}
+                change={(s) => setSetup((old) => ({ ...old, ...s }))}
+                start={() => {
+                  setAnswers([])
+                  window.scrollTo(0, 0)
+                }}
+              />
+            ) : (
+              <Session
+                setup={setup}
+                answers={answers}
+                update={setAnswers}
+                reset={() => {
+                  setAnswers(null)
+                  window.scrollTo(0, 0)
+                }}
+              />
+            )}
+          </TabsContent>
+          <TabsContent value="evaluations">
+            <Evaluations />
+          </TabsContent>
         </main>
-      )}
-      <dialog ref={help} aria-labelledby="helpTitle">
-        <div className="row">
-          <h2 id="helpTitle">How it works</h2>
-          <button aria-label="Close" onClick={() => help.current?.close()}>
-            <X size={20} />
-          </button>
-        </div>
-        <h3>1. Add your documents</h3>
-        <p>
-          Paste a job description and résumé in English, upload a text-based PDF or TXT file, or use
-          sample data. Your text stays in this tab and clears when you reload.
-        </p>
-        <h3>2. Practice one question at a time</h3>
-        <p>
-          Choose 4, 6 or 8 questions, including follow-ups. A local text classifier and interview rules
-          choose the next question. Type “rephrase” for a simpler prompt. Skipping counts toward your
-          total.
-        </p>
-        <h3>3. Review your session</h3>
-        <p>
-          Download your answers and practice tips at the end. The Evaluations tab shows how the
-          interviewer performed on test cases. It does not grade candidates.
-        </p>
-      </dialog>
-    </>
+      </Tabs>
+    </DirectionProvider>
   )
 }
 createRoot(document.getElementById('root')!).render(<App />)

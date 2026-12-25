@@ -1,5 +1,6 @@
+import { fa } from '@/i18n/fa'
 export async function readDocument(file: File) {
-  if (file.size > 10 * 1024 * 1024) throw Error('Choose a file under 10 MB.')
+  if (file.size > 10 * 1024 * 1024) throw Error(fa.errors.large)
   let text = ''
   if (/\.txt$/i.test(file.name)) text = await file.text()
   else if (/\.pdf$/i.test(file.name)) {
@@ -16,13 +17,13 @@ export async function readDocument(file: File) {
         text += '\n'
       }
     } catch {
-      throw Error('Couldn’t open this PDF. Try pasting the text.')
+      throw Error(fa.errors.pdf)
     } finally {
       await task.destroy()
     }
-  } else throw Error('Choose a PDF or TXT file.')
-  if (!text.trim()) throw Error('No readable text found. Paste text or use a PDF with selectable text.')
-  if (text.trim().length > 50000) throw Error('Paste a shorter excerpt of up to 50,000 characters.')
+  } else throw Error(fa.errors.type)
+  if (!text.trim()) throw Error(fa.errors.empty)
+  if (text.trim().length > 50000) throw Error(fa.errors.long)
   return text.trim()
 }
 

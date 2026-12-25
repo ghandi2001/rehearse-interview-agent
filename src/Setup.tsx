@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react'
 import {
-  ArrowRight,
+  ArrowLeft,
   BriefcaseBusiness,
   FileText,
   LockKeyhole,
@@ -8,121 +8,22 @@ import {
   WandSparkles,
   X,
   ListOrdered,
-  Sparkles,
+  Undo2,
 } from 'lucide-react'
 import type { Setup } from './agent'
 import { readDocument } from './files'
+import { fa } from '@/i18n/fa'
+import { faNumber } from '@/lib/persian'
+import { Card, CardHeader, CardContent } from '@/components/ui/card'
+import { Label } from '@/components/ui/label'
+import { Textarea } from '@/components/ui/textarea'
+import { Input } from '@/components/ui/input'
+import { Button } from '@/components/ui/button'
+import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
+import { Alert, AlertDescription } from '@/components/ui/alert'
+import { Separator } from '@/components/ui/separator'
 
-const sample = {
-  job: 'Product Designer\n\nWe’re looking for a product designer to lead user research and turn customer insights into intuitive experiences. You’ll prototype in Figma, run usability testing and maintain our design systems.',
-  resume:
-    'Alex Morgan · Product Designer\n\nLed user research for a mobile banking app with 50,000 active users. Built interactive prototypes in Figma and collaborated with engineers to improve onboarding. Previously designed dashboards for a small analytics team.',
-}
-
-function DocumentBox({
-  field,
-  value,
-  onChange,
-  invalid,
-  onLoading,
-}: {
-  field: 'job' | 'resume'
-  value: string
-  onChange: (s: string) => void
-  invalid: boolean
-  onLoading: (loading: boolean) => void
-}) {
-  const file = useRef<HTMLInputElement>(null)
-  const [loading, setLoading] = useState(false)
-  const [error, setError] = useState('')
-  const job = field === 'job'
-  const Icon = job ? BriefcaseBusiness : FileText
-  const label = job ? 'Job description' : 'Your résumé'
-  async function upload(f?: File) {
-    if (!f) return
-    setLoading(true)
-    onLoading(true)
-    setError('')
-    try {
-      onChange(await readDocument(f))
-    } catch (e) {
-      setError((e as Error).message)
-    } finally {
-      setLoading(false)
-      onLoading(false)
-    }
-  }
-  return (
-    <section className={'document card ' + field}>
-      <div className="row">
-        <label htmlFor={field}>
-          <span className="tile">
-            <Icon size={20} />
-          </span>
-          {label}
-        </label>
-        <button
-          className="upload"
-          disabled={loading}
-          onClick={() => file.current?.click()}
-          aria-label={'Upload ' + label.toLowerCase()}
-        >
-          <Upload size={15} />
-          {loading ? 'Reading…' : 'Upload'}
-        </button>
-        <input
-          ref={file}
-          type="file"
-          accept=".pdf,.txt"
-          hidden
-          onChange={(e) => {
-            upload(e.target.files?.[0])
-            e.target.value = ''
-          }}
-        />
-      </div>
-      <div className={'editor ' + (invalid ? 'invalid' : '')}>
-        <textarea
-          id={field}
-          disabled={loading}
-          placeholder={job ? 'Paste the job description here…' : 'Paste your résumé here…'}
-          value={value}
-          aria-invalid={invalid}
-          maxLength={50000}
-          onChange={(e) => {
-            setError('')
-            onChange(e.target.value)
-          }}
-        />
-        <div className="row meta">
-          <span>
-            {value ? (
-              <button
-                onClick={() => {
-                  onChange('')
-                  setError('')
-                }}
-                disabled={loading}
-              >
-                <X size={14} />
-                Clear
-              </button>
-            ) : (
-              'PDF or TXT'
-            )}
-          </span>
-          <span>{value.length.toLocaleString('en-US')} characters</span>
-        </div>
-      </div>
-      {(error || invalid) && (
-        <div className="error" role="alert">
-          {error || 'Add ' + (job ? 'the job description' : 'your résumé') + ' to continue.'}
-        </div>
-      )}
-    </section>
-  )
-}
-
+type Field = 'job' | 'resume'
 export function SetupPage({
   setup,
   change,
@@ -132,65 +33,200 @@ export function SetupPage({
   change: (s: Partial<Setup>) => void
   start: () => void
 }) {
+  const job = useRef<HTMLInputElement>(null),
+    resume = useRef<HTMLInputElement>(null)
+  const refs = { job, resume }
   const [validate, setValidate] = useState(false)
-  const [pending, setPending] = useState(0)
-  const [previous, setPrevious] = useState<typeof sample>()
-  const usingSample = setup.job === sample.job && setup.resume === sample.resume
+  const [pending, setPending] = useState<Field | null>(null)
+  const [errors, setErrors] = useState({ job: '', resume: '' })
+  const [previous, setPrevious] = useState<typeof fa.sample>()
+  const sample = setup.job === fa.sample.job && setup.resume === fa.sample.resume
   function example() {
-    if (usingSample) {
+    if (sample) {
       change(previous ?? { job: '', resume: '' })
       setPrevious(undefined)
     } else {
       setPrevious({ job: setup.job, resume: setup.resume })
-      change(sample)
+      change(fa.sample)
     }
     setValidate(false)
+    setErrors({ job: '', resume: '' })
+  }
+  async function upload(field: Field, file?: File) {
+    if (!file) return
+    setPending(field)
+    setErrors((old) => ({ ...old, [field]: '' }))
+    try {
+      change({ [field]: await readDocument(file) })
+    } catch (e) {
+      setErrors((old) => ({ ...old, [field]: (e as Error).message }))
+    } finally {
+      setPending(null)
+    }
   }
   return (
     <>
-      <section className="hero">
-        <div className="eyebrow">
-          <Sparkles size={16} />
-          AI MOCK INTERVIEW
+      <section className="flex items-center justify-between gap-5 pt-9 pb-7 sm:pt-14 sm:pb-10">
+        <div>
+          <h1 className="text-3xl leading-relaxed font-extrabold sm:text-[2.4rem]">{fa.title}</h1>
+          <p className="mt-2 max-w-lg text-balance text-sm leading-7 text-neutral-400 sm:text-base sm:leading-8">
+            {fa.subtitle}
+          </p>
         </div>
-        <h1>Practice your interview</h1>
-        <p>
-          Get personalized questions and follow-ups based on the
-          <br className="wide" /> role and your experience.
-        </p>
+        <div
+          aria-hidden="true"
+          dir="ltr"
+          className="hidden h-28 w-[39%] items-center justify-between [mask-image:linear-gradient(to_right,transparent,black_22%,black_76%,transparent)] md:flex"
+        >
+          {Array.from({ length: 89 }, (_, i) => {
+            const peak = (center: number, width: number) => Math.exp(-(((i - center) / width) ** 2))
+            const h =
+              3 +
+              (peak(16, 6) * 29 +
+                peak(34, 5) * 53 +
+                peak(47, 7) * 98 +
+                peak(66, 4) * 38 +
+                peak(74, 7) * 15) *
+                (0.38 + 0.62 * Math.abs(Math.cos(i * 1.93)))
+            return (
+              <Separator
+                key={i}
+                orientation="vertical"
+                className="rounded-full bg-gradient-to-b from-neutral-600 via-neutral-200 to-neutral-600 data-vertical:w-[.56%] data-vertical:self-center"
+                style={{ height: h, opacity: 0.45 + h / 190 }}
+              />
+            )
+          })}
+        </div>
       </section>
-      <div className="row heading">
-        <h2>Interview setup</h2>
-        <button className="link" disabled={!!pending} onClick={example}>
-          <WandSparkles size={16} />
-          {usingSample ? 'Undo sample' : 'Use sample data'}
-        </button>
+      <div className="mb-4 flex items-center justify-between gap-2">
+        <h2 className="text-base font-bold sm:text-xl">{fa.setup}</h2>
+        <Button
+          variant="ghost"
+          disabled={!!pending}
+          className="gap-2 px-1 text-xs text-neutral-300 sm:text-sm"
+          onClick={example}
+        >
+          {sample ? <Undo2 /> : <WandSparkles />}
+          {sample ? fa.undo : fa.example}
+        </Button>
       </div>
-      <div className="fields">
-        {(['job', 'resume'] as const).map((field) => (
-          <DocumentBox
-            key={field}
-            field={field}
-            value={setup[field]}
-            invalid={validate && !setup[field].trim()}
-            onChange={(v) => change({ [field]: v })}
-            onLoading={(b) => setPending((n) => n + (b ? 1 : -1))}
-          />
-        ))}
+      <div className="grid gap-5 md:grid-cols-2">
+        {(['job', 'resume'] as const).map((field) => {
+          const Icon = field === 'job' ? BriefcaseBusiness : FileText
+          const value = setup[field],
+            error = errors[field] || (validate && !value.trim() ? fa.required[field] : '')
+          return (
+            <Card
+              key={field}
+              className="min-w-0 rounded-2xl [--card-spacing:1.125rem] sm:[--card-spacing:1.5rem]"
+            >
+              <CardHeader className="flex items-center justify-between">
+                <Label className="gap-3 text-base font-semibold sm:text-lg" htmlFor={field}>
+                  <span className="grid size-10 place-items-center rounded-xl bg-neutral-800 ring-1 ring-white/10">
+                    <Icon size={20} strokeWidth={1.7} />
+                  </span>
+                  {fa[field]}
+                </Label>
+                <Button
+                  variant="outline"
+                  aria-label={fa.upload + ' ' + fa[field]}
+                  disabled={!!pending}
+                  onClick={() => refs[field].current?.click()}
+                  className="h-9 gap-2 px-3 text-xs sm:text-sm"
+                >
+                  <Upload />
+                  {pending === field ? fa.reading : fa.upload}
+                </Button>
+                <Input
+                  ref={refs[field]}
+                  aria-label={fa[field]}
+                  type="file"
+                  accept=".pdf,.txt"
+                  className="hidden"
+                  onChange={(e) => {
+                    upload(field, e.target.files?.[0])
+                    e.target.value = ''
+                  }}
+                />
+              </CardHeader>
+              <CardContent>
+                <Textarea
+                  id={field}
+                  dir={value ? "auto" : "rtl"}
+                  className="h-36 resize-none rounded-xl border-white/10 p-4 leading-7 placeholder:text-neutral-400 md:h-[clamp(10rem,22vh,16rem)] dark:bg-neutral-800"
+                  disabled={pending === field}
+                  placeholder={fa.placeholders[field]}
+                  value={value}
+                  aria-invalid={!!error}
+                  maxLength={50000}
+                  onChange={(e) => {
+                    setErrors((old) => ({ ...old, [field]: '' }))
+                    change({ [field]: e.target.value })
+                  }}
+                />
+                <div className="mt-3 flex h-5 items-center justify-between text-xs text-muted-foreground">
+                  {value ? (
+                    <Button
+                      variant="ghost"
+                      size="xs"
+                      className="h-6 px-0"
+                      disabled={pending === field}
+                      onClick={() => {
+                        change({ [field]: '' })
+                        setErrors((old) => ({ ...old, [field]: '' }))
+                      }}
+                    >
+                      <X />
+                      {fa.clear}
+                    </Button>
+                  ) : (
+                    <span>
+                      فایل <bdi>PDF</bdi> یا <bdi>TXT</bdi>
+                    </span>
+                  )}
+                  <span>
+                    {faNumber(value.length)} {fa.chars}
+                  </span>
+                </div>
+                {error && (
+                  <Alert variant="destructive" className="mt-3">
+                    <AlertDescription>{error}</AlertDescription>
+                  </Alert>
+                )}
+              </CardContent>
+            </Card>
+          )
+        })}
       </div>
-      <div className="settings row">
-        <div className="length">
-          <ListOrdered size={19} /> <span>Questions</span>
-          <div className="seg" role="group" aria-label="Number of questions">
+      <div className="mt-7 flex flex-col items-center justify-between gap-6 sm:flex-row">
+        <div className="flex items-center gap-2.5 text-sm font-medium">
+          <ListOrdered size={19} className="text-neutral-400" />
+          {fa.count}
+          <ToggleGroup
+            type="single"
+            dir="rtl"
+            aria-label={fa.count}
+            className="ms-2 rounded-xl bg-card p-1 ring-1 ring-white/10"
+            spacing={1}
+            value={String(setup.length)}
+            onValueChange={(v) => {
+              if (v) change({ length: Number(v) })
+            }}
+          >
             {[4, 6, 8].map((n) => (
-              <button key={n} aria-pressed={setup.length === n} onClick={() => change({ length: n })}>
-                {n}
-              </button>
+              <ToggleGroupItem
+                key={n}
+                value={String(n)}
+                className="h-8 w-11 rounded-lg text-base text-muted-foreground data-[state=on]:bg-neutral-700 data-[state=on]:text-white"
+              >
+                {faNumber(n)}
+              </ToggleGroupItem>
             ))}
-          </div>
+          </ToggleGroup>
         </div>
-        <button
-          className="primary"
+        <Button
+          className="h-12 w-full gap-6 rounded-xl px-6 text-base font-bold sm:w-auto"
           disabled={!!pending}
           onClick={() => {
             if (!setup.job.trim() || !setup.resume.trim()) {
@@ -199,12 +235,13 @@ export function SetupPage({
             } else start()
           }}
         >
-          Start interview <ArrowRight size={19} />
-        </button>
+          {fa.start}
+          <ArrowLeft className="size-5" />
+        </Button>
       </div>
-      <p className="privacy">
-        <LockKeyhole size={14} />
-        Your documents stay on this device.
+      <p className="mt-9 flex items-center justify-center gap-2 text-xs text-neutral-400 sm:text-sm">
+        <LockKeyhole size={15} />
+        {fa.privacy}
       </p>
     </>
   )
