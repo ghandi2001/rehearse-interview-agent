@@ -1,18 +1,16 @@
-<div dir="rtl" lang="fa">
+[🇬🇧 English](README.md) | [🇮🇷 فارسی](README.fa.md)
 
-![ریهرس؛ تمرین مصاحبهٔ شغلی به زبان فارسی](docs/readme-banner.svg)
+# Rehearse | Job interview practice in Persian
 
-# ریهرس | تمرین مصاحبه شغلی
+Rehearse helps you practice talking about your experience in Persian. Give it a job description and your résumé, and it asks one question at a time. Your answers guide the follow-ups. For technical practice, you can start with just a role and experience level.
 
-ریهرس برای کسی است که می‌خواهد پیش از مصاحبهٔ واقعی، دربارهٔ تجربه‌های مرتبط با یک شغل به فارسی تمرین کند. برنامه با توجه به شرح شغل و رزومه، هر بار یک سؤال می‌پرسد. پاسخ شما موضوع سؤال پیگیری را تعیین می‌کند. در پایان می‌توانید متن گفت‌وگو و نکات تمرینی را دانلود کنید. برنامه به داوطلب نمره نمی‌دهد و دربارهٔ استخدام او تصمیم نمی‌گیرد.
+At the end, download the transcript and practice notes. Rehearse never scores candidates or makes hiring decisions.
 
-![تنظیمات مصاحبه با نمونهٔ فارسی](docs/practice.png)
+![Interview setup with the built-in Persian example](docs/practice.png)
 
-## اجرای کامل با Docker Compose
+## Run the full app with Docker Compose
 
-برای اجرای برنامه با پایگاه داده، در پوشهٔ پروژه دستورهای زیر را اجرا کنید. در اولین اجرا ممکن است دریافت تصویرها کمی طول بکشد.
-
-</div>
+Run these commands from the project root to start the app and its database. The first run may take a few minutes while Docker downloads the images.
 
 ```sh
 docker compose config -q
@@ -20,26 +18,28 @@ docker compose up -d --build --wait
 docker compose ps
 ```
 
-<div dir="rtl" lang="fa">
+[Open Rehearse](http://127.0.0.1:8080). At the start of a technical interview, the browser sends the role and experience level to the local server to select a set of questions. That set stays fixed for the session. The browser prioritizes skills and generates follow-up questions.
 
-[ریهرس را باز کنید](http://127.0.0.1:8080). در شروع هر جلسهٔ فنی، نقش و سطح برای انتخاب پرسش‌ها به سرور محلی می‌روند. اولویت‌بندی مهارت‌ها و ساخت سؤال پیگیری در مرورگر انجام می‌شود. مجموعهٔ پرسش‌ها در طول همان جلسه ثابت می‌ماند.
-
-| سرویس | وظیفه | محل نگهداری |
+| Service | Purpose | Access or storage |
 | --- | --- | --- |
-| `app` | نمایش رابط فارسی، هدایت درخواست‌های برنامه و دریافت راهنمای تجربهٔ شغلی | فقط درگاه محلی ۸۰۸۰ منتشر می‌شود |
-| `backend` | رابط برنامه، اجرای مهاجرت و ورود داده با Node.js 24 و pg | شبکهٔ داخلی |
-| `postgres` | PostgreSQL 17، بانک سؤال و پیشرفت جلسه‌ها | `postgres_data` |
-| `qdrant` | جست‌وجوی راهنمای تمرین تجربهٔ شغلی | `coaching` |
+| `app` | Serves the Persian interface, proxies API requests, and retrieves hints for work experience questions | Only port 8080 on the loopback interface is published by default |
+| `backend` | Runs the API, database migrations, and imports using Node.js 24 and `pg` | Private Compose network |
+| `postgres` | Stores the question bank and session progress in PostgreSQL 17 | `postgres_data` |
+| `qdrant` | Finds relevant hints for work experience questions | `coaching` |
 
-در اولین اجرا، سرویس پایگاه داده یک گذرواژهٔ تصادفی می‌سازد. آن را در حجم جداگانهٔ `postgres_credentials` نگه می‌دارد و سرویس پشتی آن را فقط می‌خواند. تنظیمات اختیاری در [.env.example](.env.example) آمده است. اگر لازم است درگاه را تغییر دهید، `REHEARSE_PORT` را در `.env` بگذارید. مقدار `POSTGRES_PASSWORD` فقط هنگام راه‌اندازی اولیه به کار می‌رود. فایل حاوی گذرواژه را در گیت ثبت نکنید. برای توقف از `docker compose down` استفاده کنید و حجم‌های داده و گذرواژه را با هم حفظ کنید.
+On first startup, the database service generates a random password by default and stores it in the separate `postgres_credentials` volume. The backend mounts that volume read-only.
 
-### بانک سؤال و اعتبارسنجی
+See [.env.example](.env.example) for optional settings. To change the port, set `REHEARSE_PORT` in `.env`. The database uses `POSTGRES_PASSWORD` only during initialization. Keep credentials out of Git. To stop the services, run `docker compose down` and keep the data and credentials volumes together.
 
-در شروع سرویس پشتی، [مهاجرت‌ها](backend/src/migrate.mjs) به ترتیب نسخه در تراکنش اجرا می‌شوند. برای تغییر بعدی، مهاجرت تازه بسازید. تغییر محتوای مهاجرتی که قبلاً اجرا شده باعث توقف راه‌اندازی می‌شود. [واردکننده](backend/src/seed.mjs) در هر راه‌اندازی رکوردهای شناخته‌شده را با نسخهٔ داخل تصویر هماهنگ می‌کند. ویرایش دستی این رکوردها در پایگاه داده ممکن است در راه‌اندازی بعدی بازنویسی شود. برای تغییر پایدار از فایل‌های `src/data/` و ساخت دوبارهٔ تصویر استفاده کنید.
+### Question bank and validation
 
-در [طرح پایگاه داده](backend/migrations/001_initial.sql)، ۲۰ نقش، ۵۰۰ سؤال و ۲۱۶ عنوان مهارت به همراه ارتباط پرسش‌ها و مهارت‌ها و شناسنامهٔ منابع ذخیره می‌شوند. فایل‌های خام در `tmp/` وارد نمی‌شوند. خلاصهٔ ارزیابی فنی با شناسهٔ محتوای گزارش در `evaluation_runs` ثبت می‌شود. برای ورود دوباره و اجرای آزمون‌ها از دستورهای زیر استفاده کنید. آزمون‌های سرویس پشتی در طرح‌های موقت و جدا از جدول‌های اصلی اجرا می‌شوند.
+On startup, the backend runs [migrations](backend/src/migrate.mjs) in version order inside transactions. Add a new migration for each schema change. Editing a migration that has already run prevents startup.
 
-</div>
+The [seed importer](backend/src/seed.mjs) updates known records to match the data in the image on each startup. It can overwrite manual database edits. To make a lasting change, edit the files in `src/data/` and rebuild the image.
+
+The [database schema](backend/migrations/001_initial.sql) holds 20 roles, 500 questions, 216 skill labels, links between questions and skills, and source records. The importer skips raw downloads in `tmp/`. The backend stores technical evaluation summaries in `evaluation_runs`, keyed by report content.
+
+Run the following commands to repeat the migrations and import, run the tests, and check question counts. Backend tests use temporary schemas isolated from the main tables.
 
 ```sh
 docker compose exec -T backend npm run migrate
@@ -49,92 +49,81 @@ docker compose exec -T app node server/smoke.mjs
 docker compose exec -T postgres psql -U rehearse -d rehearse -c "SELECT role, level, count(*) FROM questions GROUP BY role, level ORDER BY role, level"
 ```
 
-<div dir="rtl" lang="fa">
+### API endpoints
 
-### مسیرهای رابط برنامه
+All endpoints use the app's port. Try the [role list](http://127.0.0.1:8080/api/roles) or [mid-level React questions about React.memo](http://127.0.0.1:8080/api/questions?role=react&level=mid&skill=React.memo).
 
-همهٔ مسیرها از همان درگاه برنامه در دسترس‌اند. برای نمونه، [فهرست نقش‌ها](http://127.0.0.1:8080/api/roles) و [پرسش ری‌اکت میان‌رده](http://127.0.0.1:8080/api/questions?role=react&level=mid&skill=React.memo) را باز کنید.
-
-| روش | مسیر | کاربرد |
+| Method | Path | Purpose |
 | --- | --- | --- |
-| GET | `/api/health` | آمادگی پایگاه داده |
-| GET | `/api/roles` و `/api/skills` | نقش‌ها و مهارت‌ها |
-| GET | `/api/questions` و `/api/questions/{id}` | فهرست با فیلترهای نقش، سطح و مهارت یا یک پرسش |
-| POST | `/api/interviews` | ساخت جلسه و دریافت شناسه و کلید اختصاصی |
-| POST | `/api/interviews/{id}/answers` | ثبت وضعیت نوبت و تطبیق واژه‌ها |
-| POST | `/api/interviews/{id}/finish` | ثبت پایان جلسه |
-| GET | `/api/interviews/{id}` | مرور وضعیت نوبت‌های ثبت‌شده |
+| GET | `/api/health` | Check database readiness |
+| GET | `/api/roles` and `/api/skills` | List roles and skills |
+| GET | `/api/questions` and `/api/questions/{id}` | Filter questions by role, level, and skill or retrieve one question |
+| POST | `/api/interviews` | Create a session and receive its ID and private token |
+| POST | `/api/interviews/{id}/answers` | Record turn status and keyword matches |
+| POST | `/api/interviews/{id}/finish` | Mark the session as finished |
+| GET | `/api/interviews/{id}` | Review recorded turns |
 
-### حریم خصوصی و قطع سرویس
+### Privacy and offline practice
 
-برای خواندن یا تغییر جلسه، کلید همان جلسه در سربرگ `Authorization` با پیشوند `Bearer` لازم است. سرور فقط هش کلید را نگه می‌دارد. مرورگر شناسه و کلید آخرین جلسه را در `sessionStorage` همان زبانه می‌گذارد. با بارگذاری دوباره، خلاصهٔ آخرین جلسه در صفحهٔ شروع نمایش داده می‌شود. بستن زبانه یا شروع جلسهٔ دیگری می‌تواند دسترسی به خلاصهٔ قبلی را از بین ببرد. سابقهٔ ساختاری در پایگاه داده می‌ماند و انقضای خودکار ندارد. فعلاً حساب کاربری یا ادامهٔ گفت‌وگو بعد از بارگذاری مجدد وجود ندارد.
+To read or update a session, send its token in the `Authorization` header using the `Bearer` prefix. The server stores only a hash of the token. The browser keeps the latest session ID and token in the current tab's `sessionStorage`.
 
-شرح شغل، رزومه، فایل و متن پاسخ در مرورگر می‌مانند. نوع مصاحبه، طول، زمان، وضعیت هر نوبت و برای تمرین فنی نقش، سطح، شناسهٔ سؤال و دو نشانگر تطبیق واژه در پایگاه داده ثبت می‌شود. برای هر سؤال اصلی و پیگیری یک نوبت جدا ذخیره می‌شود. درخواست توضیح دوباره نوبت تازه ایجاد نمی‌کند. در صورت قطع سرویس، تمرین با دادهٔ موجود روی دستگاه ادامه می‌یابد. تغییرات ذخیره‌نشدهٔ آن جلسه بعداً همگام نمی‌شوند. پس از بازگشت سرویس، برای ثبت پیشرفت جلسهٔ تازه شروع کنید.
+After a reload, the setup screen shows the last session summary. Closing the tab or starting another session can remove access to that summary. The structured records remain in the database with no automatic expiration. Rehearse has no user accounts, and you cannot resume the conversation after reloading.
 
-## اجرای محلی بدون پایگاه داده
+- **In the browser** — The job description, résumé, uploaded files, and answer text stay on your device.
+- **In the database** — Rehearse records the interview type, length, timestamps, and turn status. Technical sessions also include the role, level, question ID, and two keyword-match flags. Each main question and follow-up gets a separate turn. Asking for clarification uses no extra turn.
+- **During an outage** — You can keep practicing with data already on your device. Unsaved changes from that session will not sync later. Start a new session when the service returns to record progress again.
 
-ابتدا نسخهٔ ۲۴ از Node.js و ابزار npm را نصب کنید. در پوشهٔ پروژه دستورهای زیر را اجرا کنید.
+## Run locally without a database
 
-</div>
+Install Node.js 24 and npm, then run these commands from the project root.
 
 ```sh
 npm ci
 npm run dev
 ```
 
-<div dir="rtl" lang="fa">
+[Open the practice screen](http://localhost:5173). If that port is busy, use the URL printed in your terminal. This mode requires no API key, model download, or database. To preview a production build, run `npm run build` followed by `npm run preview`.
 
-[صفحهٔ تمرین](http://localhost:5173) را باز کنید. اگر درگاه اشغال باشد، نشانی چاپ‌شده در ترمینال را باز کنید. برای این حالت به کلید سرویس، دانلود مدل یا پایگاه داده نیاز ندارید. برای ساخت و نمایش نسخهٔ نهایی، به‌ترتیب `npm run build` و `npm run preview` را اجرا کنید.
+### Practice discussing your work experience
 
-### شروع تمرین تجربهٔ شغلی
+The interface is in Persian. The instructions below pair the on-screen labels with their English meanings.
 
-۱. روی «استفاده از نمونه» بزنید یا شرح شغل و رزومه را وارد کنید. برای هر ورودی می‌توانید یک فایل TXT یا PDF حاوی متن، با حجم حداکثر ۱۰ مگابایت و تا ۵۰٬۰۰۰ نویسه بارگذاری کنید. برای اسکن تصویری ابتدا متن را استخراج کنید. ترتیب کلمات را در فایل‌های چندستونی بررسی کنید.
+1. Select **استفاده از نمونه** (Use example) or enter your job description and résumé. For each input, you can upload a TXT or text-based PDF file up to 10 MB and 50,000 characters. Extract the text from scanned documents first. Check the reading order of multi-column files.
+2. Choose 4, 6, or 8 questions and select **شروع مصاحبه** (Start interview). Follow-ups and skipped questions each count as one turn.
+3. Select **ثبت پاسخ** (Submit answer) or press `Ctrl+Enter` or `Cmd+Enter`. Type `ساده‌تر بپرس` (Ask more simply) to rephrase a question without using a turn. To skip, type `بعدی` (Next) or select **رد کردن سؤال** (Skip question). Select **پایان مصاحبه** (End interview) to stop. To include your final answer, select **ثبت پاسخ و پایان** (Submit answer and finish).
+4. Select **دانلود گزارش** (Download report). The transcript lives only in page memory. Switching to the evaluations screen keeps your session open. Reloading clears the transcript.
 
-۲. تعداد سؤال‌ها را از میان ۴، ۶ و ۸ انتخاب کنید. سؤال پیگیری و سؤال ردشده هر کدام یک نوبت حساب می‌شوند. «شروع مصاحبه» را بزنید.
+## Technical interviews
 
-۳. با «ثبت پاسخ» یا کلیدهای Ctrl+Enter یا Cmd+Enter پاسخ دهید. برای توضیح دوباره بدون مصرف نوبت، «ساده‌تر بپرس» را بنویسید. «بعدی» از سؤال می‌گذرد و «پایان مصاحبه» جلسه را تمام می‌کند. برای ثبت آخرین پاسخ از «ثبت پاسخ و پایان» استفاده کنید.
+1. Select **مصاحبهٔ فنی** (Technical interview). Choose from [20 roles](src/data/roles.json) and three experience levels. Choosing a role manually lets you start without a résumé or job description. Automatic selection checks the job title and skills in the job description first, then the résumé. You can override the suggested role.
+2. Try **توسعه‌دهنده ری‌اکت** (React developer) at **میان‌رده** (Mid-level). Enter `React.memo` in the job description. Answer with `مرجع ورودی تغییر می‌کند` (The input reference changes). The next question asks about shallow comparison. Mention both concepts and the interviewer asks about the cost of the comparison.
+3. Select **دریافت راهنما** (Get a hint) for offline help. The final report lists terms recognized in your initial and follow-up answers, concepts to review, a sample answer, and the source of each question. **تمرین دوباره** (Practice again) continues through the list and returns to the beginning once you have seen every question at that level.
 
-۴. «دانلود گزارش» را بزنید. متن گفت‌وگو فقط در حافظهٔ صفحه نگهداری می‌شود. با رفتن به بخش ارزیابی‌ها، جلسه باقی می‌ماند. بارگذاری مجدد صفحه آن را پاک می‌کند.
+### Where the questions come from
 
-## مصاحبهٔ فنی
+The [question bank](src/data/questions.json) contains 500 questions in Persian and English. Each role has 8 junior, 9 mid-level, and 8 senior questions. The interface and follow-ups are in Persian. The collection does not measure how frequently employers ask these questions.
 
-۱. «مصاحبهٔ فنی» را انتخاب کنید. از میان [۲۰ نقش](src/data/roles.json) و سه سطح تجربه انتخاب کنید. با انتخاب دستی نقش می‌توانید بدون رزومه یا شرح شغل شروع کنید. در حالت خودکار، برنامه ابتدا عنوان و مهارت‌های شرح شغل و سپس رزومه را بررسی می‌کند. اگر پیشنهاد درست نیست نقش را دستی تغییر دهید.
-
-۲. برای یک نمونه، نقش «توسعه‌دهنده ری‌اکت» و سطح «میان‌رده» را انتخاب کنید و در شرح شغل بنویسید `React.memo`. در پاسخ بگویید «مرجع ورودی تغییر می‌کند». سؤال بعدی دربارهٔ مقایسهٔ سطحی خواهد بود. اگر هر دو مفهوم را بیاورید، مصاحبه‌گر دربارهٔ هزینهٔ مقایسه می‌پرسد.
-
-۳. «دریافت راهنما» در حالت فنی به شبکه نیاز ندارد. پس از پایان، واژه‌های شناسایی‌شده در پاسخ اصلی و پیگیری، مفاهیم قابل مرور، یک پاسخ نمونه و منشأ هر سؤال در گزارش می‌آید. «تمرین دوباره» از ادامهٔ فهرست آغاز می‌کند و پس از مصرف همهٔ سؤال‌های آن سطح به ابتدای فهرست برمی‌گردد.
-
-### سؤال‌ها از کجا آمده‌اند؟
-
-[بانک سؤال](src/data/questions.json) شامل ۵۰۰ پرسش فارسی و انگلیسی است. برای هر نقش ۸ سؤال تازه‌کار، ۹ سؤال میان‌رده و ۸ سؤال ارشد وجود دارد. رابط و پیگیری‌ها فارسی هستند. این مجموعه رتبه‌بندی آماری سؤال‌های بازار کار نیست.
-
-| منشأ | تعداد | روش استفاده |
+| Source | Questions | How the material was used |
 | --- | --- | --- |
-| [InterviewForge از Davichick](https://huggingface.co/datasets/Davichick/InterviewForge_GenDS) | ۷۷ | بازنویسی سناریوهای مصنوعی از ۲۰٬۴۴۴ رکورد با مجوز MIT |
-| [Land the Lab](https://huggingface.co/datasets/landthelab/ai-lab-interview-questions) | ۴۶ | اقتباس از عنوان‌های ۲٬۳۲۲ رکورد با [مجوز CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) و حفظ برچسب گزارش اصلی برای ۳۷ مورد زیاد و ۹ مورد بسیار زیاد |
-| تألیفی | ۳۷۷ | تکمیل موضوع‌ها و سطح‌هایی که در منابع پوشش کافی نداشتند |
+| [InterviewForge by Davichick](https://huggingface.co/datasets/Davichick/InterviewForge_GenDS) | 77 | Rewritten synthetic scenarios from 20,444 MIT-licensed records |
+| [Land the Lab](https://huggingface.co/datasets/landthelab/ai-lab-interview-questions) | 46 | Adapted titles from 2,322 records under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The original frequency labels were preserved for 37 high and 9 very high entries. |
+| Original questions | 377 | Written to cover gaps in topics and experience levels |
 
-[شناسنامهٔ منابع](src/data/sources.json) نسخهٔ ثابت، نام فایل، مجوز و تغییرات هر منبع را ثبت می‌کند. برای پیدا کردن رکورد، در فایل همان نسخه از اولین رکورد بعد از سرستون با شمارهٔ یک بشمارید تا به `source.row` برسید. فیلد `reported_frequency` به گزارش اصلی در همان شرکت مربوط است. مقدار تهی یعنی فراوانی مشخص نیست. سطح، پاسخ، راهنما و پیگیری‌ها برای تمرین تدوین شده‌اند و پاسخ رسمی شرکت‌ها نیستند.
+The [source records](src/data/sources.json) document each dataset's pinned revision, filename, license, and adaptations. To trace a question, open the file at that revision and count from the first record after the header as row 1 until you reach `source.row`. The `reported_frequency` field refers to the original report for that company. A null value means the frequency is unknown. Rehearse assigns levels and provides practice answers, hints, and follow-ups. These materials do not represent official company answers.
 
-[انتخاب سؤال](src/agent/questionBank.ts) پس از محدود کردن نقش و سطح، تطبیق مهارت‌های شرح شغل، رزومه و در آخر فراوانی گزارش‌شده را به ترتیب در نظر می‌گیرد. [بررسی پاسخ](src/agent/technicalFeedback.ts) از تطبیق عبارت‌ها و تعدادی مترادف استفاده می‌کند. این روش ممکن است نفی، پاسخ درست با بیان متفاوت یا تکرار واژه بدون فهم مفهوم را تشخیص ندهد. تمرین فنی از تطبیق واژه‌ها استفاده می‌کند و هنوز به مدل زبانی یا بردارسازی پرسش‌ها متصل نشده است. متن فایل‌ها و پاسخ‌های کاربر در مرورگر می‌ماند.
+[Question selection](src/agent/questionBank.ts) filters by role and level, then prioritizes skill matches in the job description, followed by résumé matches and finally reported frequency. [Answer feedback](src/agent/technicalFeedback.ts) matches phrases and selected synonyms. It can miss negation or valid paraphrases and may count a repeated term even when the answer shows little understanding. Technical practice uses neither a language model nor question embeddings. Your documents and answers stay in the browser.
 
-## مسیر یک پاسخ در تمرین تجربهٔ شغلی
+## How Rehearse chooses a follow-up
 
-مثال زیر را با اطلاعات نمونه تمرین کنید.
+Try this walkthrough with the built-in work experience example.
 
-۱. [فرم شروع](src/Setup.tsx) دو متن و تعداد سؤال‌ها را می‌گیرد. [خواندن فایل](src/files.ts) در مرورگر انجام می‌شود. رابط با React، تایپ‌اسکریپت، Vite، تیلویند، مؤلفه‌های [shadcn/ui](src/components/ui) و قلم وزیرمتن ساخته شده است.
+1. The [setup form](src/Setup.tsx) collects the job description, résumé, and question count. The browser [reads the files](src/files.ts) locally. The interface uses React, TypeScript, Vite, Tailwind CSS, [shadcn/ui](src/components/ui), and the Vazirmatn typeface.
+2. [Skill extraction](src/agent/topics.ts) finds «پژوهش کاربر» (user research) in both documents. For matching only, Rehearse [normalizes](src/lib/persian.ts) variants of ی and ک, digits, and zero-width non-joiners. Optional skills have lower priority. If a skill appears only in the job description, the interviewer first asks whether you have experience with it.
+3. Answer the first question with `ما با ۱۵ کاربر مصاحبه کردیم.` (We interviewed 15 users.) The [interview screen](src/Interview.tsx) passes the session history to the [interview function](src/agent/index.ts). Replaying the same version with identical inputs and history produces the same reply.
+4. The [local classifier](src/agent/classifier.ts) uses [labeled Persian examples](src/agent/fa.ts) to build an average vector for each category. It weights words and word pairs using TF-IDF and picks the closest category by cosine similarity. The six categories are no experience, teamwork, outcome, obstacle, individual action, and vague answer.
+5. The interviewer uses the category and cues in your answer to select a question template. Because the example describes teamwork, it asks «نقش خودتان در این کار گروهی چه بود؟» (What was your own role in this team effort?) After you answer, it moves to the next topic. For the third question, try `نرخ تبدیل را ۳۵٪ افزایش دادم` (I increased the conversion rate by 35%) to prompt a follow-up about how you measured the change.
 
-۲. [استخراج مهارت](src/agent/topics.ts) عبارت «پژوهش کاربر» را در هر دو متن پیدا می‌کند. شکل‌های مختلف «ی» و «ک»، ارقام و نیم‌فاصله فقط برای تطبیق [یکسان می‌شوند](src/lib/persian.ts). مهارت اختیاری اولویت کمتری دارد. برنامه برای مهارت‌هایی که در رزومه نیستند ابتدا دربارهٔ سابقه می‌پرسد.
-
-۳. در پاسخ به سؤال اول بنویسید «ما با ۱۵ کاربر مصاحبه کردیم.» [صفحهٔ مصاحبه](src/Interview.tsx) سوابق جلسه را به [تابع مصاحبه](src/agent/index.ts) می‌دهد. اجرای دوبارهٔ یک نسخه با ورودی و سابقهٔ یکسان همان پاسخ را تولید می‌کند.
-
-۴. [طبقه‌بند محلی](src/agent/classifier.ts) از [نمونه‌های برچسب‌دار فارسی](src/agent/fa.ts) برای هر دسته یک بردار میانگین می‌سازد. واژه‌ها و جفت‌واژه‌ها با روش TF-IDF وزن می‌گیرند. نزدیک‌ترین دسته با شباهت کسینوسی تعیین می‌شود. شش دسته عبارت‌اند از نبود تجربه، کار گروهی، نتیجه، مانع، اقدام فردی و پاسخ مبهم.
-
-۵. عامل با توجه به دستهٔ پاسخ و نشانه‌های متن، پرسش مناسب را از الگوها انتخاب می‌کند. وقتی پاسخ کار گروهی را توصیف می‌کند، می‌پرسد «نقش خودتان در این کار گروهی چه بود؟» پس از پاسخ، به موضوع بعد می‌رود. برای سؤال سوم «نرخ تبدیل را ۳۵٪ افزایش دادم» را امتحان کنید تا دربارهٔ روش اندازه‌گیری بپرسد.
-
-## ارزیابی و بازتولید نتایج
-
-</div>
+## Reproduce the evaluation results
 
 ```sh
 npm run eval
@@ -142,32 +131,31 @@ npm test
 npm run build
 ```
 
-<div dir="rtl" lang="fa">
+The evaluation runner replays each case in two comparison suites across three interviewer versions, using the same history each time. It checks the actual reply against the case's pass condition. Open **ارزیابی‌ها** (Evaluations) to search, filter, and inspect the Persian cases. The results files contain the exact checks.
 
-در دو مجموعهٔ مقایسه‌ای، ارزیابی هر ورودی را با همان سابقه به سه نسخه می‌دهد. شرط قبولی هر آزمون روی متن واقعی پاسخ بررسی می‌شود. در صفحهٔ «ارزیابی‌ها» می‌توانید آزمون‌های فارسی را جست‌وجو، فیلتر و باز کنید. عبارت‌های دقیق بررسی در پرونده‌های نتایج موجودند.
-
-| نسخه | فارسی | مجموعهٔ اصلی | بهبود فارسی نسبت به نسخهٔ اول | پسرفت فارسی |
+| Interviewer version | Persian cases passed | Original cases passed | Persian improvements vs. baseline | Persian regressions vs. baseline |
 | --- | --- | --- | --- | --- |
-| اولیه | ۱۳ از ۲۸ | ۱۶ از ۳۶ | ۰ | ۰ |
-| بررسی رزومه | ۲۲ از ۲۸ | ۲۷ از ۳۶ | ۹ | ۰ |
-| پیگیری پاسخ | ۲۸ از ۲۸ | ۳۶ از ۳۶ | ۱۵ | ۰ |
+| Baseline | 13 of 28 | 16 of 36 | 0 | 0 |
+| Résumé evidence | 22 of 28 | 27 of 36 | 9 | 0 |
+| Follow-ups | 28 of 28 | 36 of 36 | 15 | 0 |
 
-- فارسی | [ورودی‌ها و شرط قبولی](eval/cases.fa.ts) · [گزارش تصمیم‌ها](eval/DECISIONS.fa.md) · [نتایج کامل](eval/results.fa.json)
-- مجموعهٔ اصلی با ۳۲ نمونهٔ انگلیسی، ۲ آزمون فنی و ۲ آزمون انتخاب منبع سؤال | [ورودی‌های اصلی](eval/cases.ts) · [گزارش اولیه](eval/DECISIONS.md) · [نتایج اصلی](eval/results.json)
+- **Persian suite** — [Inputs and pass conditions](eval/cases.fa.ts) · [Decision log](eval/DECISIONS.fa.md) · [Full results](eval/results.fa.json)
+- **Original suite** — 32 English examples, 2 technical cases, and 2 question source selection cases. [Inputs and pass conditions](eval/cases.ts) · [Decision log](eval/DECISIONS.md) · [Full results](eval/results.json)
 
-در «ارزیابی‌ها» با انتخاب «مصاحبهٔ فنی» می‌توانید [۲۶ آزمون مستقل از دو مجموعهٔ بالا](eval/technical.cases.ts) را ببینید. ۲۰ مورد انتخاب نقش، سطح و مهارت را می‌سنجند و ۶ مورد به پیگیری، توضیح دوباره، اولویت نقش دستی و رزومه می‌پردازند. هر سه بررسی در ۲۶ مورد موفق بودند.
+In **ارزیابی‌ها** (Evaluations), select **مصاحبهٔ فنی** (Technical interview) to see [26 separate technical cases](eval/technical.cases.ts). Twenty cover role, level, and skill selection. Six cover follow-ups, clarification, manual role overrides, and résumé evidence. All 26 passed each of the three checks for role and level, question selection, and wording and follow-ups.
 
-[گزارش تصمیم‌ها](eval/TECHNICAL.md) و [نتایج کامل](eval/technical.results.json) با همان دستور ارزیابی ساخته می‌شوند. [تست‌های بانک](tests/questionBank.test.ts) ساختار، یکتایی و تطبیق واژه‌های پاسخ‌های نمونه را هم بررسی می‌کنند.
+The same evaluation command generates the [technical decision log](eval/TECHNICAL.md) and [full results](eval/technical.results.json). The [question bank tests](tests/questionBank.test.ts) also check structure, uniqueness, and keyword matching against sample answers.
 
-در آزمون فارسی ۴، نسخهٔ اول عبارت «با Docker کار نکرده‌ام» را سابقهٔ کار تلقی کرد. در نسخهٔ دوم، بررسی منفی بودن جمله به سؤال دربارهٔ یادگیری منجر شد. در آزمون ۲۶، نسخهٔ سوم رقم‌های عربی و ممیز را تشخیص داد و مقدار «۱۲٫۵٪» را در سؤال سنجش نتیجه آورد.
+Two Persian cases illustrate how the interviewer changed.
 
-این مثال‌ها در توسعه استفاده شده‌اند. آزمون مستقل روی مصاحبه‌های واقعی انجام نشده است. پاسخ‌های چندموضوعی، نفی در جمله‌های پیچیده، گویش‌های محلی و تخصص‌های خارج از واژه‌نامه همچنان می‌توانند به تشخیص نادرست یا سؤال عمومی منجر شوند.
+- **Case 4** — The baseline interpreted «با Docker کار نکرده‌ام» (I haven't worked with Docker) as work experience. The second version recognized the negation and asked about learning Docker.
+- **Case 26** — The third version recognized Arabic digits and the decimal separator. It included the exact value «۱۲٫۵٪» (12.5%) in its follow-up about measuring the result.
 
-## راهنمای اختیاری تمرین تجربهٔ شغلی با داکر
+These examples guided development. Rehearse has not been independently evaluated on real interviews. Answers that cover several topics, complex negation, regional dialects, and specialized terms outside the vocabulary can still lead to misclassification or generic questions.
 
-برای فعال کردن «دریافت راهنما»، با Docker Compose این دستورها را در پوشهٔ پروژه اجرا کنید.
+## Optional coaching for work experience interviews
 
-</div>
+To enable **دریافت راهنما** (Get a hint), run these Docker Compose commands from the project root.
 
 ```sh
 docker compose config -q
@@ -175,12 +163,10 @@ docker compose up -d --build --wait
 docker compose exec -T app node server/smoke.mjs
 ```
 
-<div dir="rtl" lang="fa">
+[Open Rehearse with coaching enabled](http://127.0.0.1:8080), start an interview, and select **دریافت راهنما** (Get a hint). Moving to the next question clears the previous hint. You can continue the interview even if the coaching service becomes unavailable.
 
-[نسخهٔ دارای راهنما](http://127.0.0.1:8080) را باز کنید. پس از شروع مصاحبه، روی «دریافت راهنما» بزنید. با رفتن به سؤال بعد راهنمای قبلی پاک می‌شود. اگر سرویس در دسترس نباشد می‌توانید مصاحبه را ادامه دهید.
+![A Persian coaching hint for a follow-up question](docs/coaching.png)
 
-![راهنمای پاسخ به سؤال پیگیری](docs/coaching.png)
+The [encoder](src/coachVector.ts) represents the question's topic and intent as 19 numbers. When you request a hint, the browser sends only this vector to the [local service](server/index.mjs). The vector may reveal the topic and intent. Résumé and answer text stay in the browser.
 
-[کدگذار](src/coachVector.ts) نوع و موضوع سؤال را به ۱۹ مقدار عددی تبدیل می‌کند. هنگام درخواست راهنما فقط این بردار به [سرویس محلی](server/index.mjs) فرستاده می‌شود. موضوع و نوع سؤال ممکن است از روی بردار قابل تشخیص باشند. متن رزومه و پاسخ‌ها ارسال نمی‌شود. سرویس با شباهت کسینوسی از میان [۱۹ راهنمای فارسی](server/coaching.mjs) در مجموعهٔ `rehearse_hints_fa_v1` در Qdrant نزدیک‌ترین مورد را پیدا می‌کند. برای توقف سرویس‌ها `docker compose down` را اجرا کنید.
-
-</div>
+The service uses cosine similarity to find the closest of [19 Persian hints](server/coaching.mjs) in the Qdrant collection `rehearse_hints_fa_v1`. Run `docker compose down` to stop the services.
