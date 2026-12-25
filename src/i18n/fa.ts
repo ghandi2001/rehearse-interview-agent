@@ -57,6 +57,7 @@ export const sessionText = {
   answer: 'پاسخ شما',
   placeholder: 'پاسختان را اینجا بنویسید…',
   submit: 'ثبت پاسخ',
+  submitLast: 'ثبت پاسخ و پایان',
   finish: 'پایان مصاحبه',
   skip: 'رد کردن سؤال',
   skipped: 'بدون پاسخ',

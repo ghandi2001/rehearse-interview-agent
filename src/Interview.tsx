@@ -193,7 +193,7 @@ export function Session({
               disabled={!draft.trim()}
               className="h-11 gap-3 px-5 font-semibold"
             >
-              {turns.length === setup.length ? t.finish : t.submit}
+              {turns.length === setup.length ? t.submitLast : t.submit}
               <ArrowLeft />
             </Button>
           </div>
