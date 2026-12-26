@@ -18,14 +18,15 @@ docker compose up -d --build --wait
 docker compose ps
 ```
 
-[Open Rehearse](http://127.0.0.1:8080). At the start of a technical interview, the browser sends the role and experience level to the local server to select a set of questions. That set stays fixed for the session. The browser prioritizes skills and generates follow-up questions.
+[Open Rehearse](http://127.0.0.1:8080). At the start of a technical interview, the browser sends the role and experience level to the local server to select a set of questions. That set stays fixed for the session. The browser ranks questions and generates follow-ups. If it recognizes skills, it also requests similarity scores from the local retrieval API.
 
 | Service | Purpose | Access or storage |
 | --- | --- | --- |
 | `app` | Serves the Persian interface, proxies API requests, and retrieves hints for work experience questions | Only port 8080 on the loopback interface is published by default |
 | `backend` | Runs the API, database migrations, and imports using Node.js 24 and `pg` | Private Compose network |
 | `postgres` | Stores the question bank and session progress in PostgreSQL 17 | `postgres_data` |
-| `qdrant` | Finds relevant hints for work experience questions | `coaching` |
+| `qdrant` | Stores the coaching index and optional technical question and skill indexes | `coaching` |
+| `embeddings` | Explicit one-off indexing job using the backend image | Profile `index`, private network, outbound OpenAI API access |
 
 On first startup, the database service generates a random password by default and stores it in the separate `postgres_credentials` volume. The backend mounts that volume read-only.
 
@@ -58,6 +59,7 @@ All endpoints use the app's port. Try the [role list](http://127.0.0.1:8080/api/
 | GET | `/api/health` | Check database readiness |
 | GET | `/api/roles` and `/api/skills` | List roles and skills |
 | GET | `/api/questions` and `/api/questions/{id}` | Filter questions by role, level, and skill or retrieve one question |
+| POST | `/api/retrieval` | Return scores for an eligible question set or signal keyword fallback |
 | POST | `/api/interviews` | Create a session and receive its ID and private token |
 | POST | `/api/interviews/{id}/answers` | Record turn status and keyword matches |
 | POST | `/api/interviews/{id}/finish` | Mark the session as finished |
@@ -70,6 +72,7 @@ To read or update a session, send its token in the `Authorization` header using 
 After a reload, the setup screen shows the last session summary. Closing the tab or starting another session can remove access to that summary. The structured records remain in the database with no automatic expiration. Rehearse has no user accounts, and you cannot resume the conversation after reloading.
 
 - **In the browser** — The job description, résumé, uploaded files, and answer text stay on your device.
+- **During retrieval** — Only the role, level and up to 12 numeric skill IDs with weights reach the local search endpoint. These can reveal topics and their source. The service does not save these queries. The browser never sends interview text to OpenAI.
 - **In the database** — Rehearse records the interview type, length, timestamps, and turn status. Technical sessions also include the role, level, question ID, and two keyword-match flags. Each main question and follow-up gets a separate turn. Asking for clarification uses no extra turn.
 - **During an outage** — You can keep practicing with data already on your device. Unsaved changes from that session will not sync later. Start a new session when the service returns to record progress again.
 
@@ -111,7 +114,38 @@ The [question bank](src/data/questions.json) contains 500 questions in Persian a
 
 The [source records](src/data/sources.json) document each dataset's pinned revision, filename, license, and adaptations. To trace a question, open the file at that revision and count from the first record after the header as row 1 until you reach `source.row`. The `reported_frequency` field refers to the original report for that company. A null value means the frequency is unknown. Rehearse assigns levels and provides practice answers, hints, and follow-ups. These materials do not represent official company answers.
 
-[Question selection](src/agent/questionBank.ts) filters by role and level, then prioritizes skill matches in the job description, followed by résumé matches and finally reported frequency. [Answer feedback](src/agent/technicalFeedback.ts) matches phrases and selected synonyms. It can miss negation or valid paraphrases and may count a repeated term even when the answer shows little understanding. Technical practice uses neither a language model nor question embeddings. Your documents and answers stay in the browser.
+[Question selection](src/agent/questionBank.ts) filters by role and level, then prioritizes skill matches in the job description, followed by résumé matches and finally reported frequency. [Answer feedback](src/agent/technicalFeedback.ts) matches phrases and selected synonyms. It can miss negation or valid paraphrases and may count a repeated term even when the answer shows little understanding. The interview itself makes no OpenAI requests.
+
+### Enable semantic question selection
+
+The default Docker startup works without an API key. To enable the optional index, first run the full Compose startup above. Supply `OPENAI_API_KEY` through the shell or the ignored root `.env` file. Only the explicit indexing job receives it. An OpenAI API project with available credits is required for generation.
+
+```sh
+docker compose run --rm embeddings node src/indexQuestions.mjs --dry-run
+docker compose run --rm embeddings
+docker compose run --rm embeddings node src/indexQuestions.mjs --dry-run
+```
+
+The first command checks missing or changed records without writing vectors or calling OpenAI. The middle command sends the bilingual questions, role, category, skills, expected concepts and standalone skill labels from the bundled bank to [text-embedding-3-large](https://developers.openai.com/api/docs/models/text-embedding-3-large). Check the current price before running. At the configured $0.13 per million tokens, the current bank of 80,507 UTF-8 bytes has a conservative upper estimate of $0.0105. The job rejects estimates above $0.05 per invocation, processes batches of up to 32 and reports token usage. It stops on the first failure without automatic retries. Repeating an interrupted request can incur another charge if its vectors were never saved.
+
+The [indexer](backend/src/indexQuestions.mjs) uses stable IDs and fingerprints in `rehearse_questions_v1` and `rehearse_skills_v1`. Each uses 3,072 dimensions and cosine similarity. After a successful run the last command should report zero changes. Rebuild the backend and app together after editing the bank. Question and skill IDs must agree across the browser and backend. Keep the existing coaching collection separate.
+
+For a mid-level React interview, try `جلوگیری از رندرهای غیرضروری`. The [browser](src/agent/semanticSkills.ts) recognizes Persian and English aliases for known skills. The [backend](backend/src/retrieval.mjs) combines skill vectors using weight 2 for the job and 1 for résumé-only matches, then searches within the requested role and level. The browser adds 0.35 for an exact job skill, 0.12 for a résumé match, and up to 0.02 for reported frequency. These weights are initial heuristics. The session keeps a fixed snapshot for replay. Unknown skills, missing or stale vectors and service failures leave the original keyword ranking available. Phrases outside the alias vocabulary may produce no search.
+
+### Evaluate retrieval
+
+With the app running and Node.js 24 dependencies installed, run the following from the project root. Export `REHEARSE_PORT` separately if the local port differs from 8080.
+
+```sh
+node --import tsx eval/retrieval.run.ts
+docker compose up -d --build --wait
+```
+
+The runner uses the local API and never calls OpenAI. It preserves the previous report if any vector search fails. Append `--allow-missing` to explicitly publish a partial report. Rebuilding the app embeds the updated [results](eval/retrieval.results.json) and [Persian report](eval/RETRIEVAL.md) under **ارزیابی‌ها → بازیابی سؤال**.
+
+The [60 synthetic cases](eval/retrieval.cases.ts) cover every role and level in both Persian and English. Each query has one to three labeled questions among eight or nine eligible candidates. Precision and recall use the first five results. Mean reciprocal rank uses the entire eligible list. Role and level agreement check filter integrity. Cross-language agreement compares the first result for each pair. Timings exclude loading the question bank and include the shared local search for vector methods.
+
+The packaged run has keyword results only. The OpenAI project returned `credit_balance_exhausted` before any vectors were saved. Keyword recall at five was 78.47% overall, 56.94% in Persian and 100% in English. No conclusion about semantic or hybrid quality is possible from this run. These curated examples share vocabulary with the alias list and cannot establish generalization to real résumés.
 
 ## How Rehearse chooses a follow-up
 
@@ -135,12 +169,12 @@ The evaluation runner replays each case in two comparison suites across three in
 
 | Interviewer version | Persian cases passed | Original cases passed | Persian improvements vs. baseline | Persian regressions vs. baseline |
 | --- | --- | --- | --- | --- |
-| Baseline | 13 of 28 | 16 of 36 | 0 | 0 |
-| Résumé evidence | 22 of 28 | 27 of 36 | 9 | 0 |
-| Follow-ups | 28 of 28 | 36 of 36 | 15 | 0 |
+| Baseline | 13 of 28 | 16 of 37 | 0 | 0 |
+| Résumé evidence | 22 of 28 | 27 of 37 | 9 | 0 |
+| Follow-ups | 28 of 28 | 37 of 37 | 15 | 0 |
 
 - **Persian suite** — [Inputs and pass conditions](eval/cases.fa.ts) · [Decision log](eval/DECISIONS.fa.md) · [Full results](eval/results.fa.json)
-- **Original suite** — 32 English examples, 2 technical cases, and 2 question source selection cases. [Inputs and pass conditions](eval/cases.ts) · [Decision log](eval/DECISIONS.md) · [Full results](eval/results.json)
+- **Original suite** — 32 English examples, 2 technical cases, 2 question source selection cases and 1 replay with fixed synthetic similarity scores. [Inputs and pass conditions](eval/cases.ts) · [Decision log](eval/DECISIONS.md) · [Full results](eval/results.json)
 
 In **ارزیابی‌ها** (Evaluations), select **مصاحبهٔ فنی** (Technical interview) to see [26 separate technical cases](eval/technical.cases.ts). Twenty cover role, level, and skill selection. Six cover follow-ups, clarification, manual role overrides, and résumé evidence. All 26 passed each of the three checks for role and level, question selection, and wording and follow-ups.
 
