@@ -155,6 +155,17 @@ docker compose run --rm embeddings node src/indexQuestions.mjs --dry-run
 
 This dry run skips the model revision check. To resume an interrupted local index with the model already installed and running, use `docker compose run --rm embeddings`. A missing model stops the job and leaves existing data intact. Rebuild the app and backend together after editing the question bank.
 
+### Background indexing queue
+
+Only a Compose operator can submit a local indexing job. After rebuilding the backend and applying migrations, run:
+
+```sh
+docker compose exec -T backend node src/jobsCli.mjs enqueue
+docker compose exec -T backend node src/jobsCli.mjs status
+```
+
+PostgreSQL stores one active job per kind. Duplicate submissions return the active ID. The latest 20 jobs show `queued`, `running`, `retry_wait`, `succeeded` or `failed`. Duration in milliseconds and counts refer to the latest attempt. Interrupted and transient failures wait 10 then 30 seconds, with three attempts total. A terminal job permits a fresh submission. The queue holds no interview data, job arguments or raw errors.
+
 ### Optional OpenAI index
 
 Only the separate `embeddings-openai` job receives `OPENAI_API_KEY`. To opt in, set `EMBEDDING_PROVIDER=openai` and the key in your local ignored `.env`. Start the app using the normal Compose command above. Check the estimate before choosing to generate paid vectors.

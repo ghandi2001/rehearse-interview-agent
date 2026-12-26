@@ -17,10 +17,10 @@ after(async () => {
 
 test('concurrent migration attempts apply each version once', async () => {
   await Promise.all([migrate(db), migrate(db)])
-  const { rows } = await db.query('SELECT version FROM schema_migrations')
-  assert.deepEqual(rows, [{ version: '001_initial.sql' }])
+  const { rows } = await db.query('SELECT version FROM schema_migrations ORDER BY version')
+  assert.deepEqual(rows, [{ version: '001_initial.sql' }, { version: '002_background_jobs.sql' }])
   const tables = await db.query('SELECT tablename FROM pg_tables WHERE schemaname=$1', [schema])
-  assert.equal(tables.rowCount, 10)
+  assert.equal(tables.rowCount, 11)
 })
 
 import { seed } from '../src/seed.mjs'
