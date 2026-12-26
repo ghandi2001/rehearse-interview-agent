@@ -374,4 +374,12 @@ export const cases: Case[] = [
       'Use the frozen semantic scores to open with React.memo instead of the earlier useMemo question.',
     check: /فرزند دارای React\.memo/,
   },
+  {
+    title: 'Clarifying an unverified Python requirement',
+    category: 'Edge',
+    setup: { language: 'fa', job: 'تسلط بر Python الزامی است.', resume: 'فقط با SQL گزارش تهیه کرده‌ام.', length: 4 },
+    answers: ['ساده‌تر بپرس'],
+    condition: 'Ask whether Python has been used without presuming prior experience.',
+    check: /^آیا (?:تا به حال )?با Python کار کرده‌اید؟$/,
+  },
 ]

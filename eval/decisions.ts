@@ -37,4 +37,5 @@ export const decisions = [
   'The bundled question hid edits made in the supplied catalog. Use the fixed database snapshot throughout the session, including for hints and feedback.',
   'Use the bundled role and level when the database returns an empty list. Preserve the existing follow-up logic.',
   'Literal matching misses the Persian paraphrase. Use the supplied similarity scores while retaining role, level and deterministic replay.',
+  'Clarification must preserve the absence of résumé evidence and ask about exposure without consuming a turn.',
 ]

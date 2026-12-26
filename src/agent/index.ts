@@ -5,7 +5,7 @@ import { probesFa, generalFa, commandsFa, restateFa } from './fa'
 import { classify, type Intent } from './classifier'
 import { topics, requirements, evidence, requirementsFa, evidenceFa } from './topics'
 
-export type Version = 1 | 2 | 3
+export type Version = 1 | 2 | 3 | 4
 export interface Setup {
   language?: 'en' | 'fa'
   mode?: 'practice' | 'technical'
@@ -195,9 +195,9 @@ function followUp(turn: Turn, answer: string, previous: Turn[]): Turn {
   return { topic, kind, question: options[kind], followUp: true }
 }
 
-export function interview(setup: Setup, answers: string[] = [], version: Version = 3): Result {
+export function interview(setup: Setup, answers: string[] = [], version: Version = 4): Result {
   const turns: Turn[] = []
-  const bank = version === 3 && setup.mode === 'technical' ? selectQuestions(setup) : undefined
+  const bank = version >= 3 && setup.mode === 'technical' ? selectQuestions(setup) : undefined
   const fa =
     !!bank ||
     setup.language === 'fa' ||
@@ -222,7 +222,7 @@ export function interview(setup: Setup, answers: string[] = [], version: Version
   for (const raw of answers) {
     const answer = raw.trim()
     if (!answer) break
-    if (version === 3) {
+    if (version >= 3) {
       const command = fa ? normalize(answer) : answer
       if (stop.test(answer) || (fa && commandsFa.stop.test(command))) return complete(turns, fa)
       if (fa && (commandsFa.clarify.test(command) || clarify.test(answer))) {
@@ -232,6 +232,10 @@ export function interview(setup: Setup, answers: string[] = [], version: Version
             ? technicalFeedback(q, turns.at(-1)!.answer!).followUp
             : q.question_fa
           next = { ...next, question: q.hint_fa + ' ' + prompt }
+          continue
+        }
+        if (version >= 4 && !next.followUp && next.kind === 'requirement') {
+          next = { ...next, question: 'آیا با ' + next.topic + ' کار کرده‌اید؟' }
           continue
         }
         const subject = next.topic === 'تجربهٔ کاری' ? 'این شغل' : next.topic

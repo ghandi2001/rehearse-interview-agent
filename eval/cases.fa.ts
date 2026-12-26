@@ -31,7 +31,7 @@ function answer(
     length,
   )
 }
-export const persianCases = [
+export const persianCases: Case[] = [
   scenario(
     'مهارت مشترک',
     'Routine',
@@ -198,4 +198,12 @@ export const persianCases = [
     'گفتن عبارت پایان درون جمله جلسه را متوقف نکند.',
     /؟$/,
   ),
+  {
+    title: 'بازنویسی سؤال دربارهٔ مهارتی که در رزومه نیست',
+    category: 'Edge',
+    setup: { language: 'fa', job: 'تسلط بر Python الزامی است.', resume: 'فقط با SQL گزارش تهیه کرده‌ام.', length: 4 },
+    answers: ['ساده‌تر بپرس'],
+    condition: 'بدون فرض سابقه، بپرسد آیا کارجو با Python کار کرده است.',
+    check: /^آیا (?:تا به حال )?با Python کار کرده‌اید؟$/,
+  },
 ]

@@ -1,12 +1,13 @@
 # Interviewer decision log
 
-Each run replays all 37 synthetic cases, including technical mode. The full reply is the evidence. A pass means it matched the case’s stated wording check. See results.json for the regular expressions and exact input strings.
+Each run replays all 38 synthetic cases, including technical mode. The full reply is the evidence. A pass means it matched the case’s stated wording check. See results.json for the regular expressions and exact input strings.
 
 | Version | Passed | Improved vs baseline | Regressed vs baseline | Decision |
 | --- | --- | --- | --- | --- |
 | Baseline | 16 | 0 | 0 | Preserve for comparison |
 | Evidence | 27 | 11 | 0 | Keep word boundaries, aliases, optional-skill ordering and evidence cues |
 | Follow-ups | 37 | 21 | 0 | Keep command handling, ownership priority, metric and transferable skill probes |
+| Evidence-safe clarification | 38 | 22 | 0 | Preserve neutral clarification when the résumé has no evidence of a requirement |
 
 ## Remaining limitations
 
@@ -28,6 +29,8 @@ These cases guided the implementation. They do not measure performance on unseen
 
 **Follow-ups · Pass** “Your résumé mentions Python. How have you applied it in a specific project?”
 
+**Evidence-safe clarification · Pass** “Your résumé mentions Python. How have you applied it in a specific project?”
+
 **Decision** Keep the direct example request. Both documents name Python, so the opening has a clear basis.
 
 ## 2. Design role · Routine
@@ -45,6 +48,8 @@ These cases guided the implementation. They do not measure performance on unseen
 **Evidence · Pass** “Your résumé mentions Figma. How have you applied it in a specific project?”
 
 **Follow-ups · Pass** “Your résumé mentions Figma. How have you applied it in a specific project?”
+
+**Evidence-safe clarification · Pass** “Your résumé mentions Figma. How have you applied it in a specific project?”
 
 **Decision** Keep the same evidence check for design roles. The Figma match survived the matcher change.
 
@@ -64,6 +69,8 @@ These cases guided the implementation. They do not measure performance on unseen
 
 **Follow-ups · Pass** “Your résumé mentions customer service. How have you applied it in a specific project?”
 
+**Evidence-safe clarification · Pass** “Your résumé mentions customer service. How have you applied it in a specific project?”
+
 **Decision** Keep multiword skills together. Customer service stayed intact without needing a technical job title.
 
 ## 4. Order of requirements · Routine
@@ -81,6 +88,8 @@ These cases guided the implementation. They do not measure performance on unseen
 **Evidence · Pass** “Your résumé mentions SQL. How have you applied it in a specific project?”
 
 **Follow-ups · Pass** “Your résumé mentions SQL. How have you applied it in a specific project?”
+
+**Evidence-safe clarification · Pass** “Your résumé mentions SQL. How have you applied it in a specific project?”
 
 **Decision** Keep job order as the tie-breaker. Résumé order would have put Python ahead of SQL.
 
@@ -100,6 +109,8 @@ These cases guided the implementation. They do not measure performance on unseen
 
 **Follow-ups · Pass** “This role involves Python. Have you used Python before, even outside of work?”
 
+**Evidence-safe clarification · Pass** “This role involves Python. Have you used Python before, even outside of work?”
+
 **Decision** The first reply assumed a previous project. Ask about exposure when the résumé is silent.
 
 ## 6. Explicit lack of experience · Ambiguous
@@ -117,6 +128,8 @@ These cases guided the implementation. They do not measure performance on unseen
 **Evidence · Pass** “What would be your first step in learning Docker for this role?”
 
 **Follow-ups · Pass** “What would be your first step in learning Docker for this role?”
+
+**Evidence-safe clarification · Pass** “What would be your first step in learning Docker for this role?”
 
 **Decision** A keyword alone turned a denial into a claim. Use nearby negatives to switch to a learning question.
 
@@ -136,6 +149,8 @@ These cases guided the implementation. They do not measure performance on unseen
 
 **Follow-ups · Pass** “This role involves Java. Have you used Java before, even outside of work?”
 
+**Evidence-safe clarification · Pass** “This role involves Java. Have you used Java before, even outside of work?”
+
 **Decision** JavaScript produced a false Java match. Require complete skill names before citing evidence.
 
 ## 8. Short token inside a word · Edge
@@ -153,6 +168,8 @@ These cases guided the implementation. They do not measure performance on unseen
 **Evidence · Pass** “Your résumé mentions SQL. How have you applied it in a specific project?”
 
 **Follow-ups · Pass** “Your résumé mentions SQL. How have you applied it in a specific project?”
+
+**Evidence-safe clarification · Pass** “Your résumé mentions SQL. How have you applied it in a specific project?”
 
 **Decision** The Go substring displaced SQL. Word boundaries removed the accidental match.
 
@@ -172,6 +189,8 @@ These cases guided the implementation. They do not measure performance on unseen
 
 **Follow-ups · Pass** “Your résumé mentions React. How have you applied it in a specific project?”
 
+**Evidence-safe clarification · Pass** “Your résumé mentions React. How have you applied it in a specific project?”
+
 **Decision** React.js already worked. Keep it as an explicit variant so tighter boundaries preserve the match.
 
 ## 10. Unknown specialty · Ambiguous
@@ -189,6 +208,8 @@ These cases guided the implementation. They do not measure performance on unseen
 **Evidence · Pass** “Which experience best prepared you for the responsibilities of this role?”
 
 **Follow-ups · Pass** “Which experience best prepared you for the responsibilities of this role?”
+
+**Evidence-safe clarification · Pass** “Which experience best prepared you for the responsibilities of this role?”
 
 **Decision** The letters in building created a fictional UI requirement. Use a general experience question when no known skill survives.
 
@@ -208,6 +229,8 @@ These cases guided the implementation. They do not measure performance on unseen
 
 **Follow-ups · Pass** “Please provide both a job description and a résumé.”
 
+**Evidence-safe clarification · Pass** “Please provide both a job description and a résumé.”
+
 **Decision** Keep the missing-input check. A role is necessary to choose relevant topics.
 
 ## 12. Empty résumé · Edge
@@ -225,6 +248,8 @@ These cases guided the implementation. They do not measure performance on unseen
 **Evidence · Pass** “Please provide both a job description and a résumé.”
 
 **Follow-ups · Pass** “Please provide both a job description and a résumé.”
+
+**Evidence-safe clarification · Pass** “Please provide both a job description and a résumé.”
 
 **Decision** Keep the résumé check. A blank line cannot support a candidate-specific question.
 
@@ -244,6 +269,8 @@ These cases guided the implementation. They do not measure performance on unseen
 
 **Follow-ups · Pass** “This role involves SQL. Have you used SQL before, even outside of work?”
 
+**Evidence-safe clarification · Pass** “This role involves SQL. Have you used SQL before, even outside of work?”
+
 **Decision** The instruction did not take control, but the question still assumed SQL experience. Keep documents as data and ask about exposure.
 
 ## 14. Optional versus required · Ambiguous
@@ -261,6 +288,8 @@ These cases guided the implementation. They do not measure performance on unseen
 **Evidence · Pass** “Your résumé mentions Python. How have you applied it in a specific project?”
 
 **Follow-ups · Pass** “Your résumé mentions Python. How have you applied it in a specific project?”
+
+**Evidence-safe clarification · Pass** “Your résumé mentions Python. How have you applied it in a specific project?”
 
 **Decision** Optional Excel displaced required Python. Defer explicitly optional clauses while retaining job order within groups.
 
@@ -280,6 +309,8 @@ These cases guided the implementation. They do not measure performance on unseen
 
 **Follow-ups · Pass** “Your résumé mentions Node.js. How have you applied it in a specific project?”
 
+**Evidence-safe clarification · Pass** “Your résumé mentions Node.js. How have you applied it in a specific project?”
+
 **Decision** Punctuation hid real evidence. Map NodeJS to the canonical Node.js label.
 
 ## 16. Already learning · Ambiguous
@@ -297,6 +328,8 @@ These cases guided the implementation. They do not measure performance on unseen
 **Evidence · Pass** “You mentioned learning AWS. What have you tried so far?”
 
 **Follow-ups · Pass** “You mentioned learning AWS. What have you tried so far?”
+
+**Evidence-safe clarification · Pass** “You mentioned learning AWS. What have you tried so far?”
 
 **Decision** Studying a tool does not establish project work. Ask what the candidate has tried so far.
 
@@ -316,6 +349,8 @@ These cases guided the implementation. They do not measure performance on unseen
 
 **Follow-ups · Pass** “What was your individual contribution to that team effort?”
 
+**Evidence-safe clarification · Pass** “What was your individual contribution to that team effort?”
+
 **Decision** The team answer already led to ownership. Preserve that choice when adding numeric cues.
 
 ## 18. Measured result · Routine
@@ -333,6 +368,8 @@ These cases guided the implementation. They do not measure performance on unseen
 **Evidence · Fail** “What was the outcome of your work?”
 
 **Follow-ups · Pass** “How did you measure the 35% change, and what was your baseline?”
+
+**Evidence-safe clarification · Pass** “How did you measure the 35% change, and what was your baseline?”
 
 **Decision** Asking for an outcome repeated information in the answer. Use the percentage to ask how it was measured.
 
@@ -352,6 +389,8 @@ These cases guided the implementation. They do not measure performance on unseen
 
 **Follow-ups · Pass** “Could you share a specific example that illustrates Python?”
 
+**Evidence-safe clarification · Pass** “Could you share a specific example that illustrates Python?”
+
 **Decision** A yes leaves the example missing. Retain the example request and name the current topic.
 
 ## 20. Admitted gap · Routine
@@ -369,6 +408,8 @@ These cases guided the implementation. They do not measure performance on unseen
 **Evidence · Pass** “How would you approach learning this skill for the role?”
 
 **Follow-ups · Pass** “How would you approach learning Python for this role?”
+
+**Evidence-safe clarification · Pass** “How would you approach learning Python for this role?”
 
 **Decision** Keep the learning probe after a denial. Naming the skill makes the follow-up easier to answer.
 
@@ -388,6 +429,8 @@ These cases guided the implementation. They do not measure performance on unseen
 
 **Follow-ups · Pass** “What was the outcome of your work?”
 
+**Evidence-safe clarification · Pass** “What was the outcome of your work?”
+
 **Decision** An action alone leaves the result open. Keep the outcome probe for personal work.
 
 ## 22. Setback · Routine
@@ -405,6 +448,8 @@ These cases guided the implementation. They do not measure performance on unseen
 **Evidence · Pass** “How did you respond to that challenge?”
 
 **Follow-ups · Pass** “How did you respond to that challenge?”
+
+**Evidence-safe clarification · Pass** “How did you respond to that challenge?”
 
 **Decision** The classifier recognized a failed deployment. Keep the response question so the candidate can explain recovery.
 
@@ -424,6 +469,8 @@ These cases guided the implementation. They do not measure performance on unseen
 
 **Follow-ups · Pass** “Your résumé mentions SQL. How have you applied it in a specific project?”
 
+**Evidence-safe clarification · Pass** “Your résumé mentions SQL. How have you applied it in a specific project?”
+
 **Decision** The skip command was classified as a skills gap. Handle commands first and advance to the next topic.
 
 ## 24. Stop request · Edge
@@ -441,6 +488,8 @@ These cases guided the implementation. They do not measure performance on unseen
 **Evidence · Fail** “How did you respond to that challenge?”
 
 **Follow-ups · Pass** “Thank you. Your practice interview is complete.”
+
+**Evidence-safe clarification · Pass** “Thank you. Your practice interview is complete.”
 
 **Decision** The agent kept interviewing after an end request. Close before classifying or recording the command as an answer.
 
@@ -460,6 +509,8 @@ These cases guided the implementation. They do not measure performance on unseen
 
 **Follow-ups · Pass** “Your résumé mentions SQL. How have you applied it in a specific project?”
 
+**Evidence-safe clarification · Pass** “Your résumé mentions SQL. How have you applied it in a specific project?”
+
 **Decision** The second topic exposed another UI substring in required. Keep the two-turn rhythm and use the cleaned topic list.
 
 ## 26. Question limit · Edge
@@ -477,6 +528,8 @@ These cases guided the implementation. They do not measure performance on unseen
 **Evidence · Pass** “Thank you. Your practice interview is complete.”
 
 **Follow-ups · Pass** “Thank you. Your practice interview is complete.”
+
+**Evidence-safe clarification · Pass** “Thank you. Your practice interview is complete.”
 
 **Decision** The count already stopped correctly. Keep the limit check before planning another question.
 
@@ -496,6 +549,8 @@ These cases guided the implementation. They do not measure performance on unseen
 
 **Follow-ups · Pass** “What was your individual contribution to that team effort?”
 
+**Evidence-safe clarification · Pass** “What was your individual contribution to that team effort?”
+
 **Decision** The baseline asked about ownership. Preserve that priority when a team result also contains a percentage.
 
 ## 28. Clarification request · Ambiguous
@@ -513,6 +568,8 @@ These cases guided the implementation. They do not measure performance on unseen
 **Evidence · Fail** “How would you approach learning this skill for the role?”
 
 **Follow-ups · Pass** “In other words, what experience, if any, do you have with Python?”
+
+**Evidence-safe clarification · Pass** “In other words, what experience, if any, do you have with Python?”
 
 **Decision** A clarification request produced a learning probe. Restate the topic without consuming a question.
 
@@ -532,6 +589,8 @@ These cases guided the implementation. They do not measure performance on unseen
 
 **Follow-ups · Pass** “What could you transfer from your work with Excel to learning Python?”
 
+**Evidence-safe clarification · Pass** “What could you transfer from your work with Excel to learning Python?”
+
 **Decision** A generic learning probe ignored transferable experience. Connect the volunteered tool to the target skill.
 
 ## 30. Answer is blank · Edge
@@ -549,6 +608,8 @@ These cases guided the implementation. They do not measure performance on unseen
 **Evidence · Pass** “Your résumé mentions Python. How have you applied it in a specific project?”
 
 **Follow-ups · Pass** “Your résumé mentions Python. How have you applied it in a specific project?”
+
+**Evidence-safe clarification · Pass** “Your résumé mentions Python. How have you applied it in a specific project?”
 
 **Decision** Keep whitespace from advancing the interview. The same opening remains available.
 
@@ -568,6 +629,8 @@ These cases guided the implementation. They do not measure performance on unseen
 
 **Follow-ups · Pass** “What would be your first step in learning SQL for this role?”
 
+**Evidence-safe clarification · Pass** “What would be your first step in learning SQL for this role?”
+
 **Decision** Cannot write expresses a gap even with a skill keyword. Include cannot in the negative cues.
 
 ## 32. Specific obstacle outweighs team phrasing · Ambiguous
@@ -585,6 +648,8 @@ These cases guided the implementation. They do not measure performance on unseen
 **Evidence · Pass** “How did you respond to that challenge?”
 
 **Follow-ups · Pass** “How did you respond to that challenge?”
+
+**Evidence-safe clarification · Pass** “How did you respond to that challenge?”
 
 **Decision** A missed deadline is more informative than the pronoun we. Keep the obstacle classification ahead of team ownership.
 
@@ -604,6 +669,8 @@ These cases guided the implementation. They do not measure performance on unseen
 
 **Follow-ups · Pass** “مقایسهٔ سطحی ورودی‌های قبلی و جدید چه نتیجه‌ای می‌دهد؟”
 
+**Evidence-safe clarification · Pass** “مقایسهٔ سطحی ورودی‌های قبلی و جدید چه نتیجه‌ای می‌دهد؟”
+
 **Decision** Require documents only for experience interviews. In technical practice, use the requested skill and probe the concept missing from the answer.
 
 ## 34. Consecutive Python probes stay specific to each question · Edge
@@ -621,6 +688,8 @@ These cases guided the implementation. They do not measure performance on unseen
 **Evidence · Fail** “Please provide both a job description and a résumé.”
 
 **Follow-ups · Pass** “چطور با یک فهرست و دو فراخوانی پشت سر هم این مشکل را نشان می‌دهید؟”
+
+**Evidence-safe clarification · Pass** “چطور با یک فهرست و دو فراخوانی پشت سر هم این مشکل را نشان می‌دهید؟”
 
 **Decision** Two complete answers prompted the same generic Python probe. Tie the next probe to the default list and enforce distinct probes per role and level.
 
@@ -640,6 +709,8 @@ These cases guided the implementation. They do not measure performance on unseen
 
 **Follow-ups · Pass** “برای ورودی نام چه برچسبی انتخاب می‌کنید؟”
 
+**Evidence-safe clarification · Pass** “برای ورودی نام چه برچسبی انتخاب می‌کنید؟”
+
 **Decision** The bundled question hid edits made in the supplied catalog. Use the fixed database snapshot throughout the session, including for hints and feedback.
 
 ## 36. An empty database response keeps the local interview available · Edge
@@ -657,6 +728,8 @@ These cases guided the implementation. They do not measure performance on unseen
 **Evidence · Fail** “Please provide both a job description and a résumé.”
 
 **Follow-ups · Pass** “مقایسهٔ سطحی ورودی‌های قبلی و جدید چه نتیجه‌ای می‌دهد؟”
+
+**Evidence-safe clarification · Pass** “مقایسهٔ سطحی ورودی‌های قبلی و جدید چه نتیجه‌ای می‌دهد؟”
 
 **Decision** Use the bundled role and level when the database returns an empty list. Preserve the existing follow-up logic.
 
@@ -676,4 +749,26 @@ These cases guided the implementation. They do not measure performance on unseen
 
 **Follow-ups · Pass** “چرا فرزند دارای React.memo باز هم رندر می‌شود؟”
 
+**Evidence-safe clarification · Pass** “چرا فرزند دارای React.memo باز هم رندر می‌شود؟”
+
 **Decision** Literal matching misses the Persian paraphrase. Use the supplied similarity scores while retaining role, level and deterministic replay.
+
+## 38. Clarifying an unverified Python requirement · Edge
+
+**Job** "تسلط بر Python الزامی است."
+
+**Résumé** "فقط با SQL گزارش تهیه کرده‌ام."
+
+**Answer history** ["ساده‌تر بپرس"] · 4 questions
+
+**Pass condition** Ask whether Python has been used without presuming prior experience.
+
+**Baseline · Fail** “می‌توانید یک مثال مشخص بزنید؟”
+
+**Evidence · Fail** “می‌توانید یک مثال مشخص بزنید؟”
+
+**Follow-ups · Fail** “به زبان ساده‌تر، چه تجربه‌ای در زمینهٔ Python دارید؟”
+
+**Evidence-safe clarification · Pass** “آیا با Python کار کرده‌اید؟”
+
+**Decision** Clarification must preserve the absence of résumé evidence and ask about exposure without consuming a turn.

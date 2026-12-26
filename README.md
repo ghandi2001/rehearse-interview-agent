@@ -188,16 +188,17 @@ npm test
 npm run build
 ```
 
-The evaluation runner replays each case in two comparison suites across three interviewer versions, using the same history each time. It checks the actual reply against the case's pass condition. Open **ارزیابی‌ها** (Evaluations) to search, filter, and inspect the Persian cases. The results files contain the exact checks.
+The evaluation runner replays each case in two comparison suites across four interviewer versions, using the same history each time. It checks the actual reply against the case's pass condition. Open **ارزیابی‌ها** (Evaluations) to search, filter, and inspect the Persian cases. The results files contain the exact checks.
 
 | Interviewer version | Persian cases passed | Original cases passed | Persian improvements vs. baseline | Persian regressions vs. baseline |
 | --- | --- | --- | --- | --- |
-| Baseline | 13 of 28 | 16 of 37 | 0 | 0 |
-| Résumé evidence | 22 of 28 | 27 of 37 | 9 | 0 |
-| Follow-ups | 28 of 28 | 37 of 37 | 15 | 0 |
+| Baseline | 13 of 29 | 16 of 38 | 0 | 0 |
+| Résumé evidence | 22 of 29 | 27 of 38 | 9 | 0 |
+| Follow-ups | 28 of 29 | 37 of 38 | 15 | 0 |
+| Neutral clarification | 29 of 29 | 38 of 38 | 16 | 0 |
 
 - **Persian suite** — [Inputs and pass conditions](eval/cases.fa.ts) · [Decision log](eval/DECISIONS.fa.md) · [Full results](eval/results.fa.json)
-- **Original suite** — 32 English examples, 2 technical cases, 2 question source selection cases and 1 replay with fixed synthetic similarity scores. [Inputs and pass conditions](eval/cases.ts) · [Decision log](eval/DECISIONS.md) · [Full results](eval/results.json)
+- **Original suite** — 32 English examples, 2 technical cases, 2 question source selection cases, 1 replay with fixed synthetic similarity scores and 1 clarification of a Python requirement with only SQL on the résumé. [Inputs and pass conditions](eval/cases.ts) · [Decision log](eval/DECISIONS.md) · [Full results](eval/results.json)
 
 In **ارزیابی‌ها** (Evaluations), select **مصاحبهٔ فنی** (Technical interview) to see [26 separate technical cases](eval/technical.cases.ts). Twenty cover role, level, and skill selection. Six cover follow-ups, clarification, manual role overrides, and résumé evidence. All 26 passed each of the three checks for role and level, question selection, and wording and follow-ups.
 

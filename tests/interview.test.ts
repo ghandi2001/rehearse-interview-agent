@@ -9,13 +9,13 @@ import { decisions } from '../eval/decisions'
 
 const setup = { job: 'Analytics engineer with SQL and Python', resume: 'Built SQL reports', length: 4 }
 
-test('published evidence agrees with all three versions', () => {
+test('published evidence agrees with all four versions', () => {
   const results = JSON.parse(readFileSync('eval/results.json', 'utf8'))
   assert.ok(cases.length >= 20)
   assert.equal(new Set(cases.map((c) => JSON.stringify([c.setup, c.answers]))).size, cases.length)
   assert.equal(cases.length, results.length)
   cases.forEach(({ check, ...c }, i) => {
-    const runs = ([1, 2, 3] as Version[]).map((version) => {
+    const runs = ([1, 2, 3, 4] as Version[]).map((version) => {
       const reply = interview(c.setup, c.answers, version).message
       return { version, reply, pass: check.test(reply) }
     })
@@ -32,6 +32,13 @@ test('published evidence agrees with all three versions', () => {
 test('current version meets the reviewed conditions', () => {
   for (const c of cases) assert.match(interview(c.setup, c.answers).message, c.check, c.title)
 })
+test('historical versions keep the same clarification as before version four', () => {
+  const input = { ...setup, language: 'fa' as const, job: 'Python' }
+  const history = ['ساده‌تر بپرس']
+  assert.match(interview(input, history, 3).message, /چه تجربه‌ای/)
+  assert.match(interview(input, history, 4).message, /^آیا با Python/)
+})
+
 test('matches punctuation and keeps the longest phrase', () => {
   assert.deepEqual(requirements('C++, C#, user research, and C++.'), ['C++', 'C#', 'user research'])
   assert.equal(evidence('I used JavaScript', 'Java'), 'requirement')

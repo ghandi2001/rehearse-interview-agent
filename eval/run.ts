@@ -4,7 +4,7 @@ import { cases } from './cases'
 import { decisions } from './decisions'
 
 if (cases.length !== decisions.length) throw Error('Each case needs a decision')
-const versions: Version[] = [1, 2, 3]
+const versions: Version[] = [1, 2, 3, 4]
 const results = cases.map(({ check, ...c }, i) => {
   const runs = versions.map((version) => {
     const { message: reply } = interview(c.setup, c.answers, version)
@@ -21,7 +21,7 @@ const summary = versions.map((version, i) => ({
 console.table(summary)
 writeFileSync('eval/results.json', JSON.stringify(results, null, 2) + '\n')
 
-const names = ['Baseline', 'Evidence', 'Follow-ups']
+const names = ['Baseline', 'Evidence', 'Follow-ups', 'Evidence-safe clarification']
 const log = [
   '# Interviewer decision log',
   'Each run replays all ' +
@@ -39,6 +39,7 @@ const log = [
         'Preserve for comparison',
         'Keep word boundaries, aliases, optional-skill ordering and evidence cues',
         'Keep command handling, ownership priority, metric and transferable skill probes',
+        'Preserve neutral clarification when the résumé has no evidence of a requirement',
       ][i] + ' |',
     ].join(' | '),
   ),
@@ -75,7 +76,7 @@ const persian = persianCases.map(({ check, ...c }, i) => ({
     return { version, reply, pass: check.test(reply) }
   }),
 }))
-const stages = ['نسخهٔ اولیه', 'بررسی رزومه', 'پیگیری پاسخ']
+const stages = ['نسخهٔ اولیه', 'بررسی رزومه', 'پیگیری پاسخ', 'پرسش بی‌طرفانه']
 const scores = stages.map((name, i) => ({
   name,
   passed: persian.filter((r) => r.runs[i].pass).length,
@@ -86,7 +87,7 @@ console.table(scores)
 const verdict = (pass: boolean) => (pass ? 'موفق' : 'ناموفق')
 const report = [
   '# گزارش ارزیابی مصاحبه‌گر فارسی',
-  'هر سه نسخه با همان ' +
+  'هر چهار نسخه با همان ' +
     faNumber(persian.length) +
     ' نمونهٔ ساختگی اجرا شدند. ملاک موفقیت، تطبیق متن پاسخ با شرط مشخص هر آزمون است.',
   [
@@ -99,7 +100,7 @@ const report = [
         ' |',
     ),
   ].join('\n'),
-  'تطبیق نام مهارت‌ها و بررسی سابقه را در نسخهٔ دوم حفظ کردیم. در نسخهٔ سوم تشخیص فرمان، اعداد و مهارت‌های قابل انتقال را به آن افزودیم.',
+  'تطبیق نام مهارت‌ها و بررسی سابقه را در نسخهٔ دوم حفظ کردیم. در نسخهٔ سوم تشخیص فرمان، اعداد و مهارت‌های قابل انتقال را به آن افزودیم. نسخهٔ چهارم هنگام توضیح دوباره هم سابقه‌ای را فرض نمی‌کند.',
   'این مثال‌ها در توسعه به کار رفته‌اند. نتیجهٔ آن‌ها تضمین کیفیت در مصاحبه‌های جدید نیست. عبارت‌های چندپهلو، جمله‌های طولانی و مهارت‌های خارج از واژه‌نامه هنوز ممکن است خطا ایجاد کنند.',
 ]
 for (const row of persian) {

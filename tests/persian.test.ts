@@ -17,7 +17,7 @@ test('Persian evaluation conditions and published replies are reproducible', () 
     persianCases.length,
   )
   for (const [i, { check, ...c }] of persianCases.entries()) {
-    const runs = ([1, 2, 3] as const).map((version) => {
+    const runs = ([1, 2, 3, 4] as const).map((version) => {
       const reply = interview(c.setup, c.answers, version).message
       return { version, reply, pass: check.test(reply) }
     })
@@ -29,7 +29,7 @@ test('Persian evaluation conditions and published replies are reproducible', () 
       runs,
       decision: decisionsFa[i],
     })
-    assert.ok(runs[2].pass, c.title)
+    assert.ok(runs[3].pass, c.title)
   }
 })
 test('Persian normalization is limited to matching, including decimal percentages', () => {
@@ -82,4 +82,15 @@ test('PDF text runs are read right to left without reversing Latin tool names or
     ]),
     'پژوهش کاربر\nکار با SQL Server\nPython developer\nطراحی محصول',
   )
+})
+
+test('clarifying a job requirement never turns it into résumé experience', () => {
+  const setup = { language: 'fa' as const, job: 'نیازمند Python', resume: 'SQL', length: 4 }
+  const clarify = ['ساده‌تر بپرس']
+  assert.match(interview(setup).message, /^آیا.*Python.*کار کرده‌اید؟$/)
+  assert.match(interview(setup, clarify, 3).message, /چه تجربه‌ای/)
+  const result = interview(setup, [...clarify, ...clarify])
+  assert.equal(result.turns.length, 1)
+  assert.equal(result.turns[0].kind, 'requirement')
+  assert.equal(result.message, 'آیا با Python کار کرده‌اید؟')
 })

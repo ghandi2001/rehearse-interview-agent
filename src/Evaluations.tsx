@@ -20,7 +20,7 @@ import { Input } from '@/components/ui/input'
 import { Select, SelectTrigger, SelectValue, SelectContent, SelectItem } from '@/components/ui/select'
 import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from '@/components/ui/accordion'
 
-const practiceNames = ['نسخهٔ اولیه', 'بررسی رزومه', 'پیگیری پاسخ']
+const practiceNames = ['نسخهٔ اولیه', 'بررسی رزومه', 'پیگیری پاسخ', 'پرسش بی‌طرفانه']
 const filters: Record<string, string> = {
   all: 'همهٔ آزمون‌ها',
   Routine: 'معمولی',
@@ -54,7 +54,7 @@ export function Evaluations() {
     (r) =>
       (filter === 'all' ||
         filter === r.category ||
-        (filter === 'improved' && !r.runs[0].pass && r.runs[2].pass)) &&
+        (filter === 'improved' && !r.runs[0].pass && r.runs.at(-1)!.pass)) &&
       normalize(
         [r.id, r.title, r.condition, r.setup.job, r.setup.resume, ...r.answers, r.decision].join(' '),
       ).includes(normalize(query)),
@@ -230,12 +230,12 @@ export function Evaluations() {
               </>
             ) : (
               <>
-                پاسخ‌های سه نسخهٔ مصاحبه‌گر را در {n(results.length)} آزمون فارسی مقایسه کنید. برای دیدن
+                پاسخ‌های چهار نسخهٔ مصاحبه‌گر را در {n(results.length)} آزمون فارسی مقایسه کنید. برای دیدن
                 دلیل هر تغییر، روی عنوان آزمون بزنید.
               </>
             )}
           </p>
-          <div className="mt-7 grid grid-cols-3 gap-2 sm:gap-5">
+          <div className={'mt-7 grid gap-2 sm:gap-5 ' + (technical ? 'grid-cols-3' : 'grid-cols-2 sm:grid-cols-4')}>
             {names.map((name, i) => {
               const passed = results.filter((r) => r.runs[i].pass).length
               return (
@@ -317,7 +317,7 @@ export function Evaluations() {
                           <>
                             {verdict(r.runs[0].pass)}
                             <ArrowLeft />
-                            {verdict(r.runs[2].pass)}
+                            {verdict(r.runs.at(-1)!.pass)}
                           </>
                         )}
                       </Badge>
@@ -341,7 +341,7 @@ export function Evaluations() {
                           </div>
                         ))}
                       </dl>
-                      <div className="my-4 grid gap-3 sm:grid-cols-3">
+                      <div className={'my-4 grid gap-3 ' + (technical ? 'sm:grid-cols-3' : 'sm:grid-cols-2 lg:grid-cols-4')}>
                         {r.runs.map((run, i) => (
                           <Card key={i} size="sm" className="gap-2 bg-secondary">
                             <CardHeader className="flex flex-wrap items-center justify-between">

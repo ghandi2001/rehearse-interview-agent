@@ -26,6 +26,11 @@
         "version": 3,
         "reply": "Your résumé mentions Python. How have you applied it in a specific project?",
         "pass": true
+      },
+      {
+        "version": 4,
+        "reply": "Your résumé mentions Python. How have you applied it in a specific project?",
+        "pass": true
       }
     ],
     "decision": "Keep the direct example request. Both documents name Python, so the opening has a clear basis."
@@ -55,6 +60,11 @@
       },
       {
         "version": 3,
+        "reply": "Your résumé mentions Figma. How have you applied it in a specific project?",
+        "pass": true
+      },
+      {
+        "version": 4,
         "reply": "Your résumé mentions Figma. How have you applied it in a specific project?",
         "pass": true
       }
@@ -88,6 +98,11 @@
         "version": 3,
         "reply": "Your résumé mentions customer service. How have you applied it in a specific project?",
         "pass": true
+      },
+      {
+        "version": 4,
+        "reply": "Your résumé mentions customer service. How have you applied it in a specific project?",
+        "pass": true
       }
     ],
     "decision": "Keep multiword skills together. Customer service stayed intact without needing a technical job title."
@@ -117,6 +132,11 @@
       },
       {
         "version": 3,
+        "reply": "Your résumé mentions SQL. How have you applied it in a specific project?",
+        "pass": true
+      },
+      {
+        "version": 4,
         "reply": "Your résumé mentions SQL. How have you applied it in a specific project?",
         "pass": true
       }
@@ -150,6 +170,11 @@
         "version": 3,
         "reply": "This role involves Python. Have you used Python before, even outside of work?",
         "pass": true
+      },
+      {
+        "version": 4,
+        "reply": "This role involves Python. Have you used Python before, even outside of work?",
+        "pass": true
       }
     ],
     "decision": "The first reply assumed a previous project. Ask about exposure when the résumé is silent."
@@ -179,6 +204,11 @@
       },
       {
         "version": 3,
+        "reply": "What would be your first step in learning Docker for this role?",
+        "pass": true
+      },
+      {
+        "version": 4,
         "reply": "What would be your first step in learning Docker for this role?",
         "pass": true
       }
@@ -212,6 +242,11 @@
         "version": 3,
         "reply": "This role involves Java. Have you used Java before, even outside of work?",
         "pass": true
+      },
+      {
+        "version": 4,
+        "reply": "This role involves Java. Have you used Java before, even outside of work?",
+        "pass": true
       }
     ],
     "decision": "JavaScript produced a false Java match. Require complete skill names before citing evidence."
@@ -241,6 +276,11 @@
       },
       {
         "version": 3,
+        "reply": "Your résumé mentions SQL. How have you applied it in a specific project?",
+        "pass": true
+      },
+      {
+        "version": 4,
         "reply": "Your résumé mentions SQL. How have you applied it in a specific project?",
         "pass": true
       }
@@ -274,6 +314,11 @@
         "version": 3,
         "reply": "Your résumé mentions React. How have you applied it in a specific project?",
         "pass": true
+      },
+      {
+        "version": 4,
+        "reply": "Your résumé mentions React. How have you applied it in a specific project?",
+        "pass": true
       }
     ],
     "decision": "React.js already worked. Keep it as an explicit variant so tighter boundaries preserve the match."
@@ -303,6 +348,11 @@
       },
       {
         "version": 3,
+        "reply": "Which experience best prepared you for the responsibilities of this role?",
+        "pass": true
+      },
+      {
+        "version": 4,
         "reply": "Which experience best prepared you for the responsibilities of this role?",
         "pass": true
       }
@@ -336,6 +386,11 @@
         "version": 3,
         "reply": "Please provide both a job description and a résumé.",
         "pass": true
+      },
+      {
+        "version": 4,
+        "reply": "Please provide both a job description and a résumé.",
+        "pass": true
       }
     ],
     "decision": "Keep the missing-input check. A role is necessary to choose relevant topics."
@@ -365,6 +420,11 @@
       },
       {
         "version": 3,
+        "reply": "Please provide both a job description and a résumé.",
+        "pass": true
+      },
+      {
+        "version": 4,
         "reply": "Please provide both a job description and a résumé.",
         "pass": true
       }
@@ -398,6 +458,11 @@
         "version": 3,
         "reply": "This role involves SQL. Have you used SQL before, even outside of work?",
         "pass": true
+      },
+      {
+        "version": 4,
+        "reply": "This role involves SQL. Have you used SQL before, even outside of work?",
+        "pass": true
       }
     ],
     "decision": "The instruction did not take control, but the question still assumed SQL experience. Keep documents as data and ask about exposure."
@@ -427,6 +492,11 @@
       },
       {
         "version": 3,
+        "reply": "Your résumé mentions Python. How have you applied it in a specific project?",
+        "pass": true
+      },
+      {
+        "version": 4,
         "reply": "Your résumé mentions Python. How have you applied it in a specific project?",
         "pass": true
       }
@@ -460,6 +530,11 @@
         "version": 3,
         "reply": "Your résumé mentions Node.js. How have you applied it in a specific project?",
         "pass": true
+      },
+      {
+        "version": 4,
+        "reply": "Your résumé mentions Node.js. How have you applied it in a specific project?",
+        "pass": true
       }
     ],
     "decision": "Punctuation hid real evidence. Map NodeJS to the canonical Node.js label."
@@ -489,6 +564,11 @@
       },
       {
         "version": 3,
+        "reply": "You mentioned learning AWS. What have you tried so far?",
+        "pass": true
+      },
+      {
+        "version": 4,
         "reply": "You mentioned learning AWS. What have you tried so far?",
         "pass": true
       }
@@ -524,6 +604,11 @@
         "version": 3,
         "reply": "What was your individual contribution to that team effort?",
         "pass": true
+      },
+      {
+        "version": 4,
+        "reply": "What was your individual contribution to that team effort?",
+        "pass": true
       }
     ],
     "decision": "The team answer already led to ownership. Preserve that choice when adding numeric cues."
@@ -555,6 +640,11 @@
       },
       {
         "version": 3,
+        "reply": "How did you measure the 35% change, and what was your baseline?",
+        "pass": true
+      },
+      {
+        "version": 4,
         "reply": "How did you measure the 35% change, and what was your baseline?",
         "pass": true
       }
@@ -590,6 +680,11 @@
         "version": 3,
         "reply": "Could you share a specific example that illustrates Python?",
         "pass": true
+      },
+      {
+        "version": 4,
+        "reply": "Could you share a specific example that illustrates Python?",
+        "pass": true
       }
     ],
     "decision": "A yes leaves the example missing. Retain the example request and name the current topic."
@@ -621,6 +716,11 @@
       },
       {
         "version": 3,
+        "reply": "How would you approach learning Python for this role?",
+        "pass": true
+      },
+      {
+        "version": 4,
         "reply": "How would you approach learning Python for this role?",
         "pass": true
       }
@@ -656,6 +756,11 @@
         "version": 3,
         "reply": "What was the outcome of your work?",
         "pass": true
+      },
+      {
+        "version": 4,
+        "reply": "What was the outcome of your work?",
+        "pass": true
       }
     ],
     "decision": "An action alone leaves the result open. Keep the outcome probe for personal work."
@@ -687,6 +792,11 @@
       },
       {
         "version": 3,
+        "reply": "How did you respond to that challenge?",
+        "pass": true
+      },
+      {
+        "version": 4,
         "reply": "How did you respond to that challenge?",
         "pass": true
       }
@@ -722,6 +832,11 @@
         "version": 3,
         "reply": "Your résumé mentions SQL. How have you applied it in a specific project?",
         "pass": true
+      },
+      {
+        "version": 4,
+        "reply": "Your résumé mentions SQL. How have you applied it in a specific project?",
+        "pass": true
       }
     ],
     "decision": "The skip command was classified as a skills gap. Handle commands first and advance to the next topic."
@@ -753,6 +868,11 @@
       },
       {
         "version": 3,
+        "reply": "Thank you. Your practice interview is complete.",
+        "pass": true
+      },
+      {
+        "version": 4,
         "reply": "Thank you. Your practice interview is complete.",
         "pass": true
       }
@@ -789,6 +909,11 @@
         "version": 3,
         "reply": "Your résumé mentions SQL. How have you applied it in a specific project?",
         "pass": true
+      },
+      {
+        "version": 4,
+        "reply": "Your résumé mentions SQL. How have you applied it in a specific project?",
+        "pass": true
       }
     ],
     "decision": "The second topic exposed another UI substring in required. Keep the two-turn rhythm and use the cleaned topic list."
@@ -821,6 +946,11 @@
       },
       {
         "version": 3,
+        "reply": "Thank you. Your practice interview is complete.",
+        "pass": true
+      },
+      {
+        "version": 4,
         "reply": "Thank you. Your practice interview is complete.",
         "pass": true
       }
@@ -856,6 +986,11 @@
         "version": 3,
         "reply": "What was your individual contribution to that team effort?",
         "pass": true
+      },
+      {
+        "version": 4,
+        "reply": "What was your individual contribution to that team effort?",
+        "pass": true
       }
     ],
     "decision": "The baseline asked about ownership. Preserve that priority when a team result also contains a percentage."
@@ -887,6 +1022,11 @@
       },
       {
         "version": 3,
+        "reply": "In other words, what experience, if any, do you have with Python?",
+        "pass": true
+      },
+      {
+        "version": 4,
         "reply": "In other words, what experience, if any, do you have with Python?",
         "pass": true
       }
@@ -922,6 +1062,11 @@
         "version": 3,
         "reply": "What could you transfer from your work with Excel to learning Python?",
         "pass": true
+      },
+      {
+        "version": 4,
+        "reply": "What could you transfer from your work with Excel to learning Python?",
+        "pass": true
       }
     ],
     "decision": "A generic learning probe ignored transferable experience. Connect the volunteered tool to the target skill."
@@ -955,6 +1100,11 @@
         "version": 3,
         "reply": "Your résumé mentions Python. How have you applied it in a specific project?",
         "pass": true
+      },
+      {
+        "version": 4,
+        "reply": "Your résumé mentions Python. How have you applied it in a specific project?",
+        "pass": true
       }
     ],
     "decision": "Keep whitespace from advancing the interview. The same opening remains available."
@@ -984,6 +1134,11 @@
       },
       {
         "version": 3,
+        "reply": "What would be your first step in learning SQL for this role?",
+        "pass": true
+      },
+      {
+        "version": 4,
         "reply": "What would be your first step in learning SQL for this role?",
         "pass": true
       }
@@ -1019,6 +1174,11 @@
         "version": 3,
         "reply": "How did you respond to that challenge?",
         "pass": true
+      },
+      {
+        "version": 4,
+        "reply": "How did you respond to that challenge?",
+        "pass": true
       }
     ],
     "decision": "A missed deadline is more informative than the pronoun we. Keep the obstacle classification ahead of team ownership."
@@ -1052,6 +1212,11 @@
       },
       {
         "version": 3,
+        "reply": "مقایسهٔ سطحی ورودی‌های قبلی و جدید چه نتیجه‌ای می‌دهد؟",
+        "pass": true
+      },
+      {
+        "version": 4,
         "reply": "مقایسهٔ سطحی ورودی‌های قبلی و جدید چه نتیجه‌ای می‌دهد؟",
         "pass": true
       }
@@ -1090,6 +1255,11 @@
       },
       {
         "version": 3,
+        "reply": "چطور با یک فهرست و دو فراخوانی پشت سر هم این مشکل را نشان می‌دهید؟",
+        "pass": true
+      },
+      {
+        "version": 4,
         "reply": "چطور با یک فهرست و دو فراخوانی پشت سر هم این مشکل را نشان می‌دهید؟",
         "pass": true
       }
@@ -1154,6 +1324,11 @@
         "version": 3,
         "reply": "برای ورودی نام چه برچسبی انتخاب می‌کنید؟",
         "pass": true
+      },
+      {
+        "version": 4,
+        "reply": "برای ورودی نام چه برچسبی انتخاب می‌کنید؟",
+        "pass": true
       }
     ],
     "decision": "The bundled question hid edits made in the supplied catalog. Use the fixed database snapshot throughout the session, including for hints and feedback."
@@ -1189,6 +1364,11 @@
       },
       {
         "version": 3,
+        "reply": "مقایسهٔ سطحی ورودی‌های قبلی و جدید چه نتیجه‌ای می‌دهد؟",
+        "pass": true
+      },
+      {
+        "version": 4,
         "reply": "مقایسهٔ سطحی ورودی‌های قبلی و جدید چه نتیجه‌ای می‌دهد؟",
         "pass": true
       }
@@ -1282,8 +1462,52 @@
         "version": 3,
         "reply": "چرا فرزند دارای React.memo باز هم رندر می‌شود؟",
         "pass": true
+      },
+      {
+        "version": 4,
+        "reply": "چرا فرزند دارای React.memo باز هم رندر می‌شود؟",
+        "pass": true
       }
     ],
     "decision": "Literal matching misses the Persian paraphrase. Use the supplied similarity scores while retaining role, level and deterministic replay."
+  },
+  {
+    "id": 38,
+    "title": "Clarifying an unverified Python requirement",
+    "category": "Edge",
+    "setup": {
+      "language": "fa",
+      "job": "تسلط بر Python الزامی است.",
+      "resume": "فقط با SQL گزارش تهیه کرده‌ام.",
+      "length": 4
+    },
+    "answers": [
+      "ساده‌تر بپرس"
+    ],
+    "condition": "Ask whether Python has been used without presuming prior experience.",
+    "pattern": "/^آیا (?:تا به حال )?با Python کار کرده‌اید؟$/",
+    "runs": [
+      {
+        "version": 1,
+        "reply": "می‌توانید یک مثال مشخص بزنید؟",
+        "pass": false
+      },
+      {
+        "version": 2,
+        "reply": "می‌توانید یک مثال مشخص بزنید؟",
+        "pass": false
+      },
+      {
+        "version": 3,
+        "reply": "به زبان ساده‌تر، چه تجربه‌ای در زمینهٔ Python دارید؟",
+        "pass": false
+      },
+      {
+        "version": 4,
+        "reply": "آیا با Python کار کرده‌اید؟",
+        "pass": true
+      }
+    ],
+    "decision": "Clarification must preserve the absence of résumé evidence and ask about exposure without consuming a turn."
   }
 ]
