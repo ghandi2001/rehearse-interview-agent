@@ -4,20 +4,25 @@ const usdPerToken = 0.13 / 1_000_000
 export const budget = 0.05
 
 // A byte-level tokenizer cannot produce more input tokens than UTF-8 bytes.
-export function estimate(inputs) {
+export function measureInputs(inputs) {
   let bytes = 0
   for (const input of inputs) {
     if (typeof input !== 'string' || !input.trim() || Buffer.byteLength(input) > 8191)
       throw Error('Invalid embedding input')
     bytes += Buffer.byteLength(input)
   }
-  const maxUsd = bytes * usdPerToken
-  if (maxUsd > budget) throw Error('Embedding budget exceeded')
-  return { count: inputs.length, bytes, maxUsd }
+  return { count: inputs.length, bytes }
 }
 
-export const validVector = (v) =>
-  Array.isArray(v) && v.length === dimensions && v.every(Number.isFinite) && v.some((x) => x !== 0)
+export function estimate(inputs) {
+  const { count, bytes } = measureInputs(inputs)
+  const maxUsd = bytes * usdPerToken
+  if (maxUsd > budget) throw Error('Embedding budget exceeded')
+  return { count, bytes, maxUsd }
+}
+
+export const validVector = (v, size = dimensions) =>
+  Array.isArray(v) && v.length === size && v.every(Number.isFinite) && v.some((x) => x !== 0)
 
 export async function embed(input, request = fetch) {
   estimate(input)
