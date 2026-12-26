@@ -41,3 +41,16 @@ assert.ok((await api('skills')).includes('React.memo'))
 assert.equal((await api('questions?role=react&level=mid&skill=React.memo'))[0].id, 'react-10')
 assert.equal((await api('questions/react-10')).category, 'React.memo')
 console.log('Passed PostgreSQL readiness and catalog checks.')
+
+const search = (body) =>
+  fetch(base + '/api/retrieval', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(body),
+  })
+const input = { role: 'frontend', level: 'junior', skills: [[0, 2]] }
+assert.equal((await search({ ...input, resume: 'synthetic' })).status, 400)
+const { mode, scores } = await (await search(input)).json()
+assert.ok(mode === 'semantic' || mode === 'keyword')
+assert.equal(Object.keys(scores).length, mode === 'semantic' ? 8 : 0)
+console.log('Passed retrieval privacy and response checks.', mode)

@@ -31,6 +31,12 @@ export async function catalog(db, url, reply) {
   if (params.has('level') && !['junior', 'mid', 'senior'].includes(params.get('level')))
     return reply(400, invalid)
 
+  const rows = await listQuestions(db, { id, ...Object.fromEntries(params) })
+  if (id && !rows.length) return reply(404, { error: 'سؤال یافت نشد.' })
+  return reply(200, id ? rows[0] : rows)
+}
+
+export async function listQuestions(db, { id, role, level, skill }) {
   const { rows } = await db.query(
     `SELECT q.id,q.role,q.level,q.category,q.question_fa,q.question_en,
    q.expected_concepts,q.reference_answer_fa,q.follow_ups,q.hint_fa,q.provenance AS source,
@@ -41,8 +47,7 @@ export async function catalog(db, url, reply) {
      AND ($4::text IS NULL OR EXISTS (SELECT 1 FROM question_skills f
        WHERE f.question_id=q.id AND lower(f.skill)=lower($4)))
    GROUP BY q.id ORDER BY q.position`,
-    [id, ...filters.map((key) => params.get(key))],
+    [id, role, level, skill],
   )
-  if (id && !rows.length) return reply(404, { error: 'سؤال یافت نشد.' })
-  return reply(200, id ? rows[0] : rows)
+  return rows
 }

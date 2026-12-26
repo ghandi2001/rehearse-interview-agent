@@ -113,3 +113,18 @@ test('ordinary practice persists only the turn and status flags', async () => {
   assert.equal((await post('interviews/' + id + '/answers', turn, token)).status, 201)
   assert.deepEqual((await (await load({ id, token })).json()).answers, [turn])
 })
+
+test('retrieval only accepts bounded numeric skill references for known catalog segments', async () => {
+  const body = { role: 'frontend', level: 'junior', skills: [[0, 2]] }
+  for (const bad of [
+    { ...body, job: 'synthetic' },
+    { ...body, skills: [] },
+    { ...body, level: 'other' },
+  ])
+    assert.equal((await post('retrieval', bad)).status, 400)
+  const res = await post('retrieval', body)
+  assert.equal(res.status, 200)
+  const { mode, scores } = await res.json()
+  assert.ok(['keyword', 'semantic'].includes(mode))
+  assert.deepEqual(Object.keys(scores), mode === 'semantic' ? bank.slice(0, 8).map((q) => q.id) : [])
+})

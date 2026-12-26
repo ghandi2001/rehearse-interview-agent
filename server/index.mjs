@@ -61,7 +61,9 @@ createServer(async (req, res) => {
   const catalog = /^\/api\/(health|roles|skills|questions(?:\/[a-z0-9-]+)?)$/.test(path)
   if (
     process.env.BACKEND_URL &&
-    ((catalog && req.method === 'GET') || (session && ['GET', 'POST'].includes(req.method)))
+    ((req.url === '/api/retrieval' && req.method === 'POST') ||
+      (catalog && req.method === 'GET') ||
+      (session && ['GET', 'POST'].includes(req.method)))
   ) {
     try {
       let body
