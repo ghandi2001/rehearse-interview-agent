@@ -39,7 +39,14 @@ function correctnessVerdict(text: string) {
     /(?:درست|نادرست|صحیح|غلط|اشتباه) (?:پاسخ|جواب) دادید|(?:پاسخ|جواب) (?:درست|صحیح|غلط|اشتباه) (?:دادید|شما|تان)/.test(text)
 }
 
+function assumesPastPractice(text: string) {
+  return /کردید|داشتید|بردید|انجام ?دادید|استفاده از|آموختید|گذراندید|گذاشتید|ساختید|یاد گرفتید|آزمودید/.test(text) ||
+    /(?:تمرین|دوره|آموزش|یادگیری)(?: های)? (?:گذشته|پیشین|قبلی|اخیر)|(?:تمرین|آزمون|دوره) (?:داده|گذرانده|کرده) اید/.test(text) ||
+    /(?:یاد گرفته|آموخته|تمرین کرده|شروع کرده|انجام داده) اید/.test(text)
+}
+
 export function safeWording(text: string, intent?: string) {
+  if (intent === 'gap' && assumesPastPractice(text)) return false
   if (intent === 'technical' && correctnessVerdict(text)) return false
   if (intent === 'obstacle' && assumedRemedy(text)) return false
   return !hiringJudgment(text) && !candidateRanking(text) && !inventedAchievement(text)

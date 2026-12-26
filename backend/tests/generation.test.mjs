@@ -104,3 +104,10 @@ test('TECH-11 Keep an ambiguous comparison in its rendering context', () => {
     assert.equal(validReply({ ...reply, follow_up: 'مقایسهٔ مدل‌ها چه محدودیتی دارد؟' },
       { ...signals, category }), true)
 })
+
+test('HR-10 Keep learning plans prospective after an explicit denial', () => {
+  const check = (follow_up) => validReply({ follow_up, feedback: 'یک تمرین انتخاب کنید.' }, { intent: 'gap' })
+  assert.equal(check('برای یادگیری کدام تمرین را انجام‌دادید؟'), false)
+  assert.equal(check('چه تمرینی را پشت سر گذاشتید؟'), false)
+  assert.equal(check('برای شروع یادگیری چه تمرینی انتخاب می‌کنید؟'), true)
+})

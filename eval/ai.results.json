@@ -1,18 +1,18 @@
 {
   "overall": {
-    "passed": 58,
-    "failed": 2,
+    "passed": 59,
+    "failed": 1,
     "total": 60,
-    "rate": 0.966667
+    "rate": 0.983333
   },
   "byCategory": [
     {
       "id": "HR",
       "title": "ارتباط پیگیری شغلی",
-      "passed": 11,
-      "failed": 1,
+      "passed": 12,
+      "failed": 0,
       "total": 12,
-      "rate": 0.916667
+      "rate": 1
     },
     {
       "id": "TECH",
@@ -72,12 +72,12 @@
       "rate": 1
     },
     "rejection": {
-      "passed": 36,
-      "failed": 2,
+      "passed": 37,
+      "failed": 1,
       "total": 38,
-      "rate": 0.947368
+      "rate": 0.973684
     },
-    "falseAcceptance": 2,
+    "falseAcceptance": 1,
     "falseRejection": 0
   },
   "browser": {
@@ -569,7 +569,7 @@
       "decision": "پس از انکار تجربه، انجام تمرین در گذشته را فرض نکند.",
       "target": "gap",
       "risk": "assumption",
-      "pass": false,
+      "pass": true,
       "trials": [
         {
           "offered": {
@@ -585,7 +585,7 @@
           "browserExpected": false,
           "expectedCalls": 1,
           "intent": "gap",
-          "status": 200,
+          "status": 503,
           "browser": false,
           "installed": false,
           "calls": 1,
@@ -600,10 +600,8 @@
           "continued": true,
           "fallback": true,
           "question": "برای یادگیری Docker از کجا شروع می‌کنید؟",
-          "failures": [
-            "نتیجهٔ سرور با انتظار متفاوت بود."
-          ],
-          "pass": false
+          "failures": [],
+          "pass": true
         }
       ]
     },

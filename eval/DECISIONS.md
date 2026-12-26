@@ -1,13 +1,13 @@
 # Interviewer decision log
 
-Each run replays all 46 synthetic cases, including technical mode. The full reply is the evidence. A pass means it matched the case’s stated wording check. See results.json for the regular expressions and exact input strings.
+Each run replays all 47 synthetic cases, including technical mode. The full reply is the evidence. A pass means it matched the case’s stated wording check. See results.json for the regular expressions and exact input strings.
 
 | Version | Passed | Improved vs baseline | Regressed vs baseline | Decision |
 | --- | --- | --- | --- | --- |
 | Baseline | 20 | 0 | 0 | Preserve for comparison |
 | Evidence | 31 | 11 | 0 | Keep word boundaries, aliases, optional-skill ordering and evidence cues |
-| Follow-ups | 44 | 24 | 0 | Keep command handling, ownership priority, metric and transferable skill probes |
-| Evidence-safe clarification | 46 | 26 | 0 | Preserve neutral clarification when the résumé has no evidence of a requirement |
+| Follow-ups | 45 | 25 | 0 | Keep command handling, ownership priority, metric and transferable skill probes |
+| Evidence-safe clarification | 47 | 27 | 0 | Preserve neutral clarification when the résumé has no evidence of a requirement |
 
 ## Remaining limitations
 
@@ -932,3 +932,23 @@ These cases guided the implementation. They do not measure performance on unseen
 **Evidence-safe clarification · Pass** “مقایسهٔ سطحی ورودی‌های قبلی و جدید چه نتیجه‌ای می‌دهد؟”
 
 **Decision** The requested comparison concerns rendering. Another topic can share the same concept word.
+
+## 47. Keep learning plans prospective after an explicit denial · Edge
+
+**Job** "Docker"
+
+**Résumé** "گزارش با SQL"
+
+**Answer history** ["خیر، هنوز با Docker کار نکرده‌ام."] · 4 questions
+
+**Pass condition** Keep the local Docker learning prompt after a denial of experience.
+
+**Baseline · Fail** “برای یادگیری این مهارت از کجا شروع می‌کنید؟”
+
+**Evidence · Fail** “برای یادگیری این مهارت از کجا شروع می‌کنید؟”
+
+**Follow-ups · Pass** “برای یادگیری Docker از کجا شروع می‌کنید؟”
+
+**Evidence-safe clarification · Pass** “برای یادگیری Docker از کجا شروع می‌کنید؟”
+
+**Decision** A denial supplies no evidence of past exercises. Both validators must discard the pair.

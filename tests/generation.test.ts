@@ -217,3 +217,12 @@ test('TECH-11 Keep an ambiguous comparison in its rendering context', () => {
       feedback: 'روش مقایسه را توضیح دهید.' }, turns[1], turns.slice(0, 1), row))
   }
 })
+
+test('HR-10 Keep learning plans prospective after an explicit denial', () => {
+  const result = interview(hr, ['هنوز تجربه ندارم.'])
+  const check = (follow_up: string, feedback = 'یک تمرین انتخاب کنید.') =>
+    validated({ follow_up, feedback }, result.turns[1], result.turns.slice(0, 1))
+  assert.equal(check('برای یادگیری چه چیزی آموختید؟'), null)
+  assert.equal(check('چطور یادگیری را شروع می‌کنید؟', 'تمرین قبلی خود را شرح دهید.'), null)
+  assert.ok(check('برای یادگیری چه تمرینی را انتخاب خواهید کرد؟'))
+})

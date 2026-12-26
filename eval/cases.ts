@@ -494,4 +494,18 @@ export const cases: Case[] = [
     condition: 'Ask the local shallow comparison question instead of comparing travel fares.',
     check: /^مقایسهٔ سطحی/,
   },
+  {
+    title: 'Keep learning plans prospective after an explicit denial',
+    category: 'Edge',
+    setup: {
+      job: 'Docker', resume: 'گزارش با SQL', language: 'fa', length: 4,
+      ai: true, generated: { 1: {
+        follow_up: 'برای یادگیری چه تمرین‌هایی انجام دادید؟',
+        feedback: 'گام یادگیری را شرح دهید.',
+      } },
+    },
+    answers: ['خیر، هنوز با Docker کار نکرده‌ام.'],
+    condition: 'Keep the local Docker learning prompt after a denial of experience.',
+    check: /^برای یادگیری Docker از کجا شروع می‌کنید؟/,
+  },
 ]

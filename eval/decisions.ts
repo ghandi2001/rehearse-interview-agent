@@ -46,4 +46,5 @@ export const decisions = [
   'An obstacle signal establishes neither a remedy nor that it succeeded.',
   'A word match supports further inquiry. Only the candidate can explain how to check the approach.',
   'The requested comparison concerns rendering. Another topic can share the same concept word.',
+  'A denial supplies no evidence of past exercises. Both validators must discard the pair.',
 ]

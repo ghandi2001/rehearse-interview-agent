@@ -60,7 +60,6 @@ export function validated(
   } else {
     const topic = topics[next.kind as Intent]
     if (!topic?.test(question) || !topic.test(feedback)) return null
-    if (next.kind === 'gap' && /کردید|داشتید|بردید|انجام دادید|استفاده از/.test(question)) return null
   }
   return Object.freeze({ follow_up: question, feedback })
 }

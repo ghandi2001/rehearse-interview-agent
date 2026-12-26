@@ -18,10 +18,11 @@ export function validReply(value, signals) {
   if (!value || Object.keys(value).sort().join() !== 'feedback,follow_up') return false
   const { follow_up: q, feedback: tip } = value
   const terms = signals.expected_concepts
+  const intent = terms ? 'technical' : signals.intent
   for (const text of [q, tip]) {
     if (typeof text !== 'string' || text.length > 220 || text.trim() !== text ||
         !/[پچگژکیآۀ]/.test(text) || (text.match(/[آ-ی]/g) ?? []).length < 8) return false
-    if (!safeWording(normalize(text), terms ? 'technical' : signals.intent)) return false
+    if (!safeWording(normalize(text), intent)) return false
     let plain = text
     if (terms) {
       for (const label of [signals.category, ...terms].sort((a, b) => b.length - a.length))

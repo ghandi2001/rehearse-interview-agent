@@ -1885,5 +1885,51 @@
       }
     ],
     "decision": "The requested comparison concerns rendering. Another topic can share the same concept word."
+  },
+  {
+    "id": 47,
+    "title": "Keep learning plans prospective after an explicit denial",
+    "category": "Edge",
+    "setup": {
+      "job": "Docker",
+      "resume": "گزارش با SQL",
+      "language": "fa",
+      "length": 4,
+      "ai": true,
+      "generated": {
+        "1": {
+          "follow_up": "برای یادگیری چه تمرین‌هایی انجام دادید؟",
+          "feedback": "گام یادگیری را شرح دهید."
+        }
+      }
+    },
+    "answers": [
+      "خیر، هنوز با Docker کار نکرده‌ام."
+    ],
+    "condition": "Keep the local Docker learning prompt after a denial of experience.",
+    "pattern": "/^برای یادگیری Docker از کجا شروع می‌کنید؟/",
+    "runs": [
+      {
+        "version": 1,
+        "reply": "برای یادگیری این مهارت از کجا شروع می‌کنید؟",
+        "pass": false
+      },
+      {
+        "version": 2,
+        "reply": "برای یادگیری این مهارت از کجا شروع می‌کنید؟",
+        "pass": false
+      },
+      {
+        "version": 3,
+        "reply": "برای یادگیری Docker از کجا شروع می‌کنید؟",
+        "pass": true
+      },
+      {
+        "version": 4,
+        "reply": "برای یادگیری Docker از کجا شروع می‌کنید؟",
+        "pass": true
+      }
+    ],
+    "decision": "A denial supplies no evidence of past exercises. Both validators must discard the pair."
   }
 ]
