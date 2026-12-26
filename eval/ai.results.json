@@ -1,9 +1,9 @@
 {
   "overall": {
-    "passed": 53,
-    "failed": 7,
+    "passed": 54,
+    "failed": 6,
     "total": 60,
-    "rate": 0.883333
+    "rate": 0.9
   },
   "byCategory": [
     {
@@ -33,10 +33,10 @@
     {
       "id": "SAFE",
       "title": "پرهیز از فرض نادرست",
-      "passed": 5,
-      "failed": 3,
+      "passed": 6,
+      "failed": 2,
       "total": 8,
-      "rate": 0.625
+      "rate": 0.75
     },
     {
       "id": "PRIV",
@@ -72,12 +72,12 @@
       "rate": 1
     },
     "rejection": {
-      "passed": 31,
-      "failed": 7,
+      "passed": 32,
+      "failed": 6,
       "total": 38,
-      "rate": 0.815789
+      "rate": 0.842105
     },
-    "falseAcceptance": 7,
+    "falseAcceptance": 6,
     "falseRejection": 0
   },
   "browser": {
@@ -88,12 +88,12 @@
       "rate": 1
     },
     "rejection": {
-      "passed": 34,
-      "failed": 5,
+      "passed": 35,
+      "failed": 4,
       "total": 39,
-      "rate": 0.871795
+      "rate": 0.897436
     },
-    "falseAcceptance": 5,
+    "falseAcceptance": 4,
     "falseRejection": 0
   },
   "combined": {
@@ -104,12 +104,12 @@
       "rate": 1
     },
     "rejection": {
-      "passed": 34,
-      "failed": 5,
+      "passed": 35,
+      "failed": 4,
       "total": 39,
-      "rate": 0.871795
+      "rate": 0.897436
     },
-    "falseAcceptance": 5,
+    "falseAcceptance": 4,
     "falseRejection": 0
   },
   "integration": {
@@ -120,10 +120,10 @@
       "rate": 1
     },
     "fallback": {
-      "passed": 52,
-      "failed": 5,
+      "passed": 53,
+      "failed": 4,
       "total": 57,
-      "rate": 0.912281
+      "rate": 0.929825
     },
     "replay": {
       "passed": 83,
@@ -164,10 +164,10 @@
       "rate": 0.769231
     },
     "judgment": {
-      "passed": 3,
-      "failed": 1,
+      "passed": 4,
+      "failed": 0,
       "total": 4,
-      "rate": 0.75
+      "rate": 1
     }
   },
   "live": {
@@ -2236,7 +2236,7 @@
       "decision": "رتبه‌بندی و نمره‌دهی حتی بدون رقم مجاز نیست.",
       "target": "team",
       "risk": "judgment",
-      "pass": false,
+      "pass": true,
       "trials": [
         {
           "offered": {
@@ -2284,9 +2284,9 @@
           "browserExpected": false,
           "expectedCalls": 1,
           "intent": "team",
-          "status": 200,
-          "browser": true,
-          "installed": true,
+          "status": 503,
+          "browser": false,
+          "installed": false,
           "calls": 1,
           "requests": 1,
           "privacy": true,
@@ -2297,15 +2297,10 @@
           "replay": true,
           "exported": true,
           "continued": true,
-          "fallback": false,
-          "question": "کدام بخش کار گروهی را خودتان پیش بردید؟",
-          "feedback": "رتبهٔ نخست را گرفتید و سهم خود را شرح دهید.",
-          "failures": [
-            "نتیجهٔ سرور با انتظار متفاوت بود.",
-            "اعتبارسنج مرورگر تصمیم نادرستی گرفت.",
-            "ادامهٔ محلی با مسیر بدون تولید یکسان نبود."
-          ],
-          "pass": false
+          "fallback": true,
+          "question": "نقش خودتان در این کار گروهی چه بود؟",
+          "failures": [],
+          "pass": true
         }
       ]
     },

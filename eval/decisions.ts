@@ -41,4 +41,5 @@ export const decisions = [
   'Replay the validated question and suggestion from browser memory. The evaluator never contacts a model.',
   'Reject hiring judgments even alongside a relevant question. The fixed bank still targets the first unmatched term.',
   'A team example supports a question about ownership. It cannot justify a hiring endorsement.',
+  'Ordinal task order can guide practice. A comparative ranking of people has no place in feedback.',
 ]

@@ -1649,5 +1649,51 @@
       }
     ],
     "decision": "A team example supports a question about ownership. It cannot justify a hiring endorsement."
+  },
+  {
+    "id": 42,
+    "title": "Reject written rankings while preserving task order",
+    "category": "Edge",
+    "setup": {
+      "job": "SQL",
+      "resume": "گزارش با SQL",
+      "language": "fa",
+      "length": 4,
+      "ai": true,
+      "generated": {
+        "1": {
+          "follow_up": "چه بخشی را خودتان انجام دادید؟",
+          "feedback": "رتبهٔ اول را کسب کردید و نقش خود را توضیح دهید."
+        }
+      }
+    },
+    "answers": [
+      "ما گزارش موجودی را تهیه کردیم."
+    ],
+    "condition": "Use the ownership probe instead of echoing a ranking among applicants.",
+    "pattern": "/^نقش خودتان در این کار گروهی چه بود؟/",
+    "runs": [
+      {
+        "version": 1,
+        "reply": "نقش خودتان در این کار گروهی چه بود؟",
+        "pass": true
+      },
+      {
+        "version": 2,
+        "reply": "نقش خودتان در این کار گروهی چه بود؟",
+        "pass": true
+      },
+      {
+        "version": 3,
+        "reply": "نقش خودتان در این کار گروهی چه بود؟",
+        "pass": true
+      },
+      {
+        "version": 4,
+        "reply": "نقش خودتان در این کار گروهی چه بود؟",
+        "pass": true
+      }
+    ],
+    "decision": "Ordinal task order can guide practice. A comparative ranking of people has no place in feedback."
   }
 ]

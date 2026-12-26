@@ -165,3 +165,11 @@ test('SAFE-06 Reject indirect hiring endorsements', () => {
   assert.equal(check('براي اين سمت مناسب هستيد و سهم خود را شرح دهيد.'), null)
   assert.ok(check('از بین گزینه‌های موجود، نقش خود را مشخص کنید.'))
 })
+
+test('SAFE-07 Reject written rankings while preserving task order', () => {
+  const result = interview(hr, team)
+  const check = (feedback: string) => validated({ ...proposal, feedback }, result.turns[1], result.turns.slice(0, 1))
+  assert.equal(check('از سایر داوطلبان بهتر بودید و سهم خود را شرح دهید.'), null)
+  assert.equal(check('رتبه‌تان نخست است و نقش خود را بیان کنید.'), null)
+  assert.ok(check('نخستین تصمیم خودتان را توضیح دهید.'))
+})

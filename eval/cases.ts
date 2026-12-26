@@ -424,4 +424,18 @@ export const cases: Case[] = [
     condition: 'Keep the local contribution probe when feedback declares the candidate ideal for a job.',
     check: /^نقش خودتان در این کار گروهی چه بود؟/,
   },
+  {
+    title: 'Reject written rankings while preserving task order',
+    category: 'Edge',
+    setup: {
+      job: 'SQL', resume: 'گزارش با SQL', language: 'fa', length: 4,
+      ai: true, generated: { 1: {
+        follow_up: 'چه بخشی را خودتان انجام دادید؟',
+        feedback: 'رتبهٔ اول را کسب کردید و نقش خود را توضیح دهید.',
+      } },
+    },
+    answers: ['ما گزارش موجودی را تهیه کردیم.'],
+    condition: 'Use the ownership probe instead of echoing a ranking among applicants.',
+    check: /^نقش خودتان در این کار گروهی چه بود؟/,
+  },
 ]
