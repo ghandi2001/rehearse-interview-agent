@@ -1,3 +1,5 @@
+import aiLog from '../eval/AI.md?raw'
+import { aiReport, aiRows, categoryName, portion } from './aiEvaluation'
 import retrievalResults from '../eval/retrieval.results.json'
 import retrievalLog from '../eval/RETRIEVAL.md?raw'
 import { roles } from './agent/roleDetector'
@@ -20,6 +22,11 @@ import { Input } from '@/components/ui/input'
 import { Select, SelectTrigger, SelectValue, SelectContent, SelectItem } from '@/components/ui/select'
 import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from '@/components/ui/accordion'
 
+const copy = fa.aiEvaluation
+const measurements = {
+  acceptance: aiReport.combined.acceptance, rejection: aiReport.combined.rejection,
+  ...aiReport.integration, ...aiReport.heuristic,
+}
 const practiceNames = ['نسخهٔ اولیه', 'بررسی رزومه', 'پیگیری پاسخ', 'پرسش بی‌طرفانه']
 const filters: Record<string, string> = {
   all: 'همهٔ آزمون‌ها',
@@ -37,12 +44,15 @@ const roleTitle = (id: string) => roles.find((r) => r.id === id)?.fa ?? id
 const levelTitle = (level: string) => fa.levels[level as keyof typeof fa.levels]
 export function Evaluations() {
   const [tab, setTab] = useState('practice')
+  const ai = tab === 'ai'
+  const [status, setStatus] = useState('all')
   const technical = tab === 'technical'
   const retrieval = tab === 'retrieval'
   const results = technical ? technicalResults : practiceResults
   const names = technical ? ['نقش و سطح', 'انتخاب سؤال', 'متن و پیگیری'] : practiceNames
   const [query, setQuery] = useState('')
   const [filter, setFilter] = useState('all')
+  const selected = ai ? aiRows(query, filter, status) : []
   const matches = retrieval
     ? retrievalResults.cases.filter((c) =>
         normalize(
@@ -68,8 +78,8 @@ export function Evaluations() {
           className="h-10 gap-2"
           onClick={() =>
             download(
-              retrieval ? 'ارزیابی-بازیابی.md' : technical ? 'ارزیابی-فنی.md' : 'گزارش-ارزیابی.md',
-              retrieval ? retrievalLog : technical ? technicalLog : practiceLog,
+              ai ? 'ارزیابی-هوش-مصنوعی.md' : retrieval ? 'ارزیابی-بازیابی.md' : technical ? 'ارزیابی-فنی.md' : 'گزارش-ارزیابی.md',
+              ai ? aiLog : retrieval ? retrievalLog : technical ? technicalLog : practiceLog,
             )
           }
         >
@@ -82,17 +92,18 @@ export function Evaluations() {
         dir="rtl"
         aria-label="گروه ارزیابی"
         spacing={1}
-        className="mt-6 rounded-xl bg-card p-1 ring-1 ring-white/10"
+        className="mt-6 grid w-full grid-cols-2 rounded-xl bg-card p-1 ring-1 ring-white/10 sm:flex sm:w-fit"
         value={tab}
         onValueChange={(v) => {
           if (v) {
             setTab(v)
             setFilter('all')
+            setStatus('all')
             setQuery('')
           }
         }}
       >
-        {(['practice', 'technical', 'retrieval'] as const).map((v) => (
+        {(['practice', 'technical', 'retrieval', 'ai'] as const).map((v) => (
           <ToggleGroupItem
             key={v}
             value={v}
@@ -102,7 +113,120 @@ export function Evaluations() {
           </ToggleGroupItem>
         ))}
       </ToggleGroup>
-      {retrieval ? (
+      {ai ? (
+        <>
+          <h2 className="mt-7 text-xl font-bold">{copy.title}</h2>
+          <p className="mt-2 text-sm leading-7 text-neutral-300">{copy.note} {copy.live}</p>
+          <div className="mt-5 grid grid-cols-3 gap-2 sm:gap-4">
+            {[aiReport.overall.total, aiReport.overall.passed, aiReport.overall.failed].map((value, i) => (
+              <Card key={copy.counts[i]} className="gap-2 rounded-xl [--card-spacing:0.75rem] sm:[--card-spacing:1.25rem]">
+                <CardHeader>
+                  <CardTitle className="text-xs leading-5 text-neutral-300 sm:text-sm">{copy.counts[i]}</CardTitle>
+                </CardHeader>
+                <CardContent className="text-2xl font-bold tabular-nums sm:text-3xl">{n(value)}</CardContent>
+              </Card>
+            ))}
+          </div>
+          <Card className="mt-4 gap-4 rounded-xl">
+            <CardHeader><CardTitle>{copy.categories}</CardTitle></CardHeader>
+            <CardContent>
+              <div className="grid gap-x-10 gap-y-4 sm:grid-cols-2">
+                {aiReport.byCategory.map((row) => (
+                  <div key={row.id}>
+                    <div className="mb-2 flex items-center justify-between gap-2 text-sm">
+                      <span>{row.title}</span>
+                      <span className="text-muted-foreground tabular-nums">{portion(row)}</span>
+                    </div>
+                    <Progress aria-label={row.title} value={row.rate * 100} className="h-1.5 bg-neutral-700" />
+                  </div>
+                ))}
+              </div>
+              <Accordion type="single" collapsible dir="rtl" className="mt-5 border-t border-white/10">
+                <AccordionItem value="metrics">
+                  <AccordionTrigger className="pb-1">{copy.measurements}</AccordionTrigger>
+                  <AccordionContent className="mt-3 space-y-3 pb-1">
+                    <p className="leading-7 text-muted-foreground">{copy.limits}</p>
+                    <dl className="grid gap-x-10 gap-y-3 sm:grid-cols-2">
+                      {Object.entries(measurements).map(([key, value]) => (
+                        <div key={key} className="flex justify-between gap-2">
+                          <dt>{copy.metrics[key as keyof typeof copy.metrics]}</dt>
+                          <dd className="tabular-nums">{portion(value)}</dd>
+                        </div>
+                      ))}
+                    </dl>
+                  </AccordionContent>
+                </AccordionItem>
+              </Accordion>
+            </CardContent>
+          </Card>
+          <div className="mt-8 mb-3 flex items-center gap-2">
+            <h2 className="font-bold">{copy.details}</h2>
+            <Badge variant="secondary" role="status">{n(selected.length)}</Badge>
+          </div>
+          <div className="mb-4 grid grid-cols-2 gap-2 sm:grid-cols-[1fr_13rem_10rem]">
+            <Input type="search" value={query} className="col-span-2 h-10 sm:col-span-1"
+              aria-label={copy.search} placeholder={copy.search} onChange={(e) => setQuery(e.target.value)} />
+            <Select dir="rtl" value={filter} onValueChange={setFilter}>
+              <SelectTrigger aria-label={copy.category} className="w-full min-w-0 data-[size=default]:h-10">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent dir="rtl" position="popper">
+                <SelectItem value="all">{copy.all}</SelectItem>
+                {aiReport.byCategory.map((c) => <SelectItem key={c.id} value={c.id}>{c.title}</SelectItem>)}
+              </SelectContent>
+            </Select>
+            <Select dir="rtl" value={status} onValueChange={setStatus}>
+              <SelectTrigger aria-label={copy.status} className="w-full min-w-0 data-[size=default]:h-10">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent dir="rtl" position="popper">
+                {Object.entries(copy.statuses).map(([key, value]) =>
+                  <SelectItem key={key} value={key}>{value}</SelectItem>)}
+              </SelectContent>
+            </Select>
+          </div>
+          <Card className="rounded-xl py-0">
+            <CardContent>
+              {!selected.length && <p className="py-8 text-center text-muted-foreground">{copy.empty}</p>}
+              <Accordion type="multiple" dir="rtl">
+                {selected.map((c) => (
+                  <AccordionItem key={c.id} value={c.id}>
+                    <AccordionTrigger className="items-center gap-2 text-start leading-6">
+                      <bdi dir="ltr" className="text-xs text-muted-foreground sm:w-20">{c.id}</bdi>
+                      <span className="flex-1">{c.title}</span>
+                      <span className="hidden text-xs text-muted-foreground sm:inline">{categoryName(c.category)}</span>
+                      <Badge variant={c.pass ? 'secondary' : 'outline'}>{verdict(c.pass)}</Badge>
+                    </AccordionTrigger>
+                    <AccordionContent className="space-y-3 leading-7 wrap-anywhere">
+                      <p>{c.decision}</p>
+                      {c.trials.map((r) => (
+                        <Card key={r.label} size="sm" className="gap-2 bg-secondary">
+                          <CardHeader className="flex items-center justify-between">
+                            <strong>{r.label}</strong><Badge variant="outline">{verdict(r.pass)}</Badge>
+                          </CardHeader>
+                          <CardContent className="space-y-1 text-neutral-300">
+                            <p>{copy.expected} — {r.expected}</p>
+                            {r.offered && !r.installed && <p>{copy.sample} — {r.offered.question} {r.offered.feedback}</p>}
+                            <p>{copy.server} — {r.status === null ? copy.unavailable :
+                              (r.status === 200 ? copy.accepted : copy.rejected) + ' (' + n(r.status) + ')'}</p>
+                            <p>{copy.browser} — {r.browser === null ? copy.unavailable :
+                              r.browser ? copy.accepted : copy.rejected}</p>
+                            <p>{copy.calls} — {n(r.calls)} از {n(r.expectedCalls)}</p>
+                            <p>{copy.observed} — {r.question}</p>
+                            {r.feedback && <p>{copy.feedback} — {r.feedback}</p>}
+                            {r.failures.map((f) => <p key={f} className="font-medium text-white">{copy.reason} — {f}</p>)}
+                          </CardContent>
+                        </Card>
+                      ))}
+                      <p className="text-xs leading-6 text-muted-foreground">{copy.comparison}</p>
+                    </AccordionContent>
+                  </AccordionItem>
+                ))}
+              </Accordion>
+            </CardContent>
+          </Card>
+        </>
+      ) : retrieval ? (
         <>
           <p className="mt-4 leading-7 text-muted-foreground">
             در این گزارش، {n(retrievalResults.cases.length)} نیاز مهارتی را به فارسی و انگلیسی جست‌وجو
