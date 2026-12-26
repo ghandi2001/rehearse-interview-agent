@@ -29,11 +29,11 @@ test('validate response, restore input order, fail closed without retries or pri
     embed(['test'], async () => {
       calls++
       return Response.json(
-        { error: { code: 'insufficient_quota', message: 'private' } },
+        { error: { code: 'credit_balance_exhausted', message: 'private' } },
         { status: 429 },
       )
     }),
-    { message: 'OpenAI HTTP 429 insufficient_quota' },
+    { message: 'OpenAI HTTP 429 credit_balance_exhausted' },
   )
   assert.equal(calls, 1)
 })

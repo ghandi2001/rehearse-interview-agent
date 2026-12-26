@@ -36,6 +36,7 @@ export async function embed(input, request = fetch) {
     const code = body?.error?.code
     const reason = [
       'insufficient_quota',
+      'credit_balance_exhausted',
       'invalid_api_key',
       'rate_limit_exceeded',
       'model_not_found',
