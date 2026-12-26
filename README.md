@@ -28,6 +28,7 @@ docker compose ps
 | `qdrant` | Stores the coaching index and optional technical question and skill indexes | `coaching` |
 | `ollama` | Hosts BGE-M3 during local indexing | Profile `local-model`, private network, `ollama_models` volume |
 | `embeddings` | Builds the local index using the backend image | Profile `index`, no API key |
+| `worker` | Processes explicitly queued local indexing jobs | Profile `worker`, private network, no cloud keys |
 | `embeddings-openai` | Optional paid indexing job | Profile `openai-index`, outbound OpenAI API access |
 
 On first startup, the database service generates a random password by default and stores it in the separate `postgres_credentials` volume. The backend mounts that volume read-only.
@@ -159,14 +160,22 @@ Manual local writes require PostgreSQL to be running. The manual command and wor
 
 ### Background indexing queue
 
-Only a Compose operator can submit a local indexing job. After rebuilding the backend and applying migrations, run:
+The optional worker polls PostgreSQL every five seconds. It shares the backend image and uses only the installed Ollama model. It cannot pull models or start paid jobs. Only a Compose operator can enqueue work. Startup processes outstanding jobs and never creates one. Rebuild the backend and recreate the worker together after a bank change.
 
 ```sh
+docker compose up -d --build --wait
+docker compose up -d --wait ollama worker
 docker compose exec -T backend node src/jobsCli.mjs enqueue
 docker compose exec -T backend node src/jobsCli.mjs status
 ```
 
 PostgreSQL stores one active job per kind. Duplicate submissions return the active ID. The latest 20 jobs show `queued`, `running`, `retry_wait`, `succeeded` or `failed`. Duration in milliseconds and counts refer to the latest attempt. Interrupted and transient failures wait 10 then 30 seconds, with three attempts total. A terminal job permits a fresh submission. The queue holds no interview data, job arguments or raw errors.
+
+Use `docker compose logs --tail=20 worker` for state changes and error codes. For `model_missing`, check `docker compose exec -T ollama ollama list`. For `model_unavailable` or `index_unavailable`, check Ollama or Qdrant with `docker compose ps`. For `database_unavailable`, the worker reconnects after 5 to 30 seconds. A missing model, changed digest, invalid batch or incompatible collection ends that job. Resolve the cause before submitting again. Never delete a collection as a recovery step.
+
+Stop polling with `docker compose stop worker`. On restart the worker recovers an abandoned job only after acquiring the shared lock. Keyword ranking remains available during partial updates. Personal reports stay in the browser. Evaluation jobs are deferred.
+
+The [verification report](docs/phase-5-verification.md) records two unchanged runs of 72 and 30 ms with 716 skips and zero writes each. To measure again, run `docker compose exec -T backend node src/workerSmoke.mjs` with the worker and Ollama running. This submits two real local jobs and can update stale points.
 
 ### Optional OpenAI index
 

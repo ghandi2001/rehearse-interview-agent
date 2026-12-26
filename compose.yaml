@@ -81,6 +81,30 @@ services:
     init: true
     restart: "no"
 
+  # Starts only on request. Never pull a model or inherit cloud credentials.
+  worker:
+    image: rehearse-backend:local
+    pull_policy: never
+    profiles: ["worker"]
+    command: ["node", "src/worker.mjs"]
+    environment:
+      EMBEDDING_PROVIDER: ollama
+      PGHOST: postgres
+      PGUSER: rehearse
+      PGDATABASE: rehearse
+      PGPASSWORD_FILE: /credentials/password
+    volumes:
+      - postgres_credentials:/credentials:ro
+    depends_on:
+      backend:
+        condition: service_healthy
+      qdrant:
+        condition: service_started
+    read_only: true
+    init: true
+    restart: on-failure
+    stop_grace_period: 30s
+
   # Embedding credentials are available only in the explicitly selected cloud job.
   embeddings-openai:
     image: rehearse-backend:local
