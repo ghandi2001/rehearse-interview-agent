@@ -29,6 +29,7 @@ import { sessionText as t } from '@/i18n/fa'
 import { faNumber as n } from '@/lib/persian'
 
 function tip(turn: Turn, turns: Turn[], catalog: Setup['catalog']) {
+  const suggestion = turn.feedback ? fa.aiNote + ' — ' + turn.feedback : ''
   if (turn.questionId) {
     const q = questionById(turn.questionId, catalog)!
     const combined = turns
@@ -43,6 +44,7 @@ function tip(turn: Turn, turns: Turn[], catalog: Setup['catalog']) {
           ? sources.interviewforge
           : null
     return [
+      suggestion,
       found.length && t.found + ' — ' + found.join('، '),
       missing.length && t.missing + ' — ' + missing.join('، '),
       t.reference + ' — ' + q.reference_answer_fa,
@@ -56,12 +58,15 @@ function tip(turn: Turn, turns: Turn[], catalog: Setup['catalog']) {
       .join('\n')
   }
 
-  return t.tips[turn.skipped ? 'skipped' : interpret(turn.answer!)]
+  return suggestion || t.tips[turn.skipped ? 'skipped' : interpret(turn.answer!)]
 }
 
 export function Session({
   setup,
   answers,
+  generating,
+  enabled,
+  useLocal,
   loading,
   status: saveState,
   update,
@@ -72,6 +77,9 @@ export function Session({
   status: SaveState
   loading: boolean
   answers: string[]
+  generating: boolean
+  enabled: boolean
+  useLocal: () => void
   update: (a: string[]) => void
   retry: (count: number) => void
   reset: () => void
@@ -184,6 +192,7 @@ export function Session({
     )
   }
   const next = turns.at(-1)!
+  const generated = next.followUp && setup.generated?.[turns.length - 1]
   const status = 'سؤال ' + n(turns.length) + ' از ' + n(setup.length)
   return (
     <div className="mx-auto max-w-3xl pt-8 sm:pt-14">
@@ -194,6 +203,12 @@ export function Session({
         </Button>
       </div>
       {storage}
+      {setup.ai && !enabled && (
+        <p role="status" className="mt-2 text-sm text-neutral-400">{fa.aiDisabled}</p>
+      )}
+      {generated === null && (
+        <p role="status" className="mt-2 text-sm text-neutral-400">{fa.aiFallback}</p>
+      )}
       <Progress
         aria-label={status}
         className="mt-3 mb-7 h-1.5"
@@ -205,7 +220,7 @@ export function Session({
             <img alt="" src="/mark.svg" width="32" height="32" />
             {t.interviewer}
             <Badge variant="secondary" className="px-3 py-1 text-neutral-300">
-              <bdi>{next.followUp ? t.follow : next.topic}</bdi>
+              <bdi>{generated && generated.follow_up === next.question ? fa.aiGenerated : next.followUp ? t.follow : next.topic}</bdi>
             </Badge>
           </div>
           {role && (
@@ -217,9 +232,12 @@ export function Session({
             className="text-xl leading-[1.9] font-bold sm:text-2xl sm:leading-[1.85]"
             aria-live="polite"
           >
-            {next.question}
+            {generating ? fa.aiPending : next.question}
           </h1>
-          {(technical || import.meta.env.VITE_COACH === 'true') && (
+          {generating && (
+            <Button variant="outline" onClick={useLocal}>{fa.aiLocal}</Button>
+          )}
+          {!generating && (technical || import.meta.env.VITE_COACH === 'true') && (
             <Coach key={turns.length + next.question} turn={next} catalog={setup.catalog} />
           )}
         </CardHeader>
@@ -230,7 +248,8 @@ export function Session({
           <Textarea
             id="answer"
             dir={draft ? 'auto' : 'rtl'}
-            key={turns.length}
+            key={String(turns.length) + String(generating)}
+            disabled={generating}
             autoFocus
             className="h-48 resize-none rounded-xl border-white/10 p-4 leading-7 md:text-base dark:bg-neutral-800"
             value={draft}
@@ -251,7 +270,7 @@ export function Session({
             </Button>
             <Button
               onClick={() => submit(draft)}
-              disabled={!draft.trim()}
+              disabled={generating || !draft.trim()}
               className="h-11 gap-3 px-5 font-semibold"
             >
               {turns.length === setup.length ? t.submitLast : t.submit}

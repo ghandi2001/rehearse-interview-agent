@@ -30,14 +30,42 @@ function App() {
   const [status, setStatus] = useState<SaveState>('local')
   const session = useRef<Awaited<ReturnType<typeof beginSession>> | undefined>(undefined)
   const generation = useRef(0)
+  const controller = useRef<AbortController | null>(null)
+  const [generating, setGenerating] = useState(false)
+  function cancelGeneration() {
+    controller.current?.abort()
+    controller.current = null
+    setGenerating(false)
+  }
+  function update(history: string[]) {
+    cancelGeneration()
+    const result = interview(setup, history)
+    const active = session.current
+    const saved = active?.record(result)
+    setAnswers(history)
+    // A clarification does not record an answer. Only a new opening can trigger a call.
+    if (!active?.enabled || !saved || result.done || !result.turns.at(-1)?.followUp) return
+    const turn = result.turns.length - 1
+    const request = new AbortController()
+    controller.current = request
+    setGenerating(true)
+    void active.generate(result, request.signal).then((value) => {
+      if (request.signal.aborted || session.current !== active) return
+      setSetup((old) => ({ ...old, generated: { ...old.generated, [turn]: value } }))
+      controller.current = null
+      setGenerating(false)
+    })
+  }
   async function start(count = 0, availableRoles = setup.availableRoles) {
     if (loading) return
+    cancelGeneration()
     const current = ++generation.current
     const next: Setup = {
       ...setup,
       availableRoles,
       language: 'fa',
       catalog: undefined,
+      generated: undefined,
       offset: (setup.offset ?? 0) + count,
     }
     session.current = undefined
@@ -130,14 +158,15 @@ function App() {
                 answers={answers}
                 status={status}
                 loading={loading}
-                update={(history) => {
-                  session.current?.record(interview(setup, history))
-                  setAnswers(history)
-                }}
+                update={update}
+                generating={generating}
+                enabled={!!session.current?.enabled}
+                useLocal={cancelGeneration}
                 retry={start}
                 reset={() => {
+                  cancelGeneration()
                   session.current = undefined
-                  setSetup((old) => ({ ...old, catalog: undefined, offset: 0 }))
+                  setSetup((old) => ({ ...old, generated: undefined, catalog: undefined, offset: 0 }))
                   setAnswers(null)
                   window.scrollTo(0, 0)
                 }}

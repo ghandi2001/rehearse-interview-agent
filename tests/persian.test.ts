@@ -94,3 +94,17 @@ test('clarifying a job requirement never turns it into résumé experience', () 
   assert.equal(result.turns[0].kind, 'requirement')
   assert.equal(result.message, 'آیا با Python کار کرده‌اید؟')
 })
+
+test('an unverified Python requirement and a denial cannot acquire invented experience', () => {
+  const setup = {
+    job: 'تسلط بر Python الزامی است.', resume: 'SQL', length: 4, ai: true,
+    generated: { 1: {
+      follow_up: 'در پروژهٔ قبلی کدام روش یادگیری را امتحان کردید؟',
+      feedback: 'یادگیری را توضیح دهید.',
+    } },
+  }
+  assert.match(interview(setup).message, /^آیا.*Python.*کار کرده‌اید؟$/)
+  const result = interview(setup, ['نه، کار نکرده‌ام.'])
+  assert.match(result.message, /یادگیری Python/)
+  assert.equal(result.turns[0].feedback, undefined)
+})

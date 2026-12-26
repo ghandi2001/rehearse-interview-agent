@@ -338,6 +338,27 @@ export function SetupPage({
           )
         })}
       </div>
+      {databaseEnabled && (
+        <Card className="mt-6 gap-3 rounded-2xl">
+          <CardContent className="space-y-3">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <Label id="generation-label">{fa.aiOption}</Label>
+              <ToggleGroup type="single" dir="rtl" aria-labelledby="generation-label"
+                aria-describedby="generation-privacy" className="rounded-xl bg-neutral-950 p-1"
+                value={setup.ai ? 'openai' : 'local'}
+                onValueChange={(value) => { if (value) change({ ai: value === 'openai' }) }}>
+                <ToggleGroupItem value="local" className="rounded-lg px-4 data-[state=on]:bg-neutral-700">
+                  {fa.localMode}
+                </ToggleGroupItem>
+                <ToggleGroupItem value="openai" className="rounded-lg px-4 data-[state=on]:bg-neutral-700">
+                  OpenAI
+                </ToggleGroupItem>
+              </ToggleGroup>
+            </div>
+            <p id="generation-privacy" className="text-sm leading-7 text-neutral-300">{fa.aiPrivacy}</p>
+          </CardContent>
+        </Card>
+      )}
       <div className="mt-7 flex flex-col items-center justify-between gap-6 sm:flex-row">
         <div className="flex items-center gap-2.5 text-sm font-medium">
           <ListOrdered size={19} className="text-neutral-400" />

@@ -227,3 +227,17 @@ test('a search outage does not block the database interview', async (t) => {
   const { catalog } = await beginSession(privateSetup, () => {})
   assert.deepEqual(catalog, rows)
 })
+
+test('frozen follow-ups keep clarification, skip and stop in the same history', () => {
+  const fixture = cases.find((c) => c.setup.generated && c.setup.mode !== 'technical')!
+  const { setup, answers } = fixture
+  const history = [...answers, 'ساده‌تر بپرس']
+  const clarified = interview(setup, history)
+  assert.equal(clarified.turns.length, 2)
+  assert.match(clarified.message, /ساده‌تر/)
+  const done = interview(setup, [...history, 'بعدی', 'پایان مصاحبه'])
+  assert.equal(done.turns.length, 2)
+  assert.equal(done.turns[1].question, clarified.message)
+  assert.equal(done.turns[1].skipped, true)
+  assert.equal(done.turns[0].feedback, setup.generated![1]?.feedback)
+})

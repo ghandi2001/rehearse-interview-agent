@@ -1,3 +1,4 @@
+import { generationFields, validated } from './agent/generation'
 import { semanticSkills } from './agent/semanticSkills'
 import type { Setup, Result, Turn } from './agent'
 import { resolveRole, type Role } from './agent/roleDetector'
@@ -5,7 +6,7 @@ import { questionById, type Question } from './agent/questionBank'
 import { technicalFeedback } from './agent/technicalFeedback'
 
 export const databaseEnabled = import.meta.env?.VITE_DATABASE === 'true'
-type Access = { id: string; token: string }
+type Access = { id: string; token: string; generationEnabled?: boolean }
 type Progress = {
   mode: string
   role: string | null
@@ -14,7 +15,7 @@ type Progress = {
   finished_at: string | null
 }
 const storageKey = 'rehearse:last-session'
-async function request<T>(path: string, body?: object, token?: string): Promise<T> {
+async function request<T>(path: string, body?: object, token?: string, signal?: AbortSignal): Promise<T> {
   const response = await fetch('/api/' + path, {
     method: body ? 'POST' : 'GET',
     headers: {
@@ -22,7 +23,7 @@ async function request<T>(path: string, body?: object, token?: string): Promise<
       ...(token ? { Authorization: 'Bearer ' + token } : {}),
     },
     body: body ? JSON.stringify(body) : undefined,
-    signal: AbortSignal.timeout(3500),
+    signal: signal ?? AbortSignal.timeout(3500),
     cache: 'no-store',
   })
   if (!response.ok) throw Error('API ' + response.status)
@@ -65,7 +66,7 @@ export function progressFields(turn: Turn, index: number, catalog?: Question[]) 
     questionId: turn.questionId ?? null,
     followUp: !!turn.followUp,
     skipped: !!turn.skipped,
-    matched: q && review ? q.expected_concepts.map((term) => review.found.includes(term)) : null,
+    matched: review?.matched ?? null,
   }
 }
 
@@ -125,7 +126,7 @@ export async function beginSession(setup: Setup, onStatus: (state: SaveState) =>
   }
   const access = await request<Access>('interviews', fields)
   try {
-    sessionStorage.setItem(storageKey, JSON.stringify(access))
+    sessionStorage.setItem(storageKey, JSON.stringify({ id: access.id, token: access.token }))
   } catch {
     /* Tab storage can be disabled. */
   }
@@ -159,5 +160,29 @@ export async function beginSession(setup: Setup, onStatus: (state: SaveState) =>
     pending = task
     return task
   }
-  return { catalog, record }
+  const enabled = setup.ai === true && access.generationEnabled === true
+  const attempted = new Set<number>()
+  async function generate(result: Result, signal: AbortSignal) {
+    const turn = result.turns.length - 1
+    const next = result.turns.at(-1)
+    const opening = result.turns.at(-2)
+    if (!enabled || result.done || !next?.followUp || !opening?.answer || opening.skipped ||
+        opening.followUp || turn !== queued || attempted.has(turn) || attempted.size >= 4)
+      return null
+    const body = generationFields(next, turn)
+    if (!body) return null
+    attempted.add(turn)
+    try {
+      await pending
+      if (signal.aborted || failed || finished || turn !== queued) return null
+      const data = await request<unknown>(path + '/generate', body, access.token,
+        AbortSignal.any([signal, AbortSignal.timeout(12000)]))
+      if (signal.aborted || finished || turn !== queued) return null
+      const q = next.questionId ? questionById(next.questionId, catalog) : undefined
+      return validated(data, next, result.turns.slice(0, turn), q)
+    } catch {
+      return null
+    }
+  }
+  return { catalog, record, enabled, generate }
 }

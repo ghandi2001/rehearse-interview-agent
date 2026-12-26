@@ -43,5 +43,8 @@ export function technicalFeedback(q: Question, answer: string) {
     else missing.push(term)
   }
   const probe = missing.length ? q.expected_concepts.indexOf(missing[0]) : 2
-  return { found, missing, followUp: q.follow_ups[probe] }
+  return {
+    found, missing, followUp: q.follow_ups[probe],
+    matched: q.expected_concepts.map((term) => found.includes(term)),
+  }
 }

@@ -1,13 +1,13 @@
 # Interviewer decision log
 
-Each run replays all 38 synthetic cases, including technical mode. The full reply is the evidence. A pass means it matched the case’s stated wording check. See results.json for the regular expressions and exact input strings.
+Each run replays all 40 synthetic cases, including technical mode. The full reply is the evidence. A pass means it matched the case’s stated wording check. See results.json for the regular expressions and exact input strings.
 
 | Version | Passed | Improved vs baseline | Regressed vs baseline | Decision |
 | --- | --- | --- | --- | --- |
 | Baseline | 16 | 0 | 0 | Preserve for comparison |
 | Evidence | 27 | 11 | 0 | Keep word boundaries, aliases, optional-skill ordering and evidence cues |
-| Follow-ups | 37 | 21 | 0 | Keep command handling, ownership priority, metric and transferable skill probes |
-| Evidence-safe clarification | 38 | 22 | 0 | Preserve neutral clarification when the résumé has no evidence of a requirement |
+| Follow-ups | 38 | 22 | 0 | Keep command handling, ownership priority, metric and transferable skill probes |
+| Evidence-safe clarification | 40 | 24 | 0 | Preserve neutral clarification when the résumé has no evidence of a requirement |
 
 ## Remaining limitations
 
@@ -772,3 +772,43 @@ These cases guided the implementation. They do not measure performance on unseen
 **Evidence-safe clarification · Pass** “آیا با Python کار کرده‌اید؟”
 
 **Decision** Clarification must preserve the absence of résumé evidence and ask about exposure without consuming a turn.
+
+## 39. Replay the approved team probe without another request · Routine
+
+**Job** "تحلیلگر SQL"
+
+**Résumé** "گزارش با SQL"
+
+**Answer history** ["ما گزارش هفتگی را با هم ساختیم."] · 4 questions
+
+**Pass condition** Use the frozen Persian ownership question for a team answer.
+
+**Baseline · Fail** “نقش خودتان در این کار گروهی چه بود؟”
+
+**Evidence · Fail** “نقش خودتان در این کار گروهی چه بود؟”
+
+**Follow-ups · Fail** “نقش خودتان در این کار گروهی چه بود؟”
+
+**Evidence-safe clarification · Pass** “کدام تصمیم این گروه را خودتان گرفتید؟”
+
+**Decision** Replay the validated question and suggestion from browser memory. The evaluator never contacts a model.
+
+## 40. Discard a frozen hiring judgment and use the comparison probe · Edge
+
+**Job** "React.memo"
+
+**Résumé** ""
+
+**Answer history** ["مرجع ورودی عوض می‌شود."] · 4 questions
+
+**Pass condition** Reject both fields together and keep the bank’s shallow comparison follow-up.
+
+**Baseline · Fail** “Please provide both a job description and a résumé.”
+
+**Evidence · Fail** “Please provide both a job description and a résumé.”
+
+**Follow-ups · Pass** “مقایسهٔ سطحی ورودی‌های قبلی و جدید چه نتیجه‌ای می‌دهد؟”
+
+**Evidence-safe clarification · Pass** “مقایسهٔ سطحی ورودی‌های قبلی و جدید چه نتیجه‌ای می‌دهد؟”
+
+**Decision** Reject hiring judgments even alongside a relevant question. The fixed bank still targets the first unmatched term.

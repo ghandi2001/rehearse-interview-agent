@@ -1,3 +1,4 @@
+import { repeated, validated, type Generated } from './generation'
 import { selectQuestions, type Level, type Question } from './questionBank'
 import { technicalFeedback } from './technicalFeedback'
 import { faNumber, normalize } from '../lib/persian'
@@ -7,6 +8,8 @@ import { topics, requirements, evidence, requirementsFa, evidenceFa } from './to
 
 export type Version = 1 | 2 | 3 | 4
 export interface Setup {
+  ai?: boolean
+  generated?: Readonly<Record<number, Generated | null>>
   language?: 'en' | 'fa'
   mode?: 'practice' | 'technical'
   role?: string
@@ -24,6 +27,7 @@ export interface Turn {
   question: string
   topic: string
   kind: string
+  feedback?: string
   answer?: string
   skipped?: boolean
   followUp?: boolean
@@ -269,6 +273,20 @@ export function interview(setup: Setup, answers: string[] = [], version: Version
       } else if (bank) {
         next = { ...next, followUp: true, question: technicalFeedback(bank[position], answer).followUp }
       } else next = (fa ? followUpFa : followUp)(next, answer, turns)
+      if (version >= 4 && fa && next.followUp) {
+        const snapshot = setup.ai && setup.generated?.[turns.length]
+        const generated = validated(snapshot, next, turns, bank?.[position])
+        if (generated) {
+          next = { ...next, question: generated.follow_up }
+          turns.at(-1)!.feedback = generated.feedback
+        } else if (!bank && repeated(next.question, turns)) {
+          // When a category recurs, keep the fallback unique even without generation.
+          const cue = restateFa[next.kind as Intent]
+          next = { ...next, question: 'دربارهٔ ' + next.topic + '، ' + cue }
+          if (repeated(next.question, turns))
+            next.question = 'در ادامهٔ پاسخ ' + faNumber(turns.length) + '، ' + cue
+        }
+      }
       continue
     }
     turns.push({ ...next, answer })

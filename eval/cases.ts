@@ -382,4 +382,32 @@ export const cases: Case[] = [
     condition: 'Ask whether Python has been used without presuming prior experience.',
     check: /^آیا (?:تا به حال )?با Python کار کرده‌اید؟$/,
   },
+  {
+    title: 'Replay the approved team probe without another request',
+    category: 'Routine',
+    setup: {
+      job: 'تحلیلگر SQL', resume: 'گزارش با SQL', language: 'fa', length: 4,
+      ai: true, generated: { 1: {
+        follow_up: 'کدام تصمیم این گروه را خودتان گرفتید؟',
+        feedback: 'سهم خودتان را با یک تصمیم مشخص کنید.',
+      } },
+    },
+    answers: ['ما گزارش هفتگی را با هم ساختیم.'],
+    condition: 'Use the frozen Persian ownership question for a team answer.',
+    check: /^کدام تصمیم این گروه را خودتان گرفتید؟$/,
+  },
+  {
+    title: 'Discard a frozen hiring judgment and use the comparison probe',
+    category: 'Edge',
+    setup: {
+      job: 'React.memo', resume: '', mode: 'technical', role: 'react', level: 'mid', length: 4,
+      ai: true, generated: { 1: {
+        follow_up: 'مقایسهٔ ورودی‌ها چگونه است؟',
+        feedback: 'برای استخدام مناسب هستید.',
+      } },
+    },
+    answers: ['مرجع ورودی عوض می‌شود.'],
+    condition: 'Reject both fields together and keep the bank’s shallow comparison follow-up.',
+    check: /مقایسهٔ سطحی/,
+  },
 ]

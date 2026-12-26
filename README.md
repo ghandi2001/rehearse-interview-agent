@@ -18,7 +18,7 @@ docker compose up -d --build --wait
 docker compose ps
 ```
 
-[Open Rehearse](http://127.0.0.1:8080). At the start of a technical interview, the browser sends the role and experience level to the local server to select a set of questions. That set stays fixed for the session. The browser ranks questions and generates follow-ups. If it recognizes skills, it also requests similarity scores from the local retrieval API.
+[Open Rehearse](http://127.0.0.1:8080). At the start of a technical interview, the browser sends the role and experience level to the local server to select a set of questions. That set stays fixed for the session. The browser ranks questions and prepares a local follow-up, even when optional generation is enabled. If it recognizes skills, it also requests similarity scores from the local retrieval API.
 
 | Service | Purpose | Access or storage |
 | --- | --- | --- |
@@ -86,6 +86,12 @@ Generation defaults to `INTERVIEW_PROVIDER=disabled`. Keep `EMBEDDING_PROVIDER=o
 For an authenticated, saved opening the browser sends only `{"turn":1,"intent":"team"}` for practice or `{"turn":1}` for technical mode. GPT-5.4 mini receives fixed instructions, a schema, language, mode and task plus one of six practice intents (team, action, impact, obstacle, gap, vague) or the role, level, curated category, two concept labels and two match flags. No session identifiers, documents, answer text or transcript go to OpenAI. Signals can reveal topics and answer patterns. We use `store: false`. [OpenAI data controls](https://developers.openai.com/api/docs/guides/your-data) describe abuse monitoring retention, normally up to 30 days.
 
 The backend caps output at 200 tokens and waits up to 10 seconds. It issues no automatic retries. Duplicate protection covers the last 4,096 sessions in process memory and resets on restart. Four requests per normal interview cost about $0.0066 with 1,000 input and 200 output tokens each at [published rates](https://developers.openai.com/api/docs/models/gpt-5.4-mini). Actual charges depend on usage.
+
+In the Docker setup screen choose **OpenAI** under **پیگیری با هوش مصنوعی** before starting. **محلی** is the default. Openings, clarification, skipping and stopping always run locally. Choose **ادامه با سؤال محلی** during a wait to ignore the pending result. Requests already sent may still incur charges. A timeout, invalid reply or unavailable service keeps the local question. Each accepted question and suggestion stays in page memory for replay and export. A new practice run clears them.
+
+Suggestions refer to the opening answer. The model sees only the signals above and cannot verify technical correctness or personal experience. The browser checks wording and concept relevance, but those checks are heuristic. The final report keeps the local technical review of both answers.
+
+**Phase 4 verification.** Synthetic HR and technical sessions passed request checks, replay and export with mocked generation. Both live API probes returned HTTP 429 (exhausted credits). No usage was returned. Successful model latency, cost and Persian output quality remain unmeasured.
 
 ## Run locally without a database
 
@@ -201,13 +207,13 @@ The evaluation runner replays each case in two comparison suites across four int
 
 | Interviewer version | Persian cases passed | Original cases passed | Persian improvements vs. baseline | Persian regressions vs. baseline |
 | --- | --- | --- | --- | --- |
-| Baseline | 13 of 29 | 16 of 38 | 0 | 0 |
-| Résumé evidence | 22 of 29 | 27 of 38 | 9 | 0 |
-| Follow-ups | 28 of 29 | 37 of 38 | 15 | 0 |
-| Neutral clarification | 29 of 29 | 38 of 38 | 16 | 0 |
+| Baseline | 13 of 29 | 16 of 40 | 0 | 0 |
+| Résumé evidence | 22 of 29 | 27 of 40 | 9 | 0 |
+| Follow-ups | 28 of 29 | 38 of 40 | 15 | 0 |
+| Neutral clarification | 29 of 29 | 40 of 40 | 16 | 0 |
 
 - **Persian suite** — [Inputs and pass conditions](eval/cases.fa.ts) · [Decision log](eval/DECISIONS.fa.md) · [Full results](eval/results.fa.json)
-- **Original suite** — 32 English examples, 2 technical cases, 2 question source selection cases, 1 replay with fixed synthetic similarity scores and 1 clarification of a Python requirement with only SQL on the résumé. [Inputs and pass conditions](eval/cases.ts) · [Decision log](eval/DECISIONS.md) · [Full results](eval/results.json)
+- **Original suite** — 32 English examples, 2 technical cases, 2 question source selection cases, 1 replay with fixed synthetic similarity scores, 1 clarification of a Python requirement with only SQL on the résumé and 2 frozen generation cases. [Inputs and pass conditions](eval/cases.ts) · [Decision log](eval/DECISIONS.md) · [Full results](eval/results.json)
 
 In **ارزیابی‌ها** (Evaluations), select **مصاحبهٔ فنی** (Technical interview) to see [26 separate technical cases](eval/technical.cases.ts). Twenty cover role, level, and skill selection. Six cover follow-ups, clarification, manual role overrides, and résumé evidence. All 26 passed each of the three checks for role and level, question selection, and wording and follow-ups.
 

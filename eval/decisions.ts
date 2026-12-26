@@ -38,4 +38,6 @@ export const decisions = [
   'Use the bundled role and level when the database returns an empty list. Preserve the existing follow-up logic.',
   'Literal matching misses the Persian paraphrase. Use the supplied similarity scores while retaining role, level and deterministic replay.',
   'Clarification must preserve the absence of résumé evidence and ask about exposure without consuming a turn.',
+  'Replay the validated question and suggestion from browser memory. The evaluator never contacts a model.',
+  'Reject hiring judgments even alongside a relevant question. The fixed bank still targets the first unmatched term.',
 ]
