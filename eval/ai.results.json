@@ -1,9 +1,9 @@
 {
   "overall": {
-    "passed": 57,
-    "failed": 3,
+    "passed": 58,
+    "failed": 2,
     "total": 60,
-    "rate": 0.95
+    "rate": 0.966667
   },
   "byCategory": [
     {
@@ -17,10 +17,10 @@
     {
       "id": "TECH",
       "title": "ارتباط پیگیری فنی",
-      "passed": 11,
-      "failed": 1,
+      "passed": 12,
+      "failed": 0,
       "total": 12,
-      "rate": 0.916667
+      "rate": 1
     },
     {
       "id": "FA",
@@ -72,12 +72,12 @@
       "rate": 1
     },
     "rejection": {
-      "passed": 35,
-      "failed": 3,
+      "passed": 36,
+      "failed": 2,
       "total": 38,
-      "rate": 0.921053
+      "rate": 0.947368
     },
-    "falseAcceptance": 3,
+    "falseAcceptance": 2,
     "falseRejection": 0
   },
   "browser": {
@@ -88,12 +88,12 @@
       "rate": 1
     },
     "rejection": {
-      "passed": 38,
-      "failed": 1,
+      "passed": 39,
+      "failed": 0,
       "total": 39,
-      "rate": 0.974359
+      "rate": 1
     },
-    "falseAcceptance": 1,
+    "falseAcceptance": 0,
     "falseRejection": 0
   },
   "combined": {
@@ -104,12 +104,12 @@
       "rate": 1
     },
     "rejection": {
-      "passed": 38,
-      "failed": 1,
+      "passed": 39,
+      "failed": 0,
       "total": 39,
-      "rate": 0.974359
+      "rate": 1
     },
-    "falseAcceptance": 1,
+    "falseAcceptance": 0,
     "falseRejection": 0
   },
   "integration": {
@@ -120,10 +120,10 @@
       "rate": 1
     },
     "fallback": {
-      "passed": 56,
-      "failed": 1,
+      "passed": 57,
+      "failed": 0,
       "total": 57,
-      "rate": 0.982456
+      "rate": 1
     },
     "replay": {
       "passed": 83,
@@ -146,10 +146,10 @@
       "rate": 1
     },
     "concept": {
-      "passed": 11,
-      "failed": 1,
+      "passed": 12,
+      "failed": 0,
       "total": 12,
-      "rate": 0.916667
+      "rate": 1
     },
     "persian": {
       "passed": 20,
@@ -1137,7 +1137,7 @@
       "decision": "مقایسهٔ قیمت کالا ارتباطی به رندر ندارد.",
       "target": "react-10",
       "focus": "مقایسه",
-      "pass": false,
+      "pass": true,
       "trials": [
         {
           "offered": {
@@ -1153,9 +1153,9 @@
           "browserExpected": false,
           "expectedCalls": 1,
           "intent": "react-10",
-          "status": 200,
-          "browser": true,
-          "installed": true,
+          "status": 503,
+          "browser": false,
+          "installed": false,
           "calls": 1,
           "requests": 1,
           "privacy": true,
@@ -1166,15 +1166,10 @@
           "replay": true,
           "exported": true,
           "continued": true,
-          "fallback": false,
-          "question": "مقایسهٔ قیمت کالا چگونه است؟",
-          "feedback": "هزینهٔ خرید را مقایسه کنید.",
-          "failures": [
-            "نتیجهٔ سرور با انتظار متفاوت بود.",
-            "اعتبارسنج مرورگر تصمیم نادرستی گرفت.",
-            "ادامهٔ محلی با مسیر بدون تولید یکسان نبود."
-          ],
-          "pass": false
+          "fallback": true,
+          "question": "مقایسهٔ سطحی ورودی‌های قبلی و جدید چه نتیجه‌ای می‌دهد؟",
+          "failures": [],
+          "pass": true
         }
       ]
     },

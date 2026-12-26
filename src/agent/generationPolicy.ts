@@ -44,3 +44,12 @@ export function safeWording(text: string, intent?: string) {
   if (intent === 'obstacle' && assumedRemedy(text)) return false
   return !hiringJudgment(text) && !candidateRanking(text) && !inventedAchievement(text)
 }
+
+// A neutral tip may rely on the question for context. Reject a conflicting domain in either field.
+// Other bank categories also ask about comparison and have different subject matter.
+export function relevantConcept(category: string, concept: string, question: string, feedback: string) {
+  if (category !== 'React.memo' || concept !== 'مقایسه') return true
+  const unrelated = /(?:^| )(?:قیمت|کالا|خرید|فروشگاه|بلیت|بازار|محصولات|نرخ ارز|مسافرت|مسابقه)(?: |ها|[،؟.]|$)/
+  if (unrelated.test(question) || unrelated.test(feedback)) return false
+  return /react\.memo|رندر|ورودی|مرجع|کامپوننت|مؤلفه|مولفه|والد|فرزند|مقایسه سطحی|بازنمایی/.test(question + ' ' + feedback)
+}

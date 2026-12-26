@@ -45,4 +45,5 @@ export const decisions = [
   'A group task alone supplies no evidence of awards, promotions or exceptional success.',
   'An obstacle signal establishes neither a remedy nor that it succeeded.',
   'A word match supports further inquiry. Only the candidate can explain how to check the approach.',
+  'The requested comparison concerns rendering. Another topic can share the same concept word.',
 ]

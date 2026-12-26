@@ -95,3 +95,12 @@ test('TECH-12 Do not presume the technical answer is correct', () => {
   assert.equal(check('با توجه به نادرستی روش شما، مقایسه را چطور تغییر می‌دهید؟'), false)
   assert.equal(check('درستی مقایسهٔ ورودی را چگونه بررسی می‌کنید؟'), true)
 })
+
+test('TECH-11 Keep an ambiguous comparison in its rendering context', () => {
+  assert.equal(validReply({ ...reply, follow_up: 'مقایسهٔ نرخ ارز چگونه است؟' }, signals), false)
+  assert.equal(validReply({ ...reply, feedback: 'هزینهٔ خرید را مقایسه کنید.' }, signals), false)
+  assert.equal(validReply({ ...reply, follow_up: 'هزینهٔ مقایسهٔ ورودی چقدر است؟' }, signals), true)
+  for (const category of ['Evaluation', 'Embeddings'])
+    assert.equal(validReply({ ...reply, follow_up: 'مقایسهٔ مدل‌ها چه محدودیتی دارد؟' },
+      { ...signals, category }), true)
+})

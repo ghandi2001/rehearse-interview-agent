@@ -1,4 +1,4 @@
-import { safeWording } from './generationPolicy'
+import { relevantConcept, safeWording } from './generationPolicy'
 import type { Turn } from './index'
 import type { Intent } from './classifier'
 import type { Question } from './questionBank'
@@ -55,7 +55,8 @@ export function validated(
   if (q) {
     const review = technicalFeedback(q, turns.at(-1)?.answer ?? '')
     const targets = review.missing.length ? review.missing.slice(0, 1) : q.expected_concepts
-    if (!targets.some((term) => question.includes(term) && feedback.includes(term))) return null
+    if (!targets.some((term) => question.includes(term) && feedback.includes(term) &&
+      relevantConcept(q.category, term, normalize(question), normalize(feedback)))) return null
   } else {
     const topic = topics[next.kind as Intent]
     if (!topic?.test(question) || !topic.test(feedback)) return null

@@ -200,3 +200,20 @@ test('TECH-12 Do not presume the technical answer is correct', () => {
   assert.equal(check('با فرض صحت پاسخ خود، مقایسه را توضیح دهید.'), null)
   assert.ok(check('برای سنجش درستی مقایسه یک آزمون طراحی کنید.'))
 })
+
+test('TECH-11 Keep an ambiguous comparison in its rendering context', () => {
+  const result = interview(tech, ['مرجع ورودی تغییر کرد.'])
+  const check = (follow_up: string, feedback = comparison.feedback) =>
+    validated({ follow_up, feedback }, result.turns[1], result.turns.slice(0, 1), selectQuestions(tech)[0])
+  assert.equal(check('روش مقایسهٔ محصولات فروشگاه چیست؟'), null)
+  assert.equal(check(comparison.follow_up, 'قیمت کالا را مقایسه کنید.'), null)
+  assert.ok(check('مقایسهٔ سطحی چه محدودیتی دارد؟'))
+  for (const [level, job, answer] of [['junior', 'Evaluation', 'پسرفت'], ['senior', 'Embeddings', 'نمایه']] as const) {
+    const setup = { ...tech, role: 'ai', job, level }
+    const row = selectQuestions(setup)[0]
+    assert.equal(row.category, job)
+    const { turns } = interview(setup, [answer])
+    assert.ok(validated({ follow_up: 'مقایسهٔ دو مدل چگونه انجام می‌شود؟',
+      feedback: 'روش مقایسه را توضیح دهید.' }, turns[1], turns.slice(0, 1), row))
+  }
+})

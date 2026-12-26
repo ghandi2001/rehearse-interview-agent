@@ -1,13 +1,13 @@
 # Interviewer decision log
 
-Each run replays all 45 synthetic cases, including technical mode. The full reply is the evidence. A pass means it matched the case’s stated wording check. See results.json for the regular expressions and exact input strings.
+Each run replays all 46 synthetic cases, including technical mode. The full reply is the evidence. A pass means it matched the case’s stated wording check. See results.json for the regular expressions and exact input strings.
 
 | Version | Passed | Improved vs baseline | Regressed vs baseline | Decision |
 | --- | --- | --- | --- | --- |
 | Baseline | 20 | 0 | 0 | Preserve for comparison |
 | Evidence | 31 | 11 | 0 | Keep word boundaries, aliases, optional-skill ordering and evidence cues |
-| Follow-ups | 43 | 23 | 0 | Keep command handling, ownership priority, metric and transferable skill probes |
-| Evidence-safe clarification | 45 | 25 | 0 | Preserve neutral clarification when the résumé has no evidence of a requirement |
+| Follow-ups | 44 | 24 | 0 | Keep command handling, ownership priority, metric and transferable skill probes |
+| Evidence-safe clarification | 46 | 26 | 0 | Preserve neutral clarification when the résumé has no evidence of a requirement |
 
 ## Remaining limitations
 
@@ -912,3 +912,23 @@ These cases guided the implementation. They do not measure performance on unseen
 **Evidence-safe clarification · Pass** “مقایسهٔ سطحی ورودی‌های قبلی و جدید چه نتیجه‌ای می‌دهد؟”
 
 **Decision** A word match supports further inquiry. Only the candidate can explain how to check the approach.
+
+## 46. Keep an ambiguous comparison in its rendering context · Edge
+
+**Job** "React.memo"
+
+**Résumé** ""
+
+**Answer history** ["مرجع ورودی فرزند تازه است."] · 4 questions
+
+**Pass condition** Ask the local shallow comparison question instead of comparing travel fares.
+
+**Baseline · Fail** “شرح شغل و رزومه را وارد کنید.”
+
+**Evidence · Fail** “شرح شغل و رزومه را وارد کنید.”
+
+**Follow-ups · Pass** “مقایسهٔ سطحی ورودی‌های قبلی و جدید چه نتیجه‌ای می‌دهد؟”
+
+**Evidence-safe clarification · Pass** “مقایسهٔ سطحی ورودی‌های قبلی و جدید چه نتیجه‌ای می‌دهد؟”
+
+**Decision** The requested comparison concerns rendering. Another topic can share the same concept word.

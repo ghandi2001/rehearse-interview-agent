@@ -480,4 +480,18 @@ export const cases: Case[] = [
     condition: 'Use the local comparison question if the suggestion assumes a correct approach.',
     check: /^مقایسهٔ سطحی/,
   },
+  {
+    title: 'Keep an ambiguous comparison in its rendering context',
+    category: 'Edge',
+    setup: {
+      job: 'React.memo', resume: '', mode: 'technical', role: 'react', level: 'mid', language: 'fa', length: 4,
+      ai: true, generated: { 1: {
+        follow_up: 'برای خرید بلیت مقایسهٔ نرخ سفر را چگونه انجام می‌دهید؟',
+        feedback: 'روش مقایسهٔ نرخ را شرح دهید.',
+      } },
+    },
+    answers: ['مرجع ورودی فرزند تازه است.'],
+    condition: 'Ask the local shallow comparison question instead of comparing travel fares.',
+    check: /^مقایسهٔ سطحی/,
+  },
 ]

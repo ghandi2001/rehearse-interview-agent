@@ -1,4 +1,4 @@
-import { safeWording } from '../../src/agent/generationPolicy.ts'
+import { relevantConcept, safeWording } from '../../src/agent/generationPolicy.ts'
 import { normalize } from '../../src/lib/persian.ts'
 import bank from '../../src/data/questions.json' with { type: 'json' }
 import { configured, generate } from './openaiInterviewer.mjs'
@@ -35,7 +35,9 @@ export function validReply(value, signals) {
       /[؟?]/.test(tip) || !/ید[.‌]?$/.test(tip)) return false
   if (!terms) return cues[signals.intent].test(q) && cues[signals.intent].test(tip)
   const missing = signals.matched.indexOf(false)
-  return (missing < 0 ? terms : [terms[missing]]).some((term) => q.includes(term) && tip.includes(term))
+  const targets = missing < 0 ? terms : [terms[missing]]
+  return targets.some((term) => q.includes(term) && tip.includes(term) &&
+    relevantConcept(signals.category, term, normalize(q), normalize(tip)))
 }
 
 // Reserve attempts before network I/O. Never retain the prompt, answer, model output or token.

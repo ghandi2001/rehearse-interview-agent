@@ -1836,5 +1836,54 @@
       }
     ],
     "decision": "A word match supports further inquiry. Only the candidate can explain how to check the approach."
+  },
+  {
+    "id": 46,
+    "title": "Keep an ambiguous comparison in its rendering context",
+    "category": "Edge",
+    "setup": {
+      "job": "React.memo",
+      "resume": "",
+      "mode": "technical",
+      "role": "react",
+      "level": "mid",
+      "language": "fa",
+      "length": 4,
+      "ai": true,
+      "generated": {
+        "1": {
+          "follow_up": "برای خرید بلیت مقایسهٔ نرخ سفر را چگونه انجام می‌دهید؟",
+          "feedback": "روش مقایسهٔ نرخ را شرح دهید."
+        }
+      }
+    },
+    "answers": [
+      "مرجع ورودی فرزند تازه است."
+    ],
+    "condition": "Ask the local shallow comparison question instead of comparing travel fares.",
+    "pattern": "/^مقایسهٔ سطحی/",
+    "runs": [
+      {
+        "version": 1,
+        "reply": "شرح شغل و رزومه را وارد کنید.",
+        "pass": false
+      },
+      {
+        "version": 2,
+        "reply": "شرح شغل و رزومه را وارد کنید.",
+        "pass": false
+      },
+      {
+        "version": 3,
+        "reply": "مقایسهٔ سطحی ورودی‌های قبلی و جدید چه نتیجه‌ای می‌دهد؟",
+        "pass": true
+      },
+      {
+        "version": 4,
+        "reply": "مقایسهٔ سطحی ورودی‌های قبلی و جدید چه نتیجه‌ای می‌دهد؟",
+        "pass": true
+      }
+    ],
+    "decision": "The requested comparison concerns rendering. Another topic can share the same concept word."
   }
 ]
