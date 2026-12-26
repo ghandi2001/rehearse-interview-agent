@@ -48,6 +48,21 @@ services:
       timeout: 4s
       retries: 10
 
+  # Verify the bundled synthetic reports on demand without access to any service.
+  ai-eval:
+    build:
+      context: .
+      dockerfile: eval/Dockerfile
+    profiles: ["ai-eval"]
+    network_mode: none
+    read_only: true
+    init: true
+    restart: "no"
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+
   # Only start the model server explicitly. Interviews read the precomputed vectors.
   ollama:
     image: ollama/ollama:latest

@@ -283,3 +283,12 @@ The first command writes [JSON](eval/ai.results.json) and a [Persian report](eva
 Each case must pass every trial. Acceptance and rejection denominators include only labeled replies. The browser is also tested independently on replies blocked upstream. Duplicate questions require history, so only the browser is expected to reject them. Fallback covers invalid replies as well as transport failures. Content checks compare behavior against human-authored labels and can miss semantic errors. Keyword matches cannot establish competence. Offline timings appear only in the console. Live quality, inference latency, tokens and actual charges remain unmeasured.
 
 Open **ارزیابی‌ها → هوش مصنوعی** for the synthetic results. Expand the metrics panel for trial counts. Filter by category and outcome, search a case ID or phrase, then expand a case to compare the expected behavior, server response, independent browser check and displayed question. **دانلود گزارش** downloads the complete Persian report regardless of filters. The dashboard reads bundled files only. Rebuild the application after publishing updated results.
+
+### Verify AI reports in Docker
+
+```sh
+docker compose --profile ai-eval build ai-eval
+docker compose run --rm ai-eval
+```
+
+Build again after editing evaluation code or reports. The image contains a snapshot of the required files. The opt-in service recomputes the synthetic reports and checks both against that snapshot using the exit codes above. It prints the outcome and exits without publishing files. A matching report can still contain failed cases and return 1. The build installs locked packages. At runtime the unprivileged process has a read-only filesystem, no network, no mounts and no provider or database credentials. Normal startup excludes this service. Evaluation jobs remain outside the indexing queue. See [Phase 6 verification](docs/phase-6-verification.md).
