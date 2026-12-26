@@ -26,7 +26,9 @@ docker compose ps
 | `backend` | Runs the API, database migrations, and imports using Node.js 24 and `pg` | Private Compose network |
 | `postgres` | Stores the question bank and session progress in PostgreSQL 17 | `postgres_data` |
 | `qdrant` | Stores the coaching index and optional technical question and skill indexes | `coaching` |
-| `embeddings` | Explicit one-off indexing job using the backend image | Profile `index`, private network, outbound OpenAI API access |
+| `ollama` | Hosts BGE-M3 during local indexing | Profile `local-model`, private network, `ollama_models` volume |
+| `embeddings` | Builds the local index using the backend image | Profile `index`, no API key |
+| `embeddings-openai` | Optional paid indexing job | Profile `openai-index`, outbound OpenAI API access |
 
 On first startup, the database service generates a random password by default and stores it in the separate `postgres_credentials` volume. The backend mounts that volume read-only.
 
@@ -116,25 +118,46 @@ The [source records](src/data/sources.json) document each dataset's pinned revis
 
 [Question selection](src/agent/questionBank.ts) filters by role and level, then prioritizes skill matches in the job description, followed by résumé matches and finally reported frequency. [Answer feedback](src/agent/technicalFeedback.ts) matches phrases and selected synonyms. It can miss negation or valid paraphrases and may count a repeated term even when the answer shows little understanding. The interview itself makes no OpenAI requests.
 
-### Enable semantic question selection
+### Local embeddings with Ollama
 
-The default Docker startup works without an API key. To enable the optional index, first run the full Compose startup above. Supply `OPENAI_API_KEY` through the shell or the ignored root `.env` file. Only the explicit indexing job receives it. An OpenAI API project with available credits is required for generation.
+Local retrieval is the default. Ordinary Compose startup leaves Ollama and indexing off. Without vectors, the app uses keyword matching. Model weights are separate from the source and submission ZIP.
+
+**Run this only when ready to download the model.** You need Docker Compose, Node.js 24 and the project's npm dependencies. For a fresh checkout, use `npm ci` first. If you changed the port in `.env`, export the same `REHEARSE_PORT` in your shell for the evaluation runner.
+
+```bash
+bash scripts/setup-embeddings.sh
+```
+
+The [setup script](scripts/setup-embeddings.sh) selects Ollama for this run, builds and waits for the current app, backend and model service, pulls `bge-m3`, indexes the curated bank, then runs the retrieval benchmark. The first run may download container images, build dependencies and model files. It stops at the first failure. The local job never receives an OpenAI key. During interviews the backend reads saved vectors directly from Qdrant, so you can stop Ollama after indexing with `docker compose stop ollama`.
+
+The model is stored in `ollama_models`. The [indexer](backend/src/indexQuestions.mjs) writes 500 bilingual questions and 216 skill labels to `rehearse_questions_bge_m3_v1` and `rehearse_skills_bge_m3_v1` using 1,024 dimensions and cosine distance. Existing OpenAI and coaching collections stay intact. The indexer skips unchanged records, checks the installed model digest and regenerates vectors after a model update. Retrieval falls back to keyword matching for missing, stale or mixed vectors.
+
+After building the current backend, you can inspect pending content changes without a model or vector writes.
 
 ```sh
 docker compose run --rm embeddings node src/indexQuestions.mjs --dry-run
-docker compose run --rm embeddings
-docker compose run --rm embeddings node src/indexQuestions.mjs --dry-run
 ```
 
-The first command checks missing or changed records without writing vectors or calling OpenAI. The middle command sends the bilingual questions, role, category, skills, expected concepts and standalone skill labels from the bundled bank to [text-embedding-3-large](https://developers.openai.com/api/docs/models/text-embedding-3-large). Check the current price before running. At the configured $0.13 per million tokens, the current bank of 80,507 UTF-8 bytes has a conservative upper estimate of $0.0105. The job rejects estimates above $0.05 per invocation, processes batches of up to 32 and reports token usage. It stops on the first failure without automatic retries. Repeating an interrupted request can incur another charge if its vectors were never saved.
+This dry run skips the model revision check. To resume an interrupted local index with the model already installed and running, use `docker compose run --rm embeddings`. A missing model stops the job and leaves existing data intact. Rebuild the app and backend together after editing the question bank.
 
-The [indexer](backend/src/indexQuestions.mjs) uses stable IDs and fingerprints in `rehearse_questions_v1` and `rehearse_skills_v1`. Each uses 3,072 dimensions and cosine similarity. After a successful run the last command should report zero changes. Rebuild the backend and app together after editing the bank. Question and skill IDs must agree across the browser and backend. Keep the existing coaching collection separate.
+### Optional OpenAI index
+
+Only the separate `embeddings-openai` job receives `OPENAI_API_KEY`. To opt in, set `EMBEDDING_PROVIDER=openai` and the key in your local ignored `.env`. Start the app using the normal Compose command above. Check the estimate before choosing to generate paid vectors.
+
+```sh
+docker compose run --rm embeddings-openai node src/indexQuestions.mjs --dry-run
+docker compose run --rm embeddings-openai
+```
+
+The second command sends curated question fields and skill labels to [text-embedding-3-large](https://developers.openai.com/api/docs/models/text-embedding-3-large). The job retains the existing 3,072-dimensional `rehearse_questions_v1` and `rehearse_skills_v1` collections. Check current prices before running. The configured estimate uses $0.13 per million tokens and rejects estimates above $0.05 per invocation. Repeating an interrupted request may incur another charge. Switching the backend provider selects an index and never starts a paid job. To return to local retrieval, set `EMBEDDING_PROVIDER=ollama` and recreate the backend with `docker compose up -d --wait backend`.
+
+### How ranking works
 
 For a mid-level React interview, try `جلوگیری از رندرهای غیرضروری`. The [browser](src/agent/semanticSkills.ts) recognizes Persian and English aliases for known skills. The [backend](backend/src/retrieval.mjs) combines skill vectors using weight 2 for the job and 1 for résumé-only matches, then searches within the requested role and level. The browser adds 0.35 for an exact job skill, 0.12 for a résumé match, and up to 0.02 for reported frequency. These weights are initial heuristics. The session keeps a fixed snapshot for replay. Unknown skills, missing or stale vectors and service failures leave the original keyword ranking available. Phrases outside the alias vocabulary may produce no search.
 
 ### Evaluate retrieval
 
-With the app running and Node.js 24 dependencies installed, run the following from the project root. Export `REHEARSE_PORT` separately if the local port differs from 8080.
+The setup script already runs the benchmark. Run just the second command below to refresh the dashboard after setup. To repeat the benchmark and publish its results, run both commands from the project root.
 
 ```sh
 node --import tsx eval/retrieval.run.ts
@@ -145,7 +168,7 @@ The runner uses the local API and never calls OpenAI. It preserves the previous 
 
 The [60 synthetic cases](eval/retrieval.cases.ts) cover every role and level in both Persian and English. Each query has one to three labeled questions among eight or nine eligible candidates. Precision and recall use the first five results. Mean reciprocal rank uses the entire eligible list. Role and level agreement check filter integrity. Cross-language agreement compares the first result for each pair. Timings exclude loading the question bank and include the shared local search for vector methods.
 
-The packaged run has keyword results only. The OpenAI project returned `credit_balance_exhausted` before any vectors were saved. Keyword recall at five was 78.47% overall, 56.94% in Persian and 100% in English. No conclusion about semantic or hybrid quality is possible from this run. These curated examples share vocabulary with the alias list and cannot establish generalization to real résumés.
+The packaged report has keyword results only. Local model quality remains unmeasured until you install BGE-M3 and run the benchmark. Keyword recall at five was 78.47% overall, 56.94% in Persian and 100% in English. No conclusion about semantic or hybrid quality is possible from this run. These curated examples share vocabulary with the alias list and cannot establish generalization to real résumés.
 
 ## How Rehearse chooses a follow-up
 
