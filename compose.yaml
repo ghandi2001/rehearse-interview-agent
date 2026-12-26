@@ -69,6 +69,12 @@ services:
     command: ["node", "src/indexQuestions.mjs"]
     environment:
       EMBEDDING_PROVIDER: ollama
+      PGHOST: postgres
+      PGUSER: rehearse
+      PGDATABASE: rehearse
+      PGPASSWORD_FILE: /credentials/password
+    volumes:
+      - postgres_credentials:/credentials:ro
     depends_on:
       - qdrant
     read_only: true

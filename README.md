@@ -155,6 +155,8 @@ docker compose run --rm embeddings node src/indexQuestions.mjs --dry-run
 
 This dry run skips the model revision check. To resume an interrupted local index with the model already installed and running, use `docker compose run --rm embeddings`. A missing model stops the job and leaves existing data intact. Rebuild the app and backend together after editing the question bank.
 
+Manual local writes require PostgreSQL to be running. The manual command and worker share a PostgreSQL session lock. If another writer is active, the manual command exits before generating embeddings. Retry when it finishes. A dry run skips both the lock and the model. Each batch checks ownership before writing. After an interruption, rerun with the same model to skip completed points. Counts distinguish question and skill writes, skipped records and acknowledged batches.
+
 ### Background indexing queue
 
 Only a Compose operator can submit a local indexing job. After rebuilding the backend and applying migrations, run:

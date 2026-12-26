@@ -125,3 +125,37 @@ test('collection creation matches the active provider and uses cosine distance',
   assert.equal(await client.ensure(questionsIndex), true)
   assert.deepEqual(calls, ['GET', 'GET', 'PUT'])
 })
+
+test('lost ownership prevents a write, and only unfinished batches resume', async () => {
+  const points = new Map()
+  const client = {
+    ensure: async () => true,
+    read: async (_, ids) => ids.map((id) => points.get(id)).filter(Boolean),
+    upsert: async (_, batch) => batch.forEach((p) => points.set(p.id, p)),
+  }
+  const updates = []
+  let generated = 0
+  const options = {
+    getRevision: async () => 'a'.repeat(64),
+    generate: async (inputs) => {
+      generated++
+      return { vectors: inputs.map(() => Array(provider.dimensions).fill(1)), tokens: 0, usd: 0 }
+    },
+    log: () => {},
+    progress: (counts) => updates.push(counts),
+  }
+  await assert.rejects(indexQuestions(client, {
+    ...options,
+    check: () => { if (generated === 2) throw Error('lost') },
+  }), /lost/)
+  assert.equal(points.size, 32)
+  assert.deepEqual(updates.at(-1), { questionsWritten: 32, skillsWritten: 0, skipped: 0, batches: 1 })
+  const resumed = await indexQuestions(client, options)
+  assert.equal(resumed.written, 684)
+  assert.deepEqual(updates.at(-1), { questionsWritten: 468, skillsWritten: 216, skipped: 32, batches: 22 })
+  const repeat = await indexQuestions(client, { ...options, generate: () => assert.fail() })
+  assert.equal(repeat.written, 0)
+  assert.equal(repeat.skipped, 716)
+  assert.equal(repeat.batches, 0)
+  assert.ok(repeat.durationMs >= 0)
+})
