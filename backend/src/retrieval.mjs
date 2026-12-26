@@ -1,6 +1,6 @@
 import { skills, skillDoc, questionDoc } from './indexQuestions.mjs'
 import { qdrant, skillsIndex } from './qdrant.mjs'
-import { validVector, dimensions } from './embeddings.mjs'
+import { validVector, provider } from './embeddingProvider.mjs'
 import { listQuestions } from './questions.mjs'
 import roles from '../../src/data/roles.json' with { type: 'json' }
 
@@ -40,10 +40,18 @@ export async function retrieve(input, rows, client = qdrant()) {
       refs.map((r) => r.id),
       true,
     )
-    const query = new Array(dimensions).fill(0)
+    // Never combine points built from different model weights during a reindex.
+    const revision = vectors[0]?.payload?.revision
+    if (provider.revision && !revision) return fallback
+    const query = new Array(provider.dimensions).fill(0)
     for (const ref of refs) {
       const p = vectors.find((v) => v.id === ref.id)
-      if (!p || p.payload?.fingerprint !== ref.payload.fingerprint || !validVector(p.vector))
+      if (
+        !p ||
+        p.payload?.revision !== revision ||
+        p.payload?.fingerprint !== ref.payload.fingerprint ||
+        !validVector(p.vector)
+      )
         return fallback
       p.vector.forEach((value, i) => {
         query[i] += value * ref.weight
@@ -59,6 +67,7 @@ export async function retrieve(input, rows, client = qdrant()) {
       if (
         row.role !== role ||
         row.level !== level ||
+        hit?.payload?.revision !== revision ||
         hit?.payload?.fingerprint !== expected.payload.fingerprint ||
         !Number.isFinite(hit.score)
       )

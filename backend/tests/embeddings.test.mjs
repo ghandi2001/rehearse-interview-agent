@@ -55,6 +55,7 @@ test('stable point IDs and content fingerprints, no destructive collection chang
   assert.deepEqual(methods, ['GET'])
 })
 
+import { provider } from '../src/embeddingProvider.mjs'
 import { indexQuestions } from '../src/indexQuestions.mjs'
 test('dry runs, retries and repeated indexing only generate missing or stale vectors', async () => {
   const points = new Map()
@@ -64,14 +65,24 @@ test('dry runs, retries and repeated indexing only generate missing or stale vec
     upsert: async (_, batch) => batch.forEach((p) => points.set(p.id, p)),
   }
   let calls = 0
+  let revision = 'a'.repeat(64)
   const opts = {
+    getRevision: provider.revision ? async () => revision : undefined,
     generate: async (input) => {
       calls++
-      return { tokens: input.length, usd: 0, vectors: input.map(() => [1]) }
+      return {
+        tokens: input.length,
+        usd: 0,
+        vectors: input.map(() => Array(provider.dimensions).fill(1)),
+      }
     },
     log: () => {},
   }
-  await indexQuestions(client, { ...opts, dry: true })
+  await indexQuestions(client, {
+    ...opts,
+    dry: true,
+    getRevision: () => assert.fail('dry run must not contact a model'),
+  })
   assert.equal(calls, 0)
   assert.equal((await indexQuestions(client, opts)).written, 716)
   assert.equal(points.size, 716)
@@ -81,4 +92,36 @@ test('dry runs, retries and repeated indexing only generate missing or stale vec
   const [point] = points.values()
   points.set(point.id, { ...point, payload: { fingerprint: 'stale' } })
   assert.equal((await indexQuestions(client, opts)).written, 1)
+  if (provider.revision) {
+    revision = 'b'.repeat(64)
+    assert.equal((await indexQuestions(client, opts)).written, 716)
+    assert.equal((await indexQuestions(client, opts)).written, 0)
+  }
+})
+
+test('stop before writing a batch when the model changes during generation', async () => {
+  let revision = 0
+  const client = { ensure: async () => false, upsert: async () => assert.fail('unexpected write') }
+  await assert.rejects(
+    indexQuestions(client, {
+      getRevision: async () => String(++revision),
+      generate: async (input) => ({ vectors: input.map(() => Array(provider.dimensions).fill(1)) }),
+      log: () => {},
+    }),
+    /changed during indexing/,
+  )
+})
+test('collection creation matches the active provider and uses cosine distance', async () => {
+  const calls = []
+  const client = qdrant('http://fixture', 500, async (url, options) => {
+    calls.push(options.method)
+    if (options.method === 'GET') return new Response(null, { status: 404 })
+    assert.deepEqual(JSON.parse(options.body), {
+      vectors: { size: provider.dimensions, distance: 'Cosine' },
+    })
+    return Response.json({ result: true })
+  })
+  assert.equal(await client.ensure(questionsIndex, true), false)
+  assert.equal(await client.ensure(questionsIndex), true)
+  assert.deepEqual(calls, ['GET', 'GET', 'PUT'])
 })

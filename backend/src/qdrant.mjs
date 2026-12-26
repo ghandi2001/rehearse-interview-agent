@@ -1,8 +1,8 @@
 import { createHash } from 'node:crypto'
-import { dimensions, model } from './embeddings.mjs'
+import { provider } from './embeddingProvider.mjs'
 
-export const questionsIndex = 'rehearse_questions_v1'
-export const skillsIndex = 'rehearse_skills_v1'
+const { dimensions, model } = provider
+export const { questionsIndex, skillsIndex } = provider
 const hash = (value) => createHash('sha256').update(value).digest('hex')
 
 export function document(key, text, metadata = {}) {

@@ -1,5 +1,5 @@
 import questions from '../../src/data/questions.json' with { type: 'json' }
-import { estimate, embed } from './embeddings.mjs'
+import { provider, validVector } from './embeddingProvider.mjs'
 import { document, qdrant, questionsIndex, skillsIndex } from './qdrant.mjs'
 
 export const skills = [...new Set(questions.flatMap((q) => q.skills))]
@@ -15,7 +15,18 @@ const corpus = new Map([
   [skillsIndex, skills.map(skillDoc)],
 ])
 
-export async function indexQuestions(client, { dry = false, generate = embed, log = console.log } = {}) {
+export async function indexQuestions(
+  client,
+  { dry = false, generate = provider.embed, getRevision = provider.revision, log = console.log } = {},
+) {
+  // The dry run only inspects Qdrant. It works before the model is installed.
+  const revision = dry ? undefined : await getRevision?.()
+  log({
+    provider: provider.name,
+    model: provider.model,
+    dimensions: provider.dimensions,
+    revision: revision ?? (getRevision ? 'unchecked' : undefined),
+  })
   const pending = new Map()
   for (const [name, docs] of corpus) {
     const exists = await client.ensure(name, dry)
@@ -25,12 +36,15 @@ export async function indexQuestions(client, { dry = false, generate = embed, lo
           docs.map((d) => d.id),
         )
       : []
-    const hashes = new Map(previous.map((p) => [p.id, p.payload?.fingerprint]))
-    const changed = docs.filter((d) => hashes.get(d.id) !== d.payload.fingerprint)
+    const indexed = new Map(previous.map((p) => [p.id, p.payload]))
+    const changed = docs.filter((d) => {
+      const prior = indexed.get(d.id)
+      return prior?.fingerprint !== d.payload.fingerprint || (revision && prior.revision !== revision)
+    })
     pending.set(name, changed)
     log({ collection: name, total: docs.length, changed: changed.length })
   }
-  const plan = estimate([...pending.values()].flat().map((x) => x.text))
+  const plan = provider.estimate([...pending.values()].flat().map((x) => x.text))
   log({ dry, ...plan })
   let tokens = 0,
     usd = 0,
@@ -40,12 +54,24 @@ export async function indexQuestions(client, { dry = false, generate = embed, lo
       for (let i = 0; i < docs.length; i += 32) {
         const batch = docs.slice(i, i + 32)
         const result = await generate(batch.map((d) => d.text))
+        if (
+          !Array.isArray(result.vectors) ||
+          result.vectors.length !== batch.length ||
+          !result.vectors.every(validVector)
+        )
+          throw Error('Invalid embedding batch')
+        if (revision && (await getRevision()) !== revision)
+          throw Error('Ollama model changed during indexing. Restart the job.')
         tokens += result.tokens
         usd += result.usd
         log({ tokens, usd })
         await client.upsert(
           name,
-          batch.map(({ id, payload }, j) => ({ id, payload, vector: result.vectors[j] })),
+          batch.map(({ id, payload }, j) => ({
+            id,
+            payload: revision ? { ...payload, revision } : payload,
+            vector: result.vectors[j],
+          })),
         )
         written += batch.length
       }
@@ -60,7 +86,7 @@ if (import.meta.main) {
   } catch (error) {
     const message = error.message
     console.error(
-      /^(OpenAI HTTP|Qdrant HTTP|Incompatible collection|Missing OPENAI_API_KEY|Invalid |Embedding budget)/.test(
+      /^(Ollama |OpenAI HTTP|Qdrant HTTP|Incompatible collection|Missing OPENAI_API_KEY|Invalid |Embedding budget)/.test(
         message,
       )
         ? message
