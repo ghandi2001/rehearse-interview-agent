@@ -37,3 +37,20 @@ test('validate response, restore input order, fail closed without retries or pri
   )
   assert.equal(calls, 1)
 })
+
+import { document, qdrant, questionsIndex } from '../src/qdrant.mjs'
+test('stable point IDs and content fingerprints, no destructive collection changes', async () => {
+  const a = document('q', 'one'),
+    b = document('q', 'two')
+  assert.equal(a.id, b.id)
+  assert.notEqual(a.payload.fingerprint, b.payload.fingerprint)
+  const methods = []
+  const client = qdrant('http://fixture', 500, async (_, opts) => {
+    methods.push(opts.method)
+    return Response.json({
+      result: { config: { params: { vectors: { size: 42, distance: 'Cosine' } } } },
+    })
+  })
+  await assert.rejects(client.ensure(questionsIndex), /Incompatible/)
+  assert.deepEqual(methods, ['GET'])
+})
