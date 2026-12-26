@@ -1,5 +1,5 @@
 {
-  "available": 0,
+  "available": 120,
   "total": 120,
   "summary": [
     {
@@ -13,17 +13,39 @@
         "faRecall": 0.5694,
         "enRecall": 1,
         "agreement": 0.2833,
-        "meanMs": 0.1622,
-        "p95Ms": 0.9072
+        "meanMs": 0.3945,
+        "p95Ms": 2.3519
       }
     },
     {
       "mode": "semantic",
-      "metrics": null
+      "metrics": {
+        "precision": 0.2367,
+        "recall": 1,
+        "mrr": 0.9903,
+        "roleAccuracy": 1,
+        "levelAccuracy": 1,
+        "faRecall": 1,
+        "enRecall": 1,
+        "agreement": 0.95,
+        "meanMs": 61.147,
+        "p95Ms": 64.7767
+      }
     },
     {
       "mode": "hybrid",
-      "metrics": null
+      "metrics": {
+        "precision": 0.2367,
+        "recall": 1,
+        "mrr": 0.9958,
+        "roleAccuracy": 1,
+        "levelAccuracy": 1,
+        "faRecall": 1,
+        "enRecall": 1,
+        "agreement": 0.9667,
+        "meanMs": 61.0575,
+        "p95Ms": 64.539
+      }
     }
   ],
   "cases": [
@@ -52,10 +74,40 @@
             "rr": 0.125,
             "roleAccuracy": 1,
             "levelAccuracy": 1,
-            "ms": 2.6739
+            "ms": 2.9592
           },
-          "semantic": null,
-          "hybrid": null
+          "semantic": {
+            "ids": [
+              "frontend-08",
+              "frontend-04",
+              "frontend-05",
+              "frontend-01",
+              "frontend-03"
+            ],
+            "rank": 1,
+            "precision": 0.2,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 291.8821
+          },
+          "hybrid": {
+            "ids": [
+              "frontend-08",
+              "frontend-04",
+              "frontend-05",
+              "frontend-01",
+              "frontend-03"
+            ],
+            "rank": 1,
+            "precision": 0.2,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 291.8548
+          }
         },
         {
           "language": "en",
@@ -73,10 +125,40 @@
             "rr": 1,
             "roleAccuracy": 1,
             "levelAccuracy": 1,
-            "ms": 0.0734
+            "ms": 0.0835
           },
-          "semantic": null,
-          "hybrid": null
+          "semantic": {
+            "ids": [
+              "frontend-08",
+              "frontend-04",
+              "frontend-05",
+              "frontend-01",
+              "frontend-03"
+            ],
+            "rank": 1,
+            "precision": 0.2,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 55.8063
+          },
+          "hybrid": {
+            "ids": [
+              "frontend-08",
+              "frontend-04",
+              "frontend-05",
+              "frontend-01",
+              "frontend-03"
+            ],
+            "rank": 1,
+            "precision": 0.2,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 55.7989
+          }
         }
       ]
     },
@@ -106,10 +188,40 @@
             "rr": 0.3333333333333333,
             "roleAccuracy": 1,
             "levelAccuracy": 1,
-            "ms": 0.0566
+            "ms": 0.0559
           },
-          "semantic": null,
-          "hybrid": null
+          "semantic": {
+            "ids": [
+              "frontend-11",
+              "frontend-16",
+              "frontend-14",
+              "frontend-10",
+              "frontend-17"
+            ],
+            "rank": 1,
+            "precision": 0.4,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 148.7788
+          },
+          "hybrid": {
+            "ids": [
+              "frontend-11",
+              "frontend-16",
+              "frontend-14",
+              "frontend-10",
+              "frontend-17"
+            ],
+            "rank": 1,
+            "precision": 0.4,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 148.7852
+          }
         },
         {
           "language": "en",
@@ -127,10 +239,40 @@
             "rr": 1,
             "roleAccuracy": 1,
             "levelAccuracy": 1,
-            "ms": 0.0381
+            "ms": 0.041
           },
-          "semantic": null,
-          "hybrid": null
+          "semantic": {
+            "ids": [
+              "frontend-11",
+              "frontend-16",
+              "frontend-14",
+              "frontend-10",
+              "frontend-17"
+            ],
+            "rank": 1,
+            "precision": 0.4,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 55.365
+          },
+          "hybrid": {
+            "ids": [
+              "frontend-11",
+              "frontend-16",
+              "frontend-14",
+              "frontend-10",
+              "frontend-17"
+            ],
+            "rank": 1,
+            "precision": 0.4,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 55.3637
+          }
         }
       ]
     },
@@ -159,10 +301,40 @@
             "rr": 0.16666666666666666,
             "roleAccuracy": 1,
             "levelAccuracy": 1,
-            "ms": 0.0531
+            "ms": 0.2013
           },
-          "semantic": null,
-          "hybrid": null
+          "semantic": {
+            "ids": [
+              "frontend-23",
+              "frontend-20",
+              "frontend-18",
+              "frontend-21",
+              "frontend-19"
+            ],
+            "rank": 1,
+            "precision": 0.2,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 66.8402
+          },
+          "hybrid": {
+            "ids": [
+              "frontend-23",
+              "frontend-20",
+              "frontend-18",
+              "frontend-21",
+              "frontend-19"
+            ],
+            "rank": 1,
+            "precision": 0.2,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 66.8388
+          }
         },
         {
           "language": "en",
@@ -180,10 +352,40 @@
             "rr": 1,
             "roleAccuracy": 1,
             "levelAccuracy": 1,
-            "ms": 0.0455
+            "ms": 0.0878
           },
-          "semantic": null,
-          "hybrid": null
+          "semantic": {
+            "ids": [
+              "frontend-23",
+              "frontend-20",
+              "frontend-18",
+              "frontend-21",
+              "frontend-19"
+            ],
+            "rank": 1,
+            "precision": 0.2,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 53.2573
+          },
+          "hybrid": {
+            "ids": [
+              "frontend-23",
+              "frontend-20",
+              "frontend-18",
+              "frontend-21",
+              "frontend-19"
+            ],
+            "rank": 1,
+            "precision": 0.2,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 53.2545
+          }
         }
       ]
     },
@@ -212,10 +414,40 @@
             "rr": 0.16666666666666666,
             "roleAccuracy": 1,
             "levelAccuracy": 1,
-            "ms": 0.0529
+            "ms": 0.1207
           },
-          "semantic": null,
-          "hybrid": null
+          "semantic": {
+            "ids": [
+              "backend-06",
+              "backend-05",
+              "backend-08",
+              "backend-02",
+              "backend-04"
+            ],
+            "rank": 1,
+            "precision": 0.2,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 50.5358
+          },
+          "hybrid": {
+            "ids": [
+              "backend-06",
+              "backend-05",
+              "backend-08",
+              "backend-02",
+              "backend-04"
+            ],
+            "rank": 1,
+            "precision": 0.2,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 50.5314
+          }
         },
         {
           "language": "en",
@@ -233,10 +465,40 @@
             "rr": 1,
             "roleAccuracy": 1,
             "levelAccuracy": 1,
-            "ms": 0.0458
+            "ms": 0.1171
           },
-          "semantic": null,
-          "hybrid": null
+          "semantic": {
+            "ids": [
+              "backend-06",
+              "backend-05",
+              "backend-08",
+              "backend-02",
+              "backend-04"
+            ],
+            "rank": 1,
+            "precision": 0.2,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 50.218
+          },
+          "hybrid": {
+            "ids": [
+              "backend-06",
+              "backend-05",
+              "backend-08",
+              "backend-02",
+              "backend-04"
+            ],
+            "rank": 1,
+            "precision": 0.2,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 50.2279
+          }
         }
       ]
     },
@@ -265,10 +527,40 @@
             "rr": 0.125,
             "roleAccuracy": 1,
             "levelAccuracy": 1,
-            "ms": 0.0611
+            "ms": 0.1807
           },
-          "semantic": null,
-          "hybrid": null
+          "semantic": {
+            "ids": [
+              "backend-15",
+              "backend-11",
+              "backend-09",
+              "backend-16",
+              "backend-17"
+            ],
+            "rank": 1,
+            "precision": 0.2,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 52.1066
+          },
+          "hybrid": {
+            "ids": [
+              "backend-15",
+              "backend-11",
+              "backend-09",
+              "backend-16",
+              "backend-17"
+            ],
+            "rank": 1,
+            "precision": 0.2,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 52.1913
+          }
         },
         {
           "language": "en",
@@ -286,10 +578,40 @@
             "rr": 1,
             "roleAccuracy": 1,
             "levelAccuracy": 1,
-            "ms": 0.047
+            "ms": 0.12
           },
-          "semantic": null,
-          "hybrid": null
+          "semantic": {
+            "ids": [
+              "backend-15",
+              "backend-11",
+              "backend-09",
+              "backend-16",
+              "backend-17"
+            ],
+            "rank": 1,
+            "precision": 0.2,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 55.8398
+          },
+          "hybrid": {
+            "ids": [
+              "backend-15",
+              "backend-11",
+              "backend-09",
+              "backend-16",
+              "backend-17"
+            ],
+            "rank": 1,
+            "precision": 0.2,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 55.8299
+          }
         }
       ]
     },
@@ -318,10 +640,40 @@
             "rr": 0.14285714285714285,
             "roleAccuracy": 1,
             "levelAccuracy": 1,
-            "ms": 0.0467
+            "ms": 0.2254
           },
-          "semantic": null,
-          "hybrid": null
+          "semantic": {
+            "ids": [
+              "backend-23",
+              "backend-18",
+              "backend-20",
+              "backend-22",
+              "backend-21"
+            ],
+            "rank": 1,
+            "precision": 0.2,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 57.4498
+          },
+          "hybrid": {
+            "ids": [
+              "backend-23",
+              "backend-18",
+              "backend-22",
+              "backend-20",
+              "backend-21"
+            ],
+            "rank": 1,
+            "precision": 0.2,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 57.4399
+          }
         },
         {
           "language": "en",
@@ -339,10 +691,40 @@
             "rr": 1,
             "roleAccuracy": 1,
             "levelAccuracy": 1,
-            "ms": 0.0434
+            "ms": 0.1325
           },
-          "semantic": null,
-          "hybrid": null
+          "semantic": {
+            "ids": [
+              "backend-23",
+              "backend-18",
+              "backend-20",
+              "backend-22",
+              "backend-21"
+            ],
+            "rank": 1,
+            "precision": 0.2,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 56.936
+          },
+          "hybrid": {
+            "ids": [
+              "backend-23",
+              "backend-18",
+              "backend-22",
+              "backend-20",
+              "backend-21"
+            ],
+            "rank": 1,
+            "precision": 0.2,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 57.1043
+          }
         }
       ]
     },
@@ -371,10 +753,40 @@
             "rr": 0.14285714285714285,
             "roleAccuracy": 1,
             "levelAccuracy": 1,
-            "ms": 0.0495
+            "ms": 0.1648
           },
-          "semantic": null,
-          "hybrid": null
+          "semantic": {
+            "ids": [
+              "fullstack-07",
+              "fullstack-01",
+              "fullstack-04",
+              "fullstack-03",
+              "fullstack-02"
+            ],
+            "rank": 1,
+            "precision": 0.2,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 54.3994
+          },
+          "hybrid": {
+            "ids": [
+              "fullstack-07",
+              "fullstack-01",
+              "fullstack-04",
+              "fullstack-03",
+              "fullstack-02"
+            ],
+            "rank": 1,
+            "precision": 0.2,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 54.3947
+          }
         },
         {
           "language": "en",
@@ -392,10 +804,40 @@
             "rr": 1,
             "roleAccuracy": 1,
             "levelAccuracy": 1,
-            "ms": 0.0421
+            "ms": 0.1359
           },
-          "semantic": null,
-          "hybrid": null
+          "semantic": {
+            "ids": [
+              "fullstack-07",
+              "fullstack-01",
+              "fullstack-04",
+              "fullstack-03",
+              "fullstack-02"
+            ],
+            "rank": 1,
+            "precision": 0.2,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 52.4822
+          },
+          "hybrid": {
+            "ids": [
+              "fullstack-07",
+              "fullstack-01",
+              "fullstack-04",
+              "fullstack-03",
+              "fullstack-02"
+            ],
+            "rank": 1,
+            "precision": 0.2,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 52.4777
+          }
         }
       ]
     },
@@ -424,10 +866,40 @@
             "rr": 0.125,
             "roleAccuracy": 1,
             "levelAccuracy": 1,
-            "ms": 0.0437
+            "ms": 0.1542
           },
-          "semantic": null,
-          "hybrid": null
+          "semantic": {
+            "ids": [
+              "fullstack-16",
+              "fullstack-09",
+              "fullstack-17",
+              "fullstack-10",
+              "fullstack-14"
+            ],
+            "rank": 1,
+            "precision": 0.2,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 55.9226
+          },
+          "hybrid": {
+            "ids": [
+              "fullstack-16",
+              "fullstack-09",
+              "fullstack-17",
+              "fullstack-10",
+              "fullstack-14"
+            ],
+            "rank": 1,
+            "precision": 0.2,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 55.9203
+          }
         },
         {
           "language": "en",
@@ -445,10 +917,40 @@
             "rr": 1,
             "roleAccuracy": 1,
             "levelAccuracy": 1,
-            "ms": 0.0529
+            "ms": 0.0983
           },
-          "semantic": null,
-          "hybrid": null
+          "semantic": {
+            "ids": [
+              "fullstack-16",
+              "fullstack-09",
+              "fullstack-17",
+              "fullstack-10",
+              "fullstack-14"
+            ],
+            "rank": 1,
+            "precision": 0.2,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 51.643
+          },
+          "hybrid": {
+            "ids": [
+              "fullstack-16",
+              "fullstack-09",
+              "fullstack-17",
+              "fullstack-10",
+              "fullstack-14"
+            ],
+            "rank": 1,
+            "precision": 0.2,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 51.6408
+          }
         }
       ]
     },
@@ -477,10 +979,40 @@
             "rr": 0.16666666666666666,
             "roleAccuracy": 1,
             "levelAccuracy": 1,
-            "ms": 0.0479
+            "ms": 0.149
           },
-          "semantic": null,
-          "hybrid": null
+          "semantic": {
+            "ids": [
+              "fullstack-22",
+              "fullstack-18",
+              "fullstack-20",
+              "fullstack-23",
+              "fullstack-24"
+            ],
+            "rank": 1,
+            "precision": 0.2,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 56.1085
+          },
+          "hybrid": {
+            "ids": [
+              "fullstack-22",
+              "fullstack-18",
+              "fullstack-20",
+              "fullstack-23",
+              "fullstack-24"
+            ],
+            "rank": 1,
+            "precision": 0.2,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 56.0883
+          }
         },
         {
           "language": "en",
@@ -498,10 +1030,40 @@
             "rr": 1,
             "roleAccuracy": 1,
             "levelAccuracy": 1,
-            "ms": 0.0392
+            "ms": 0.1757
           },
-          "semantic": null,
-          "hybrid": null
+          "semantic": {
+            "ids": [
+              "fullstack-22",
+              "fullstack-18",
+              "fullstack-20",
+              "fullstack-23",
+              "fullstack-24"
+            ],
+            "rank": 1,
+            "precision": 0.2,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 58.5678
+          },
+          "hybrid": {
+            "ids": [
+              "fullstack-22",
+              "fullstack-18",
+              "fullstack-20",
+              "fullstack-23",
+              "fullstack-24"
+            ],
+            "rank": 1,
+            "precision": 0.2,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 58.5629
+          }
         }
       ]
     },
@@ -530,10 +1092,40 @@
             "rr": 0.25,
             "roleAccuracy": 1,
             "levelAccuracy": 1,
-            "ms": 0.8995
+            "ms": 2.3519
           },
-          "semantic": null,
-          "hybrid": null
+          "semantic": {
+            "ids": [
+              "react-04",
+              "react-07",
+              "react-06",
+              "react-08",
+              "react-03"
+            ],
+            "rank": 1,
+            "precision": 0.2,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 53.0226
+          },
+          "hybrid": {
+            "ids": [
+              "react-04",
+              "react-07",
+              "react-06",
+              "react-08",
+              "react-03"
+            ],
+            "rank": 1,
+            "precision": 0.2,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 52.2563
+          }
         },
         {
           "language": "en",
@@ -551,10 +1143,40 @@
             "rr": 1,
             "roleAccuracy": 1,
             "levelAccuracy": 1,
-            "ms": 0.0503
+            "ms": 0.1687
           },
-          "semantic": null,
-          "hybrid": null
+          "semantic": {
+            "ids": [
+              "react-04",
+              "react-07",
+              "react-06",
+              "react-08",
+              "react-03"
+            ],
+            "rank": 1,
+            "precision": 0.2,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 53.2553
+          },
+          "hybrid": {
+            "ids": [
+              "react-04",
+              "react-07",
+              "react-06",
+              "react-08",
+              "react-03"
+            ],
+            "rank": 1,
+            "precision": 0.2,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 53.2514
+          }
         }
       ]
     },
@@ -583,10 +1205,40 @@
             "rr": 0.5,
             "roleAccuracy": 1,
             "levelAccuracy": 1,
-            "ms": 0.0616
+            "ms": 0.1443
           },
-          "semantic": null,
-          "hybrid": null
+          "semantic": {
+            "ids": [
+              "react-09",
+              "react-10",
+              "react-16",
+              "react-15",
+              "react-11"
+            ],
+            "rank": 2,
+            "precision": 0.2,
+            "recall": 1,
+            "rr": 0.5,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 60.7773
+          },
+          "hybrid": {
+            "ids": [
+              "react-09",
+              "react-10",
+              "react-16",
+              "react-15",
+              "react-11"
+            ],
+            "rank": 2,
+            "precision": 0.2,
+            "recall": 1,
+            "rr": 0.5,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 60.7174
+          }
         },
         {
           "language": "en",
@@ -604,10 +1256,40 @@
             "rr": 0.5,
             "roleAccuracy": 1,
             "levelAccuracy": 1,
-            "ms": 0.0424
+            "ms": 0.1343
           },
-          "semantic": null,
-          "hybrid": null
+          "semantic": {
+            "ids": [
+              "react-10",
+              "react-09",
+              "react-16",
+              "react-15",
+              "react-13"
+            ],
+            "rank": 1,
+            "precision": 0.2,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 57.3229
+          },
+          "hybrid": {
+            "ids": [
+              "react-10",
+              "react-09",
+              "react-16",
+              "react-15",
+              "react-13"
+            ],
+            "rank": 1,
+            "precision": 0.2,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 57.281
+          }
         }
       ]
     },
@@ -636,10 +1318,40 @@
             "rr": 0.2,
             "roleAccuracy": 1,
             "levelAccuracy": 1,
-            "ms": 0.0448
+            "ms": 0.1621
           },
-          "semantic": null,
-          "hybrid": null
+          "semantic": {
+            "ids": [
+              "react-22",
+              "react-19",
+              "react-20",
+              "react-23",
+              "react-21"
+            ],
+            "rank": 1,
+            "precision": 0.2,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 57.7185
+          },
+          "hybrid": {
+            "ids": [
+              "react-22",
+              "react-19",
+              "react-20",
+              "react-23",
+              "react-21"
+            ],
+            "rank": 1,
+            "precision": 0.2,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 57.7153
+          }
         },
         {
           "language": "en",
@@ -657,10 +1369,40 @@
             "rr": 1,
             "roleAccuracy": 1,
             "levelAccuracy": 1,
-            "ms": 0.0411
+            "ms": 0.1291
           },
-          "semantic": null,
-          "hybrid": null
+          "semantic": {
+            "ids": [
+              "react-22",
+              "react-19",
+              "react-18",
+              "react-23",
+              "react-20"
+            ],
+            "rank": 1,
+            "precision": 0.2,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 58.8774
+          },
+          "hybrid": {
+            "ids": [
+              "react-22",
+              "react-19",
+              "react-18",
+              "react-23",
+              "react-20"
+            ],
+            "rank": 1,
+            "precision": 0.2,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 58.8739
+          }
         }
       ]
     },
@@ -689,10 +1431,40 @@
             "rr": 0.125,
             "roleAccuracy": 1,
             "levelAccuracy": 1,
-            "ms": 0.9442
+            "ms": 1.872
           },
-          "semantic": null,
-          "hybrid": null
+          "semantic": {
+            "ids": [
+              "node-08",
+              "node-01",
+              "node-07",
+              "node-03",
+              "node-02"
+            ],
+            "rank": 1,
+            "precision": 0.2,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 59.9182
+          },
+          "hybrid": {
+            "ids": [
+              "node-08",
+              "node-01",
+              "node-07",
+              "node-03",
+              "node-02"
+            ],
+            "rank": 1,
+            "precision": 0.2,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 59.2074
+          }
         },
         {
           "language": "en",
@@ -710,10 +1482,40 @@
             "rr": 1,
             "roleAccuracy": 1,
             "levelAccuracy": 1,
-            "ms": 0.0354
+            "ms": 0.1322
           },
-          "semantic": null,
-          "hybrid": null
+          "semantic": {
+            "ids": [
+              "node-08",
+              "node-01",
+              "node-07",
+              "node-03",
+              "node-02"
+            ],
+            "rank": 1,
+            "precision": 0.2,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 59.3973
+          },
+          "hybrid": {
+            "ids": [
+              "node-08",
+              "node-01",
+              "node-07",
+              "node-03",
+              "node-02"
+            ],
+            "rank": 1,
+            "precision": 0.2,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 59.3924
+          }
         }
       ]
     },
@@ -742,10 +1544,40 @@
             "rr": 1,
             "roleAccuracy": 1,
             "levelAccuracy": 1,
-            "ms": 0.0443
+            "ms": 0.5861
           },
-          "semantic": null,
-          "hybrid": null
+          "semantic": {
+            "ids": [
+              "node-13",
+              "node-17",
+              "node-16",
+              "node-09",
+              "node-14"
+            ],
+            "rank": 1,
+            "precision": 0.2,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 62.6517
+          },
+          "hybrid": {
+            "ids": [
+              "node-13",
+              "node-17",
+              "node-16",
+              "node-09",
+              "node-14"
+            ],
+            "rank": 1,
+            "precision": 0.2,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 62.7537
+          }
         },
         {
           "language": "en",
@@ -763,10 +1595,40 @@
             "rr": 1,
             "roleAccuracy": 1,
             "levelAccuracy": 1,
-            "ms": 0.0335
+            "ms": 0.1024
           },
-          "semantic": null,
-          "hybrid": null
+          "semantic": {
+            "ids": [
+              "node-13",
+              "node-17",
+              "node-09",
+              "node-16",
+              "node-14"
+            ],
+            "rank": 1,
+            "precision": 0.2,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 70.7773
+          },
+          "hybrid": {
+            "ids": [
+              "node-13",
+              "node-17",
+              "node-09",
+              "node-16",
+              "node-14"
+            ],
+            "rank": 1,
+            "precision": 0.2,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 70.7736
+          }
         }
       ]
     },
@@ -795,10 +1657,40 @@
             "rr": 0.16666666666666666,
             "roleAccuracy": 1,
             "levelAccuracy": 1,
-            "ms": 0.0377
+            "ms": 0.1372
           },
-          "semantic": null,
-          "hybrid": null
+          "semantic": {
+            "ids": [
+              "node-23",
+              "node-25",
+              "node-22",
+              "node-19",
+              "node-20"
+            ],
+            "rank": 1,
+            "precision": 0.2,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 60.7486
+          },
+          "hybrid": {
+            "ids": [
+              "node-23",
+              "node-25",
+              "node-22",
+              "node-19",
+              "node-20"
+            ],
+            "rank": 1,
+            "precision": 0.2,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 60.7276
+          }
         },
         {
           "language": "en",
@@ -816,10 +1708,40 @@
             "rr": 1,
             "roleAccuracy": 1,
             "levelAccuracy": 1,
-            "ms": 0.0589
+            "ms": 0.1267
           },
-          "semantic": null,
-          "hybrid": null
+          "semantic": {
+            "ids": [
+              "node-23",
+              "node-25",
+              "node-22",
+              "node-19",
+              "node-20"
+            ],
+            "rank": 1,
+            "precision": 0.2,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 59.3986
+          },
+          "hybrid": {
+            "ids": [
+              "node-23",
+              "node-25",
+              "node-22",
+              "node-19",
+              "node-20"
+            ],
+            "rank": 1,
+            "precision": 0.2,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 59.3935
+          }
         }
       ]
     },
@@ -848,10 +1770,40 @@
             "rr": 0.125,
             "roleAccuracy": 1,
             "levelAccuracy": 1,
-            "ms": 1.5861
+            "ms": 3.7426
           },
-          "semantic": null,
-          "hybrid": null
+          "semantic": {
+            "ids": [
+              "python-08",
+              "python-04",
+              "python-07",
+              "python-03",
+              "python-01"
+            ],
+            "rank": 1,
+            "precision": 0.2,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 65.1891
+          },
+          "hybrid": {
+            "ids": [
+              "python-08",
+              "python-04",
+              "python-07",
+              "python-03",
+              "python-01"
+            ],
+            "rank": 1,
+            "precision": 0.2,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 63.7233
+          }
         },
         {
           "language": "en",
@@ -869,10 +1821,40 @@
             "rr": 1,
             "roleAccuracy": 1,
             "levelAccuracy": 1,
-            "ms": 0.0263
+            "ms": 0.1263
           },
-          "semantic": null,
-          "hybrid": null
+          "semantic": {
+            "ids": [
+              "python-08",
+              "python-04",
+              "python-07",
+              "python-03",
+              "python-01"
+            ],
+            "rank": 1,
+            "precision": 0.2,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 60.0738
+          },
+          "hybrid": {
+            "ids": [
+              "python-08",
+              "python-04",
+              "python-07",
+              "python-03",
+              "python-01"
+            ],
+            "rank": 1,
+            "precision": 0.2,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 60.0308
+          }
         }
       ]
     },
@@ -901,10 +1883,40 @@
             "rr": 0.16666666666666666,
             "roleAccuracy": 1,
             "levelAccuracy": 1,
-            "ms": 0.821
+            "ms": 2.9821
           },
-          "semantic": null,
-          "hybrid": null
+          "semantic": {
+            "ids": [
+              "python-12",
+              "python-13",
+              "python-16",
+              "python-14",
+              "python-11"
+            ],
+            "rank": 1,
+            "precision": 0.2,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 62.2309
+          },
+          "hybrid": {
+            "ids": [
+              "python-12",
+              "python-13",
+              "python-14",
+              "python-16",
+              "python-11"
+            ],
+            "rank": 1,
+            "precision": 0.2,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 61.3152
+          }
         },
         {
           "language": "en",
@@ -922,10 +1934,40 @@
             "rr": 1,
             "roleAccuracy": 1,
             "levelAccuracy": 1,
-            "ms": 0.042
+            "ms": 0.0993
           },
-          "semantic": null,
-          "hybrid": null
+          "semantic": {
+            "ids": [
+              "python-12",
+              "python-13",
+              "python-16",
+              "python-14",
+              "python-11"
+            ],
+            "rank": 1,
+            "precision": 0.2,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 59.8882
+          },
+          "hybrid": {
+            "ids": [
+              "python-12",
+              "python-13",
+              "python-14",
+              "python-16",
+              "python-11"
+            ],
+            "rank": 1,
+            "precision": 0.2,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 59.885
+          }
         }
       ]
     },
@@ -954,10 +1996,40 @@
             "rr": 0.125,
             "roleAccuracy": 1,
             "levelAccuracy": 1,
-            "ms": 0.0435
+            "ms": 0.1841
           },
-          "semantic": null,
-          "hybrid": null
+          "semantic": {
+            "ids": [
+              "python-25",
+              "python-22",
+              "python-19",
+              "python-18",
+              "python-20"
+            ],
+            "rank": 1,
+            "precision": 0.2,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 58.5998
+          },
+          "hybrid": {
+            "ids": [
+              "python-25",
+              "python-22",
+              "python-19",
+              "python-18",
+              "python-21"
+            ],
+            "rank": 1,
+            "precision": 0.2,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 58.561
+          }
         },
         {
           "language": "en",
@@ -975,10 +2047,40 @@
             "rr": 1,
             "roleAccuracy": 1,
             "levelAccuracy": 1,
-            "ms": 0.0301
+            "ms": 0.1525
           },
-          "semantic": null,
-          "hybrid": null
+          "semantic": {
+            "ids": [
+              "python-25",
+              "python-22",
+              "python-19",
+              "python-18",
+              "python-20"
+            ],
+            "rank": 1,
+            "precision": 0.2,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 58.673
+          },
+          "hybrid": {
+            "ids": [
+              "python-25",
+              "python-22",
+              "python-19",
+              "python-18",
+              "python-21"
+            ],
+            "rank": 1,
+            "precision": 0.2,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 58.6657
+          }
         }
       ]
     },
@@ -1007,10 +2109,40 @@
             "rr": 0.2,
             "roleAccuracy": 1,
             "levelAccuracy": 1,
-            "ms": 1.6055
+            "ms": 3.7594
           },
-          "semantic": null,
-          "hybrid": null
+          "semantic": {
+            "ids": [
+              "java-05",
+              "java-07",
+              "java-08",
+              "java-01",
+              "java-04"
+            ],
+            "rank": 1,
+            "precision": 0.2,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 64.5943
+          },
+          "hybrid": {
+            "ids": [
+              "java-05",
+              "java-07",
+              "java-08",
+              "java-01",
+              "java-04"
+            ],
+            "rank": 1,
+            "precision": 0.2,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 63.0751
+          }
         },
         {
           "language": "en",
@@ -1028,10 +2160,40 @@
             "rr": 1,
             "roleAccuracy": 1,
             "levelAccuracy": 1,
-            "ms": 0.0353
+            "ms": 0.1988
           },
-          "semantic": null,
-          "hybrid": null
+          "semantic": {
+            "ids": [
+              "java-05",
+              "java-07",
+              "java-08",
+              "java-01",
+              "java-04"
+            ],
+            "rank": 1,
+            "precision": 0.2,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 58.6533
+          },
+          "hybrid": {
+            "ids": [
+              "java-05",
+              "java-07",
+              "java-08",
+              "java-01",
+              "java-04"
+            ],
+            "rank": 1,
+            "precision": 0.2,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 58.6543
+          }
         }
       ]
     },
@@ -1060,10 +2222,40 @@
             "rr": 1,
             "roleAccuracy": 1,
             "levelAccuracy": 1,
-            "ms": 0.9072
+            "ms": 2.2021
           },
-          "semantic": null,
-          "hybrid": null
+          "semantic": {
+            "ids": [
+              "java-14",
+              "java-11",
+              "java-10",
+              "java-12",
+              "java-16"
+            ],
+            "rank": 1,
+            "precision": 0.2,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 64.6535
+          },
+          "hybrid": {
+            "ids": [
+              "java-14",
+              "java-11",
+              "java-10",
+              "java-12",
+              "java-16"
+            ],
+            "rank": 1,
+            "precision": 0.2,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 63.4754
+          }
         },
         {
           "language": "en",
@@ -1081,10 +2273,40 @@
             "rr": 1,
             "roleAccuracy": 1,
             "levelAccuracy": 1,
-            "ms": 0.0426
+            "ms": 0.1067
           },
-          "semantic": null,
-          "hybrid": null
+          "semantic": {
+            "ids": [
+              "java-14",
+              "java-11",
+              "java-16",
+              "java-12",
+              "java-10"
+            ],
+            "rank": 1,
+            "precision": 0.2,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 59.4219
+          },
+          "hybrid": {
+            "ids": [
+              "java-14",
+              "java-11",
+              "java-16",
+              "java-12",
+              "java-10"
+            ],
+            "rank": 1,
+            "precision": 0.2,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 59.4159
+          }
         }
       ]
     },
@@ -1113,10 +2335,40 @@
             "rr": 0.3333333333333333,
             "roleAccuracy": 1,
             "levelAccuracy": 1,
-            "ms": 0.0402
+            "ms": 0.093
           },
-          "semantic": null,
-          "hybrid": null
+          "semantic": {
+            "ids": [
+              "java-20",
+              "java-19",
+              "java-25",
+              "java-21",
+              "java-24"
+            ],
+            "rank": 1,
+            "precision": 0.2,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 56.2299
+          },
+          "hybrid": {
+            "ids": [
+              "java-20",
+              "java-19",
+              "java-25",
+              "java-21",
+              "java-24"
+            ],
+            "rank": 1,
+            "precision": 0.2,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 56.2251
+          }
         },
         {
           "language": "en",
@@ -1134,10 +2386,40 @@
             "rr": 1,
             "roleAccuracy": 1,
             "levelAccuracy": 1,
-            "ms": 0.0348
+            "ms": 0.1355
           },
-          "semantic": null,
-          "hybrid": null
+          "semantic": {
+            "ids": [
+              "java-20",
+              "java-19",
+              "java-25",
+              "java-21",
+              "java-24"
+            ],
+            "rank": 1,
+            "precision": 0.2,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 60.9381
+          },
+          "hybrid": {
+            "ids": [
+              "java-20",
+              "java-19",
+              "java-25",
+              "java-21",
+              "java-24"
+            ],
+            "rank": 1,
+            "precision": 0.2,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 60.9284
+          }
         }
       ]
     },
@@ -1166,10 +2448,40 @@
             "rr": 1,
             "roleAccuracy": 1,
             "levelAccuracy": 1,
-            "ms": 3.6798
+            "ms": 7.952
           },
-          "semantic": null,
-          "hybrid": null
+          "semantic": {
+            "ids": [
+              "dotnet-04",
+              "dotnet-08",
+              "dotnet-03",
+              "dotnet-05",
+              "dotnet-06"
+            ],
+            "rank": 1,
+            "precision": 0.2,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 62.3073
+          },
+          "hybrid": {
+            "ids": [
+              "dotnet-04",
+              "dotnet-08",
+              "dotnet-03",
+              "dotnet-05",
+              "dotnet-06"
+            ],
+            "rank": 1,
+            "precision": 0.2,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 59.6668
+          }
         },
         {
           "language": "en",
@@ -1187,10 +2499,40 @@
             "rr": 1,
             "roleAccuracy": 1,
             "levelAccuracy": 1,
-            "ms": 0.0369
+            "ms": 0.1213
           },
-          "semantic": null,
-          "hybrid": null
+          "semantic": {
+            "ids": [
+              "dotnet-04",
+              "dotnet-03",
+              "dotnet-05",
+              "dotnet-02",
+              "dotnet-08"
+            ],
+            "rank": 1,
+            "precision": 0.2,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 59.485
+          },
+          "hybrid": {
+            "ids": [
+              "dotnet-04",
+              "dotnet-03",
+              "dotnet-05",
+              "dotnet-02",
+              "dotnet-08"
+            ],
+            "rank": 1,
+            "precision": 0.2,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 59.4748
+          }
         }
       ]
     },
@@ -1220,10 +2562,40 @@
             "rr": 1,
             "roleAccuracy": 1,
             "levelAccuracy": 1,
-            "ms": 0.0433
+            "ms": 0.1237
           },
-          "semantic": null,
-          "hybrid": null
+          "semantic": {
+            "ids": [
+              "dotnet-09",
+              "dotnet-13",
+              "dotnet-14",
+              "dotnet-15",
+              "dotnet-12"
+            ],
+            "rank": 1,
+            "precision": 0.4,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 58.8654
+          },
+          "hybrid": {
+            "ids": [
+              "dotnet-09",
+              "dotnet-13",
+              "dotnet-14",
+              "dotnet-15",
+              "dotnet-12"
+            ],
+            "rank": 1,
+            "precision": 0.4,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 58.8592
+          }
         },
         {
           "language": "en",
@@ -1241,10 +2613,40 @@
             "rr": 1,
             "roleAccuracy": 1,
             "levelAccuracy": 1,
-            "ms": 0.0406
+            "ms": 0.15
           },
-          "semantic": null,
-          "hybrid": null
+          "semantic": {
+            "ids": [
+              "dotnet-09",
+              "dotnet-13",
+              "dotnet-14",
+              "dotnet-15",
+              "dotnet-12"
+            ],
+            "rank": 1,
+            "precision": 0.4,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 63.5044
+          },
+          "hybrid": {
+            "ids": [
+              "dotnet-09",
+              "dotnet-13",
+              "dotnet-14",
+              "dotnet-15",
+              "dotnet-12"
+            ],
+            "rank": 1,
+            "precision": 0.4,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 63.5215
+          }
         }
       ]
     },
@@ -1273,10 +2675,40 @@
             "rr": 1,
             "roleAccuracy": 1,
             "levelAccuracy": 1,
-            "ms": 0.0433
+            "ms": 0.1486
           },
-          "semantic": null,
-          "hybrid": null
+          "semantic": {
+            "ids": [
+              "dotnet-24",
+              "dotnet-23",
+              "dotnet-19",
+              "dotnet-21",
+              "dotnet-20"
+            ],
+            "rank": 1,
+            "precision": 0.2,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 58.2855
+          },
+          "hybrid": {
+            "ids": [
+              "dotnet-24",
+              "dotnet-23",
+              "dotnet-19",
+              "dotnet-21",
+              "dotnet-20"
+            ],
+            "rank": 1,
+            "precision": 0.2,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 58.2807
+          }
         },
         {
           "language": "en",
@@ -1294,10 +2726,40 @@
             "rr": 1,
             "roleAccuracy": 1,
             "levelAccuracy": 1,
-            "ms": 0.0436
+            "ms": 0.1674
           },
-          "semantic": null,
-          "hybrid": null
+          "semantic": {
+            "ids": [
+              "dotnet-24",
+              "dotnet-23",
+              "dotnet-19",
+              "dotnet-21",
+              "dotnet-20"
+            ],
+            "rank": 1,
+            "precision": 0.2,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 58.0458
+          },
+          "hybrid": {
+            "ids": [
+              "dotnet-24",
+              "dotnet-23",
+              "dotnet-19",
+              "dotnet-21",
+              "dotnet-20"
+            ],
+            "rank": 1,
+            "precision": 0.2,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 58.038
+          }
         }
       ]
     },
@@ -1326,10 +2788,40 @@
             "rr": 1,
             "roleAccuracy": 1,
             "levelAccuracy": 1,
-            "ms": 0.0328
+            "ms": 0.2145
           },
-          "semantic": null,
-          "hybrid": null
+          "semantic": {
+            "ids": [
+              "android-07",
+              "android-05",
+              "android-04",
+              "android-08",
+              "android-01"
+            ],
+            "rank": 1,
+            "precision": 0.2,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 62.0362
+          },
+          "hybrid": {
+            "ids": [
+              "android-07",
+              "android-05",
+              "android-04",
+              "android-08",
+              "android-01"
+            ],
+            "rank": 1,
+            "precision": 0.2,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 61.991
+          }
         },
         {
           "language": "en",
@@ -1347,10 +2839,40 @@
             "rr": 1,
             "roleAccuracy": 1,
             "levelAccuracy": 1,
-            "ms": 0.0257
+            "ms": 0.1338
           },
-          "semantic": null,
-          "hybrid": null
+          "semantic": {
+            "ids": [
+              "android-07",
+              "android-05",
+              "android-04",
+              "android-08",
+              "android-01"
+            ],
+            "rank": 1,
+            "precision": 0.2,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 60.6383
+          },
+          "hybrid": {
+            "ids": [
+              "android-07",
+              "android-05",
+              "android-04",
+              "android-08",
+              "android-01"
+            ],
+            "rank": 1,
+            "precision": 0.2,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 60.6205
+          }
         }
       ]
     },
@@ -1379,10 +2901,40 @@
             "rr": 0.3333333333333333,
             "roleAccuracy": 1,
             "levelAccuracy": 1,
-            "ms": 0.0408
+            "ms": 0.1298
           },
-          "semantic": null,
-          "hybrid": null
+          "semantic": {
+            "ids": [
+              "android-11",
+              "android-10",
+              "android-15",
+              "android-14",
+              "android-09"
+            ],
+            "rank": 1,
+            "precision": 0.2,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 60.5021
+          },
+          "hybrid": {
+            "ids": [
+              "android-11",
+              "android-10",
+              "android-15",
+              "android-14",
+              "android-09"
+            ],
+            "rank": 1,
+            "precision": 0.2,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 60.4939
+          }
         },
         {
           "language": "en",
@@ -1400,10 +2952,40 @@
             "rr": 1,
             "roleAccuracy": 1,
             "levelAccuracy": 1,
-            "ms": 0.0455
+            "ms": 0.139
           },
-          "semantic": null,
-          "hybrid": null
+          "semantic": {
+            "ids": [
+              "android-11",
+              "android-10",
+              "android-15",
+              "android-14",
+              "android-09"
+            ],
+            "rank": 1,
+            "precision": 0.2,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 61.6758
+          },
+          "hybrid": {
+            "ids": [
+              "android-11",
+              "android-10",
+              "android-15",
+              "android-14",
+              "android-09"
+            ],
+            "rank": 1,
+            "precision": 0.2,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 61.5273
+          }
         }
       ]
     },
@@ -1432,10 +3014,40 @@
             "rr": 0.14285714285714285,
             "roleAccuracy": 1,
             "levelAccuracy": 1,
-            "ms": 0.0481
+            "ms": 0.0847
           },
-          "semantic": null,
-          "hybrid": null
+          "semantic": {
+            "ids": [
+              "android-24",
+              "android-18",
+              "android-21",
+              "android-19",
+              "android-23"
+            ],
+            "rank": 1,
+            "precision": 0.2,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 64.5423
+          },
+          "hybrid": {
+            "ids": [
+              "android-24",
+              "android-18",
+              "android-21",
+              "android-19",
+              "android-23"
+            ],
+            "rank": 1,
+            "precision": 0.2,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 64.539
+          }
         },
         {
           "language": "en",
@@ -1453,10 +3065,40 @@
             "rr": 1,
             "roleAccuracy": 1,
             "levelAccuracy": 1,
-            "ms": 0.039
+            "ms": 0.0532
           },
-          "semantic": null,
-          "hybrid": null
+          "semantic": {
+            "ids": [
+              "android-24",
+              "android-18",
+              "android-21",
+              "android-19",
+              "android-23"
+            ],
+            "rank": 1,
+            "precision": 0.2,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 56.3667
+          },
+          "hybrid": {
+            "ids": [
+              "android-24",
+              "android-18",
+              "android-21",
+              "android-19",
+              "android-23"
+            ],
+            "rank": 1,
+            "precision": 0.2,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 56.3644
+          }
         }
       ]
     },
@@ -1485,10 +3127,40 @@
             "rr": 1,
             "roleAccuracy": 1,
             "levelAccuracy": 1,
-            "ms": 0.0407
+            "ms": 0.0847
           },
-          "semantic": null,
-          "hybrid": null
+          "semantic": {
+            "ids": [
+              "ios-04",
+              "ios-05",
+              "ios-01",
+              "ios-02",
+              "ios-06"
+            ],
+            "rank": 1,
+            "precision": 0.2,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 55.6447
+          },
+          "hybrid": {
+            "ids": [
+              "ios-04",
+              "ios-05",
+              "ios-01",
+              "ios-02",
+              "ios-06"
+            ],
+            "rank": 1,
+            "precision": 0.2,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 55.6396
+          }
         },
         {
           "language": "en",
@@ -1506,10 +3178,40 @@
             "rr": 1,
             "roleAccuracy": 1,
             "levelAccuracy": 1,
-            "ms": 0.034
+            "ms": 0.0731
           },
-          "semantic": null,
-          "hybrid": null
+          "semantic": {
+            "ids": [
+              "ios-04",
+              "ios-05",
+              "ios-01",
+              "ios-02",
+              "ios-06"
+            ],
+            "rank": 1,
+            "precision": 0.2,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 55.7525
+          },
+          "hybrid": {
+            "ids": [
+              "ios-04",
+              "ios-05",
+              "ios-01",
+              "ios-02",
+              "ios-06"
+            ],
+            "rank": 1,
+            "precision": 0.2,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 55.7498
+          }
         }
       ]
     },
@@ -1538,10 +3240,40 @@
             "rr": 0.25,
             "roleAccuracy": 1,
             "levelAccuracy": 1,
-            "ms": 0.0511
+            "ms": 0.1874
           },
-          "semantic": null,
-          "hybrid": null
+          "semantic": {
+            "ids": [
+              "ios-12",
+              "ios-09",
+              "ios-10",
+              "ios-15",
+              "ios-16"
+            ],
+            "rank": 1,
+            "precision": 0.2,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 57.1657
+          },
+          "hybrid": {
+            "ids": [
+              "ios-12",
+              "ios-09",
+              "ios-10",
+              "ios-15",
+              "ios-16"
+            ],
+            "rank": 1,
+            "precision": 0.2,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 57.1616
+          }
         },
         {
           "language": "en",
@@ -1559,10 +3291,40 @@
             "rr": 0.25,
             "roleAccuracy": 1,
             "levelAccuracy": 1,
-            "ms": 0.0351
+            "ms": 0.1336
           },
-          "semantic": null,
-          "hybrid": null
+          "semantic": {
+            "ids": [
+              "ios-12",
+              "ios-09",
+              "ios-10",
+              "ios-15",
+              "ios-16"
+            ],
+            "rank": 1,
+            "precision": 0.2,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 57.4085
+          },
+          "hybrid": {
+            "ids": [
+              "ios-12",
+              "ios-09",
+              "ios-10",
+              "ios-15",
+              "ios-16"
+            ],
+            "rank": 1,
+            "precision": 0.2,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 57.4055
+          }
         }
       ]
     },
@@ -1591,10 +3353,40 @@
             "rr": 0.125,
             "roleAccuracy": 1,
             "levelAccuracy": 1,
-            "ms": 0.3994
+            "ms": 0.1784
           },
-          "semantic": null,
-          "hybrid": null
+          "semantic": {
+            "ids": [
+              "ios-25",
+              "ios-24",
+              "ios-22",
+              "ios-23",
+              "ios-20"
+            ],
+            "rank": 1,
+            "precision": 0.2,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 60.6908
+          },
+          "hybrid": {
+            "ids": [
+              "ios-25",
+              "ios-24",
+              "ios-22",
+              "ios-23",
+              "ios-20"
+            ],
+            "rank": 1,
+            "precision": 0.2,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 60.6834
+          }
         },
         {
           "language": "en",
@@ -1612,10 +3404,40 @@
             "rr": 1,
             "roleAccuracy": 1,
             "levelAccuracy": 1,
-            "ms": 0.0321
+            "ms": 0.0913
           },
-          "semantic": null,
-          "hybrid": null
+          "semantic": {
+            "ids": [
+              "ios-25",
+              "ios-24",
+              "ios-22",
+              "ios-23",
+              "ios-20"
+            ],
+            "rank": 1,
+            "precision": 0.2,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 55.7985
+          },
+          "hybrid": {
+            "ids": [
+              "ios-25",
+              "ios-24",
+              "ios-22",
+              "ios-23",
+              "ios-20"
+            ],
+            "rank": 1,
+            "precision": 0.2,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 55.7966
+          }
         }
       ]
     },
@@ -1645,10 +3467,40 @@
             "rr": 1,
             "roleAccuracy": 1,
             "levelAccuracy": 1,
-            "ms": 0.0438
+            "ms": 0.1853
           },
-          "semantic": null,
-          "hybrid": null
+          "semantic": {
+            "ids": [
+              "devops-06",
+              "devops-01",
+              "devops-05",
+              "devops-02",
+              "devops-04"
+            ],
+            "rank": 1,
+            "precision": 0.4,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 57.5938
+          },
+          "hybrid": {
+            "ids": [
+              "devops-06",
+              "devops-01",
+              "devops-05",
+              "devops-02",
+              "devops-04"
+            ],
+            "rank": 1,
+            "precision": 0.4,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 57.5862
+          }
         },
         {
           "language": "en",
@@ -1666,10 +3518,40 @@
             "rr": 1,
             "roleAccuracy": 1,
             "levelAccuracy": 1,
-            "ms": 0.0471
+            "ms": 0.1994
           },
-          "semantic": null,
-          "hybrid": null
+          "semantic": {
+            "ids": [
+              "devops-06",
+              "devops-01",
+              "devops-05",
+              "devops-02",
+              "devops-04"
+            ],
+            "rank": 1,
+            "precision": 0.4,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 59.5746
+          },
+          "hybrid": {
+            "ids": [
+              "devops-06",
+              "devops-01",
+              "devops-05",
+              "devops-02",
+              "devops-04"
+            ],
+            "rank": 1,
+            "precision": 0.4,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 59.6344
+          }
         }
       ]
     },
@@ -1699,10 +3581,40 @@
             "rr": 1,
             "roleAccuracy": 1,
             "levelAccuracy": 1,
-            "ms": 0.0689
+            "ms": 0.1837
           },
-          "semantic": null,
-          "hybrid": null
+          "semantic": {
+            "ids": [
+              "devops-09",
+              "devops-13",
+              "devops-11",
+              "devops-10",
+              "devops-14"
+            ],
+            "rank": 1,
+            "precision": 0.4,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 62.5413
+          },
+          "hybrid": {
+            "ids": [
+              "devops-09",
+              "devops-13",
+              "devops-11",
+              "devops-10",
+              "devops-14"
+            ],
+            "rank": 1,
+            "precision": 0.4,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 62.5341
+          }
         },
         {
           "language": "en",
@@ -1720,10 +3632,40 @@
             "rr": 1,
             "roleAccuracy": 1,
             "levelAccuracy": 1,
-            "ms": 0.0276
+            "ms": 0.1574
           },
-          "semantic": null,
-          "hybrid": null
+          "semantic": {
+            "ids": [
+              "devops-09",
+              "devops-13",
+              "devops-11",
+              "devops-10",
+              "devops-14"
+            ],
+            "rank": 1,
+            "precision": 0.4,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 59.1304
+          },
+          "hybrid": {
+            "ids": [
+              "devops-09",
+              "devops-13",
+              "devops-11",
+              "devops-10",
+              "devops-14"
+            ],
+            "rank": 1,
+            "precision": 0.4,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 59.126
+          }
         }
       ]
     },
@@ -1752,10 +3694,40 @@
             "rr": 1,
             "roleAccuracy": 1,
             "levelAccuracy": 1,
-            "ms": 0.0577
+            "ms": 0.2322
           },
-          "semantic": null,
-          "hybrid": null
+          "semantic": {
+            "ids": [
+              "devops-18",
+              "devops-21",
+              "devops-25",
+              "devops-24",
+              "devops-20"
+            ],
+            "rank": 1,
+            "precision": 0.2,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 64.7767
+          },
+          "hybrid": {
+            "ids": [
+              "devops-18",
+              "devops-21",
+              "devops-25",
+              "devops-24",
+              "devops-20"
+            ],
+            "rank": 1,
+            "precision": 0.2,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 64.7694
+          }
         },
         {
           "language": "en",
@@ -1773,10 +3745,40 @@
             "rr": 1,
             "roleAccuracy": 1,
             "levelAccuracy": 1,
-            "ms": 0.0433
+            "ms": 0.1813
           },
-          "semantic": null,
-          "hybrid": null
+          "semantic": {
+            "ids": [
+              "devops-18",
+              "devops-21",
+              "devops-25",
+              "devops-24",
+              "devops-20"
+            ],
+            "rank": 1,
+            "precision": 0.2,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 51.3915
+          },
+          "hybrid": {
+            "ids": [
+              "devops-18",
+              "devops-21",
+              "devops-25",
+              "devops-24",
+              "devops-20"
+            ],
+            "rank": 1,
+            "precision": 0.2,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 51.3853
+          }
         }
       ]
     },
@@ -1805,10 +3807,40 @@
             "rr": 0.16666666666666666,
             "roleAccuracy": 1,
             "levelAccuracy": 1,
-            "ms": 0.0367
+            "ms": 0.0988
           },
-          "semantic": null,
-          "hybrid": null
+          "semantic": {
+            "ids": [
+              "cloud-06",
+              "cloud-05",
+              "cloud-02",
+              "cloud-03",
+              "cloud-08"
+            ],
+            "rank": 1,
+            "precision": 0.2,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 53.4732
+          },
+          "hybrid": {
+            "ids": [
+              "cloud-06",
+              "cloud-05",
+              "cloud-02",
+              "cloud-03",
+              "cloud-08"
+            ],
+            "rank": 1,
+            "precision": 0.2,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 53.4695
+          }
         },
         {
           "language": "en",
@@ -1826,10 +3858,40 @@
             "rr": 1,
             "roleAccuracy": 1,
             "levelAccuracy": 1,
-            "ms": 0.0263
+            "ms": 0.0947
           },
-          "semantic": null,
-          "hybrid": null
+          "semantic": {
+            "ids": [
+              "cloud-06",
+              "cloud-05",
+              "cloud-02",
+              "cloud-03",
+              "cloud-08"
+            ],
+            "rank": 1,
+            "precision": 0.2,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 50.7388
+          },
+          "hybrid": {
+            "ids": [
+              "cloud-06",
+              "cloud-05",
+              "cloud-02",
+              "cloud-03",
+              "cloud-08"
+            ],
+            "rank": 1,
+            "precision": 0.2,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 50.7364
+          }
         }
       ]
     },
@@ -1858,10 +3920,40 @@
             "rr": 0.16666666666666666,
             "roleAccuracy": 1,
             "levelAccuracy": 1,
-            "ms": 0.037
+            "ms": 0.1048
           },
-          "semantic": null,
-          "hybrid": null
+          "semantic": {
+            "ids": [
+              "cloud-14",
+              "cloud-13",
+              "cloud-17",
+              "cloud-10",
+              "cloud-09"
+            ],
+            "rank": 1,
+            "precision": 0.2,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 49.6888
+          },
+          "hybrid": {
+            "ids": [
+              "cloud-14",
+              "cloud-13",
+              "cloud-17",
+              "cloud-10",
+              "cloud-09"
+            ],
+            "rank": 1,
+            "precision": 0.2,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 49.6841
+          }
         },
         {
           "language": "en",
@@ -1879,10 +3971,40 @@
             "rr": 1,
             "roleAccuracy": 1,
             "levelAccuracy": 1,
-            "ms": 0.0281
+            "ms": 0.106
           },
-          "semantic": null,
-          "hybrid": null
+          "semantic": {
+            "ids": [
+              "cloud-14",
+              "cloud-13",
+              "cloud-17",
+              "cloud-10",
+              "cloud-09"
+            ],
+            "rank": 1,
+            "precision": 0.2,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 49.126
+          },
+          "hybrid": {
+            "ids": [
+              "cloud-14",
+              "cloud-13",
+              "cloud-17",
+              "cloud-10",
+              "cloud-09"
+            ],
+            "rank": 1,
+            "precision": 0.2,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 49.1225
+          }
         }
       ]
     },
@@ -1911,10 +4033,40 @@
             "rr": 0.125,
             "roleAccuracy": 1,
             "levelAccuracy": 1,
-            "ms": 0.0522
+            "ms": 0.1688
           },
-          "semantic": null,
-          "hybrid": null
+          "semantic": {
+            "ids": [
+              "cloud-24",
+              "cloud-21",
+              "cloud-19",
+              "cloud-25",
+              "cloud-23"
+            ],
+            "rank": 1,
+            "precision": 0.2,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 50.2527
+          },
+          "hybrid": {
+            "ids": [
+              "cloud-24",
+              "cloud-21",
+              "cloud-25",
+              "cloud-19",
+              "cloud-23"
+            ],
+            "rank": 1,
+            "precision": 0.2,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 50.2463
+          }
         },
         {
           "language": "en",
@@ -1932,10 +4084,40 @@
             "rr": 1,
             "roleAccuracy": 1,
             "levelAccuracy": 1,
-            "ms": 0.0343
+            "ms": 0.1093
           },
-          "semantic": null,
-          "hybrid": null
+          "semantic": {
+            "ids": [
+              "cloud-24",
+              "cloud-21",
+              "cloud-25",
+              "cloud-19",
+              "cloud-23"
+            ],
+            "rank": 1,
+            "precision": 0.2,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 50.1774
+          },
+          "hybrid": {
+            "ids": [
+              "cloud-24",
+              "cloud-25",
+              "cloud-21",
+              "cloud-19",
+              "cloud-23"
+            ],
+            "rank": 1,
+            "precision": 0.2,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 50.1798
+          }
         }
       ]
     },
@@ -1964,10 +4146,40 @@
             "rr": 0.2,
             "roleAccuracy": 1,
             "levelAccuracy": 1,
-            "ms": 0.9455
+            "ms": 3.2336
           },
-          "semantic": null,
-          "hybrid": null
+          "semantic": {
+            "ids": [
+              "dataeng-05",
+              "dataeng-08",
+              "dataeng-03",
+              "dataeng-04",
+              "dataeng-01"
+            ],
+            "rank": 1,
+            "precision": 0.2,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 54.3765
+          },
+          "hybrid": {
+            "ids": [
+              "dataeng-05",
+              "dataeng-08",
+              "dataeng-03",
+              "dataeng-04",
+              "dataeng-01"
+            ],
+            "rank": 1,
+            "precision": 0.2,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 53.3215
+          }
         },
         {
           "language": "en",
@@ -1985,10 +4197,40 @@
             "rr": 1,
             "roleAccuracy": 1,
             "levelAccuracy": 1,
-            "ms": 0.0454
+            "ms": 0.1726
           },
-          "semantic": null,
-          "hybrid": null
+          "semantic": {
+            "ids": [
+              "dataeng-05",
+              "dataeng-08",
+              "dataeng-03",
+              "dataeng-04",
+              "dataeng-01"
+            ],
+            "rank": 1,
+            "precision": 0.2,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 58.3891
+          },
+          "hybrid": {
+            "ids": [
+              "dataeng-05",
+              "dataeng-08",
+              "dataeng-03",
+              "dataeng-04",
+              "dataeng-01"
+            ],
+            "rank": 1,
+            "precision": 0.2,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 58.3838
+          }
         }
       ]
     },
@@ -2017,10 +4259,40 @@
             "rr": 0.25,
             "roleAccuracy": 1,
             "levelAccuracy": 1,
-            "ms": 0.056
+            "ms": 0.1875
           },
-          "semantic": null,
-          "hybrid": null
+          "semantic": {
+            "ids": [
+              "dataeng-10",
+              "dataeng-17",
+              "dataeng-14",
+              "dataeng-15",
+              "dataeng-16"
+            ],
+            "rank": 1,
+            "precision": 0.2,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 59.6287
+          },
+          "hybrid": {
+            "ids": [
+              "dataeng-10",
+              "dataeng-17",
+              "dataeng-14",
+              "dataeng-15",
+              "dataeng-11"
+            ],
+            "rank": 1,
+            "precision": 0.2,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 59.6196
+          }
         },
         {
           "language": "en",
@@ -2038,10 +4310,40 @@
             "rr": 1,
             "roleAccuracy": 1,
             "levelAccuracy": 1,
-            "ms": 0.0448
+            "ms": 0.1455
           },
-          "semantic": null,
-          "hybrid": null
+          "semantic": {
+            "ids": [
+              "dataeng-10",
+              "dataeng-17",
+              "dataeng-14",
+              "dataeng-15",
+              "dataeng-16"
+            ],
+            "rank": 1,
+            "precision": 0.2,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 60.1317
+          },
+          "hybrid": {
+            "ids": [
+              "dataeng-10",
+              "dataeng-17",
+              "dataeng-14",
+              "dataeng-15",
+              "dataeng-11"
+            ],
+            "rank": 1,
+            "precision": 0.2,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 60.1202
+          }
         }
       ]
     },
@@ -2071,10 +4373,40 @@
             "rr": 1,
             "roleAccuracy": 1,
             "levelAccuracy": 1,
-            "ms": 0.0343
+            "ms": 0.1679
           },
-          "semantic": null,
-          "hybrid": null
+          "semantic": {
+            "ids": [
+              "dataeng-23",
+              "dataeng-18",
+              "dataeng-24",
+              "dataeng-19",
+              "dataeng-22"
+            ],
+            "rank": 1,
+            "precision": 0.4,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 62.2655
+          },
+          "hybrid": {
+            "ids": [
+              "dataeng-23",
+              "dataeng-18",
+              "dataeng-24",
+              "dataeng-19",
+              "dataeng-22"
+            ],
+            "rank": 1,
+            "precision": 0.4,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 62.2511
+          }
         },
         {
           "language": "en",
@@ -2092,10 +4424,40 @@
             "rr": 1,
             "roleAccuracy": 1,
             "levelAccuracy": 1,
-            "ms": 0.027
+            "ms": 0.1252
           },
-          "semantic": null,
-          "hybrid": null
+          "semantic": {
+            "ids": [
+              "dataeng-23",
+              "dataeng-18",
+              "dataeng-24",
+              "dataeng-19",
+              "dataeng-22"
+            ],
+            "rank": 1,
+            "precision": 0.4,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 57.7967
+          },
+          "hybrid": {
+            "ids": [
+              "dataeng-23",
+              "dataeng-18",
+              "dataeng-24",
+              "dataeng-19",
+              "dataeng-22"
+            ],
+            "rank": 1,
+            "precision": 0.4,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 57.7823
+          }
         }
       ]
     },
@@ -2124,10 +4486,40 @@
             "rr": 0.14285714285714285,
             "roleAccuracy": 1,
             "levelAccuracy": 1,
-            "ms": 0.027
+            "ms": 0.1903
           },
-          "semantic": null,
-          "hybrid": null
+          "semantic": {
+            "ids": [
+              "datasci-07",
+              "datasci-05",
+              "datasci-06",
+              "datasci-03",
+              "datasci-01"
+            ],
+            "rank": 1,
+            "precision": 0.2,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 60.3817
+          },
+          "hybrid": {
+            "ids": [
+              "datasci-07",
+              "datasci-05",
+              "datasci-06",
+              "datasci-03",
+              "datasci-01"
+            ],
+            "rank": 1,
+            "precision": 0.2,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 60.3746
+          }
         },
         {
           "language": "en",
@@ -2145,10 +4537,40 @@
             "rr": 1,
             "roleAccuracy": 1,
             "levelAccuracy": 1,
-            "ms": 0.046
+            "ms": 0.1328
           },
-          "semantic": null,
-          "hybrid": null
+          "semantic": {
+            "ids": [
+              "datasci-07",
+              "datasci-05",
+              "datasci-06",
+              "datasci-03",
+              "datasci-01"
+            ],
+            "rank": 1,
+            "precision": 0.2,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 61.7126
+          },
+          "hybrid": {
+            "ids": [
+              "datasci-07",
+              "datasci-05",
+              "datasci-06",
+              "datasci-03",
+              "datasci-01"
+            ],
+            "rank": 1,
+            "precision": 0.2,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 61.7086
+          }
         }
       ]
     },
@@ -2177,10 +4599,40 @@
             "rr": 0.25,
             "roleAccuracy": 1,
             "levelAccuracy": 1,
-            "ms": 0.0537
+            "ms": 0.177
           },
-          "semantic": null,
-          "hybrid": null
+          "semantic": {
+            "ids": [
+              "datasci-12",
+              "datasci-11",
+              "datasci-16",
+              "datasci-17",
+              "datasci-14"
+            ],
+            "rank": 1,
+            "precision": 0.2,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 61.9215
+          },
+          "hybrid": {
+            "ids": [
+              "datasci-12",
+              "datasci-11",
+              "datasci-16",
+              "datasci-17",
+              "datasci-14"
+            ],
+            "rank": 1,
+            "precision": 0.2,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 61.9164
+          }
         },
         {
           "language": "en",
@@ -2198,10 +4650,40 @@
             "rr": 1,
             "roleAccuracy": 1,
             "levelAccuracy": 1,
-            "ms": 0.028
+            "ms": 0.108
           },
-          "semantic": null,
-          "hybrid": null
+          "semantic": {
+            "ids": [
+              "datasci-12",
+              "datasci-11",
+              "datasci-16",
+              "datasci-17",
+              "datasci-14"
+            ],
+            "rank": 1,
+            "precision": 0.2,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 61.817
+          },
+          "hybrid": {
+            "ids": [
+              "datasci-12",
+              "datasci-11",
+              "datasci-16",
+              "datasci-17",
+              "datasci-14"
+            ],
+            "rank": 1,
+            "precision": 0.2,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 61.8145
+          }
         }
       ]
     },
@@ -2230,10 +4712,40 @@
             "rr": 0.5,
             "roleAccuracy": 1,
             "levelAccuracy": 1,
-            "ms": 0.039
+            "ms": 0.2164
           },
-          "semantic": null,
-          "hybrid": null
+          "semantic": {
+            "ids": [
+              "datasci-19",
+              "datasci-18",
+              "datasci-24",
+              "datasci-25",
+              "datasci-22"
+            ],
+            "rank": 1,
+            "precision": 0.2,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 58.04
+          },
+          "hybrid": {
+            "ids": [
+              "datasci-19",
+              "datasci-18",
+              "datasci-24",
+              "datasci-25",
+              "datasci-22"
+            ],
+            "rank": 1,
+            "precision": 0.2,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 58.0241
+          }
         },
         {
           "language": "en",
@@ -2251,10 +4763,40 @@
             "rr": 1,
             "roleAccuracy": 1,
             "levelAccuracy": 1,
-            "ms": 0.034
+            "ms": 0.1634
           },
-          "semantic": null,
-          "hybrid": null
+          "semantic": {
+            "ids": [
+              "datasci-19",
+              "datasci-18",
+              "datasci-24",
+              "datasci-25",
+              "datasci-22"
+            ],
+            "rank": 1,
+            "precision": 0.2,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 60.7893
+          },
+          "hybrid": {
+            "ids": [
+              "datasci-19",
+              "datasci-18",
+              "datasci-24",
+              "datasci-25",
+              "datasci-22"
+            ],
+            "rank": 1,
+            "precision": 0.2,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 60.7868
+          }
         }
       ]
     },
@@ -2283,10 +4825,40 @@
             "rr": 0.5,
             "roleAccuracy": 1,
             "levelAccuracy": 1,
-            "ms": 0.0535
+            "ms": 0.1717
           },
-          "semantic": null,
-          "hybrid": null
+          "semantic": {
+            "ids": [
+              "ai-02",
+              "ai-04",
+              "ai-08",
+              "ai-01",
+              "ai-05"
+            ],
+            "rank": 1,
+            "precision": 0.2,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 60.2829
+          },
+          "hybrid": {
+            "ids": [
+              "ai-02",
+              "ai-04",
+              "ai-08",
+              "ai-01",
+              "ai-05"
+            ],
+            "rank": 1,
+            "precision": 0.2,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 60.3227
+          }
         },
         {
           "language": "en",
@@ -2304,10 +4876,40 @@
             "rr": 1,
             "roleAccuracy": 1,
             "levelAccuracy": 1,
-            "ms": 0.041
+            "ms": 0.1937
           },
-          "semantic": null,
-          "hybrid": null
+          "semantic": {
+            "ids": [
+              "ai-02",
+              "ai-04",
+              "ai-08",
+              "ai-01",
+              "ai-05"
+            ],
+            "rank": 1,
+            "precision": 0.2,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 59.9549
+          },
+          "hybrid": {
+            "ids": [
+              "ai-02",
+              "ai-04",
+              "ai-08",
+              "ai-01",
+              "ai-05"
+            ],
+            "rank": 1,
+            "precision": 0.2,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 59.9424
+          }
         }
       ]
     },
@@ -2337,10 +4939,40 @@
             "rr": 0.2,
             "roleAccuracy": 1,
             "levelAccuracy": 1,
-            "ms": 0.0477
+            "ms": 0.1305
           },
-          "semantic": null,
-          "hybrid": null
+          "semantic": {
+            "ids": [
+              "ai-09",
+              "ai-16",
+              "ai-17",
+              "ai-11",
+              "ai-15"
+            ],
+            "rank": 1,
+            "precision": 0.4,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 61.7649
+          },
+          "hybrid": {
+            "ids": [
+              "ai-09",
+              "ai-16",
+              "ai-17",
+              "ai-11",
+              "ai-13"
+            ],
+            "rank": 1,
+            "precision": 0.4,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 61.7592
+          }
         },
         {
           "language": "en",
@@ -2358,10 +4990,40 @@
             "rr": 1,
             "roleAccuracy": 1,
             "levelAccuracy": 1,
-            "ms": 0.0333
+            "ms": 0.1053
           },
-          "semantic": null,
-          "hybrid": null
+          "semantic": {
+            "ids": [
+              "ai-16",
+              "ai-09",
+              "ai-11",
+              "ai-17",
+              "ai-15"
+            ],
+            "rank": 1,
+            "precision": 0.4,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 56.2202
+          },
+          "hybrid": {
+            "ids": [
+              "ai-16",
+              "ai-09",
+              "ai-11",
+              "ai-17",
+              "ai-15"
+            ],
+            "rank": 1,
+            "precision": 0.4,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 56.2192
+          }
         }
       ]
     },
@@ -2392,10 +5054,40 @@
             "rr": 1,
             "roleAccuracy": 1,
             "levelAccuracy": 1,
-            "ms": 0.0285
+            "ms": 0.1455
           },
-          "semantic": null,
-          "hybrid": null
+          "semantic": {
+            "ids": [
+              "ai-18",
+              "ai-19",
+              "ai-24",
+              "ai-22",
+              "ai-23"
+            ],
+            "rank": 1,
+            "precision": 0.6,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 58.5945
+          },
+          "hybrid": {
+            "ids": [
+              "ai-18",
+              "ai-19",
+              "ai-24",
+              "ai-22",
+              "ai-23"
+            ],
+            "rank": 1,
+            "precision": 0.6,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 58.591
+          }
         },
         {
           "language": "en",
@@ -2413,10 +5105,40 @@
             "rr": 1,
             "roleAccuracy": 1,
             "levelAccuracy": 1,
-            "ms": 0.0427
+            "ms": 0.1429
           },
-          "semantic": null,
-          "hybrid": null
+          "semantic": {
+            "ids": [
+              "ai-18",
+              "ai-19",
+              "ai-24",
+              "ai-22",
+              "ai-23"
+            ],
+            "rank": 1,
+            "precision": 0.6,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 58.5834
+          },
+          "hybrid": {
+            "ids": [
+              "ai-18",
+              "ai-19",
+              "ai-24",
+              "ai-22",
+              "ai-23"
+            ],
+            "rank": 1,
+            "precision": 0.6,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 58.58
+          }
         }
       ]
     },
@@ -2445,10 +5167,40 @@
             "rr": 0.14285714285714285,
             "roleAccuracy": 1,
             "levelAccuracy": 1,
-            "ms": 0.0413
+            "ms": 0.1594
           },
-          "semantic": null,
-          "hybrid": null
+          "semantic": {
+            "ids": [
+              "ml-07",
+              "ml-03",
+              "ml-01",
+              "ml-06",
+              "ml-08"
+            ],
+            "rank": 1,
+            "precision": 0.2,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 59.2747
+          },
+          "hybrid": {
+            "ids": [
+              "ml-07",
+              "ml-03",
+              "ml-01",
+              "ml-06",
+              "ml-08"
+            ],
+            "rank": 1,
+            "precision": 0.2,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 59.2702
+          }
         },
         {
           "language": "en",
@@ -2466,10 +5218,40 @@
             "rr": 1,
             "roleAccuracy": 1,
             "levelAccuracy": 1,
-            "ms": 0.088
+            "ms": 0.1425
           },
-          "semantic": null,
-          "hybrid": null
+          "semantic": {
+            "ids": [
+              "ml-03",
+              "ml-01",
+              "ml-07",
+              "ml-06",
+              "ml-02"
+            ],
+            "rank": 3,
+            "precision": 0.2,
+            "recall": 1,
+            "rr": 0.3333333333333333,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 62.1464
+          },
+          "hybrid": {
+            "ids": [
+              "ml-07",
+              "ml-03",
+              "ml-01",
+              "ml-06",
+              "ml-02"
+            ],
+            "rank": 1,
+            "precision": 0.2,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 62.1422
+          }
         }
       ]
     },
@@ -2498,10 +5280,40 @@
             "rr": 0.125,
             "roleAccuracy": 1,
             "levelAccuracy": 1,
-            "ms": 0.0601
+            "ms": 0.1229
           },
-          "semantic": null,
-          "hybrid": null
+          "semantic": {
+            "ids": [
+              "ml-16",
+              "ml-10",
+              "ml-17",
+              "ml-14",
+              "ml-15"
+            ],
+            "rank": 1,
+            "precision": 0.2,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 62.015
+          },
+          "hybrid": {
+            "ids": [
+              "ml-16",
+              "ml-10",
+              "ml-17",
+              "ml-14",
+              "ml-15"
+            ],
+            "rank": 1,
+            "precision": 0.2,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 62.0105
+          }
         },
         {
           "language": "en",
@@ -2519,10 +5331,40 @@
             "rr": 1,
             "roleAccuracy": 1,
             "levelAccuracy": 1,
-            "ms": 0.0319
+            "ms": 0.2587
           },
-          "semantic": null,
-          "hybrid": null
+          "semantic": {
+            "ids": [
+              "ml-16",
+              "ml-10",
+              "ml-17",
+              "ml-14",
+              "ml-15"
+            ],
+            "rank": 1,
+            "precision": 0.2,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 58.3485
+          },
+          "hybrid": {
+            "ids": [
+              "ml-16",
+              "ml-10",
+              "ml-17",
+              "ml-14",
+              "ml-15"
+            ],
+            "rank": 1,
+            "precision": 0.2,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 58.2562
+          }
         }
       ]
     },
@@ -2552,10 +5394,40 @@
             "rr": 0.25,
             "roleAccuracy": 1,
             "levelAccuracy": 1,
-            "ms": 0.053
+            "ms": 0.1481
           },
-          "semantic": null,
-          "hybrid": null
+          "semantic": {
+            "ids": [
+              "ml-20",
+              "ml-25",
+              "ml-21",
+              "ml-22",
+              "ml-23"
+            ],
+            "rank": 1,
+            "precision": 0.4,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 62.3085
+          },
+          "hybrid": {
+            "ids": [
+              "ml-20",
+              "ml-25",
+              "ml-21",
+              "ml-22",
+              "ml-23"
+            ],
+            "rank": 1,
+            "precision": 0.4,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 62.3031
+          }
         },
         {
           "language": "en",
@@ -2573,10 +5445,40 @@
             "rr": 1,
             "roleAccuracy": 1,
             "levelAccuracy": 1,
-            "ms": 0.0253
+            "ms": 0.1575
           },
-          "semantic": null,
-          "hybrid": null
+          "semantic": {
+            "ids": [
+              "ml-20",
+              "ml-25",
+              "ml-21",
+              "ml-22",
+              "ml-23"
+            ],
+            "rank": 1,
+            "precision": 0.4,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 59.5831
+          },
+          "hybrid": {
+            "ids": [
+              "ml-20",
+              "ml-25",
+              "ml-21",
+              "ml-22",
+              "ml-23"
+            ],
+            "rank": 1,
+            "precision": 0.4,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 59.5802
+          }
         }
       ]
     },
@@ -2605,10 +5507,40 @@
             "rr": 0.2,
             "roleAccuracy": 1,
             "levelAccuracy": 1,
-            "ms": 0.0378
+            "ms": 0.1149
           },
-          "semantic": null,
-          "hybrid": null
+          "semantic": {
+            "ids": [
+              "dba-05",
+              "dba-08",
+              "dba-04",
+              "dba-01",
+              "dba-02"
+            ],
+            "rank": 1,
+            "precision": 0.2,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 62.706
+          },
+          "hybrid": {
+            "ids": [
+              "dba-05",
+              "dba-08",
+              "dba-04",
+              "dba-01",
+              "dba-02"
+            ],
+            "rank": 1,
+            "precision": 0.2,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 62.7108
+          }
         },
         {
           "language": "en",
@@ -2626,10 +5558,40 @@
             "rr": 1,
             "roleAccuracy": 1,
             "levelAccuracy": 1,
-            "ms": 0.0259
+            "ms": 0.1505
           },
-          "semantic": null,
-          "hybrid": null
+          "semantic": {
+            "ids": [
+              "dba-05",
+              "dba-04",
+              "dba-02",
+              "dba-08",
+              "dba-01"
+            ],
+            "rank": 1,
+            "precision": 0.2,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 58.352
+          },
+          "hybrid": {
+            "ids": [
+              "dba-05",
+              "dba-04",
+              "dba-02",
+              "dba-08",
+              "dba-01"
+            ],
+            "rank": 1,
+            "precision": 0.2,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 58.3433
+          }
         }
       ]
     },
@@ -2658,10 +5620,40 @@
             "rr": 0.3333333333333333,
             "roleAccuracy": 1,
             "levelAccuracy": 1,
-            "ms": 0.0361
+            "ms": 0.1033
           },
-          "semantic": null,
-          "hybrid": null
+          "semantic": {
+            "ids": [
+              "dba-11",
+              "dba-16",
+              "dba-15",
+              "dba-13",
+              "dba-09"
+            ],
+            "rank": 1,
+            "precision": 0.2,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 60.7
+          },
+          "hybrid": {
+            "ids": [
+              "dba-11",
+              "dba-16",
+              "dba-15",
+              "dba-13",
+              "dba-09"
+            ],
+            "rank": 1,
+            "precision": 0.2,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 60.6991
+          }
         },
         {
           "language": "en",
@@ -2679,10 +5671,40 @@
             "rr": 1,
             "roleAccuracy": 1,
             "levelAccuracy": 1,
-            "ms": 0.0532
+            "ms": 0.1491
           },
-          "semantic": null,
-          "hybrid": null
+          "semantic": {
+            "ids": [
+              "dba-11",
+              "dba-16",
+              "dba-15",
+              "dba-13",
+              "dba-09"
+            ],
+            "rank": 1,
+            "precision": 0.2,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 54.9147
+          },
+          "hybrid": {
+            "ids": [
+              "dba-11",
+              "dba-16",
+              "dba-15",
+              "dba-13",
+              "dba-09"
+            ],
+            "rank": 1,
+            "precision": 0.2,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 54.912
+          }
         }
       ]
     },
@@ -2711,10 +5733,40 @@
             "rr": 1,
             "roleAccuracy": 1,
             "levelAccuracy": 1,
-            "ms": 0.0554
+            "ms": 0.1475
           },
-          "semantic": null,
-          "hybrid": null
+          "semantic": {
+            "ids": [
+              "dba-20",
+              "dba-22",
+              "dba-25",
+              "dba-19",
+              "dba-23"
+            ],
+            "rank": 1,
+            "precision": 0.2,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 58.216
+          },
+          "hybrid": {
+            "ids": [
+              "dba-20",
+              "dba-22",
+              "dba-25",
+              "dba-19",
+              "dba-23"
+            ],
+            "rank": 1,
+            "precision": 0.2,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 58.2223
+          }
         },
         {
           "language": "en",
@@ -2732,10 +5784,40 @@
             "rr": 1,
             "roleAccuracy": 1,
             "levelAccuracy": 1,
-            "ms": 0.0685
+            "ms": 0.1776
           },
-          "semantic": null,
-          "hybrid": null
+          "semantic": {
+            "ids": [
+              "dba-20",
+              "dba-22",
+              "dba-25",
+              "dba-19",
+              "dba-23"
+            ],
+            "rank": 1,
+            "precision": 0.2,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 58.9558
+          },
+          "hybrid": {
+            "ids": [
+              "dba-20",
+              "dba-22",
+              "dba-25",
+              "dba-19",
+              "dba-23"
+            ],
+            "rank": 1,
+            "precision": 0.2,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 58.9505
+          }
         }
       ]
     },
@@ -2764,10 +5846,40 @@
             "rr": 1,
             "roleAccuracy": 1,
             "levelAccuracy": 1,
-            "ms": 0.0507
+            "ms": 0.1455
           },
-          "semantic": null,
-          "hybrid": null
+          "semantic": {
+            "ids": [
+              "qa-06",
+              "qa-03",
+              "qa-08",
+              "qa-04",
+              "qa-01"
+            ],
+            "rank": 1,
+            "precision": 0.2,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 60.074
+          },
+          "hybrid": {
+            "ids": [
+              "qa-06",
+              "qa-03",
+              "qa-08",
+              "qa-04",
+              "qa-01"
+            ],
+            "rank": 1,
+            "precision": 0.2,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 60.0466
+          }
         },
         {
           "language": "en",
@@ -2785,10 +5897,40 @@
             "rr": 1,
             "roleAccuracy": 1,
             "levelAccuracy": 1,
-            "ms": 0.0491
+            "ms": 0.1081
           },
-          "semantic": null,
-          "hybrid": null
+          "semantic": {
+            "ids": [
+              "qa-06",
+              "qa-03",
+              "qa-08",
+              "qa-04",
+              "qa-01"
+            ],
+            "rank": 1,
+            "precision": 0.2,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 61.0003
+          },
+          "hybrid": {
+            "ids": [
+              "qa-06",
+              "qa-03",
+              "qa-08",
+              "qa-04",
+              "qa-01"
+            ],
+            "rank": 1,
+            "precision": 0.2,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 60.9958
+          }
         }
       ]
     },
@@ -2817,10 +5959,40 @@
             "rr": 0.125,
             "roleAccuracy": 1,
             "levelAccuracy": 1,
-            "ms": 0.0334
+            "ms": 0.1608
           },
-          "semantic": null,
-          "hybrid": null
+          "semantic": {
+            "ids": [
+              "qa-15",
+              "qa-10",
+              "qa-17",
+              "qa-09",
+              "qa-16"
+            ],
+            "rank": 1,
+            "precision": 0.2,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 61.6511
+          },
+          "hybrid": {
+            "ids": [
+              "qa-15",
+              "qa-17",
+              "qa-10",
+              "qa-09",
+              "qa-16"
+            ],
+            "rank": 1,
+            "precision": 0.2,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 61.6438
+          }
         },
         {
           "language": "en",
@@ -2838,10 +6010,40 @@
             "rr": 1,
             "roleAccuracy": 1,
             "levelAccuracy": 1,
-            "ms": 0.0312
+            "ms": 0.1743
           },
-          "semantic": null,
-          "hybrid": null
+          "semantic": {
+            "ids": [
+              "qa-15",
+              "qa-10",
+              "qa-17",
+              "qa-09",
+              "qa-16"
+            ],
+            "rank": 1,
+            "precision": 0.2,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 60.3054
+          },
+          "hybrid": {
+            "ids": [
+              "qa-15",
+              "qa-17",
+              "qa-10",
+              "qa-09",
+              "qa-16"
+            ],
+            "rank": 1,
+            "precision": 0.2,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 60.3015
+          }
         }
       ]
     },
@@ -2870,10 +6072,40 @@
             "rr": 0.3333333333333333,
             "roleAccuracy": 1,
             "levelAccuracy": 1,
-            "ms": 0.0274
+            "ms": 0.1593
           },
-          "semantic": null,
-          "hybrid": null
+          "semantic": {
+            "ids": [
+              "qa-18",
+              "qa-20",
+              "qa-21",
+              "qa-19",
+              "qa-24"
+            ],
+            "rank": 1,
+            "precision": 0.2,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 59.1427
+          },
+          "hybrid": {
+            "ids": [
+              "qa-18",
+              "qa-20",
+              "qa-21",
+              "qa-23",
+              "qa-19"
+            ],
+            "rank": 1,
+            "precision": 0.2,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 59.1392
+          }
         },
         {
           "language": "en",
@@ -2891,10 +6123,40 @@
             "rr": 1,
             "roleAccuracy": 1,
             "levelAccuracy": 1,
-            "ms": 0.0371
+            "ms": 0.1834
           },
-          "semantic": null,
-          "hybrid": null
+          "semantic": {
+            "ids": [
+              "qa-18",
+              "qa-20",
+              "qa-22",
+              "qa-23",
+              "qa-19"
+            ],
+            "rank": 1,
+            "precision": 0.2,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 61.0685
+          },
+          "hybrid": {
+            "ids": [
+              "qa-18",
+              "qa-22",
+              "qa-23",
+              "qa-20",
+              "qa-25"
+            ],
+            "rank": 1,
+            "precision": 0.2,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 61.0585
+          }
         }
       ]
     },
@@ -2923,10 +6185,40 @@
             "rr": 0.25,
             "roleAccuracy": 1,
             "levelAccuracy": 1,
-            "ms": 0.0453
+            "ms": 0.1212
           },
-          "semantic": null,
-          "hybrid": null
+          "semantic": {
+            "ids": [
+              "architect-04",
+              "architect-05",
+              "architect-06",
+              "architect-07",
+              "architect-01"
+            ],
+            "rank": 1,
+            "precision": 0.2,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 59.4048
+          },
+          "hybrid": {
+            "ids": [
+              "architect-04",
+              "architect-05",
+              "architect-06",
+              "architect-07",
+              "architect-01"
+            ],
+            "rank": 1,
+            "precision": 0.2,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 59.4015
+          }
         },
         {
           "language": "en",
@@ -2944,10 +6236,40 @@
             "rr": 1,
             "roleAccuracy": 1,
             "levelAccuracy": 1,
-            "ms": 0.0397
+            "ms": 0.153
           },
-          "semantic": null,
-          "hybrid": null
+          "semantic": {
+            "ids": [
+              "architect-04",
+              "architect-06",
+              "architect-07",
+              "architect-01",
+              "architect-05"
+            ],
+            "rank": 1,
+            "precision": 0.2,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 58.5027
+          },
+          "hybrid": {
+            "ids": [
+              "architect-04",
+              "architect-06",
+              "architect-07",
+              "architect-01",
+              "architect-05"
+            ],
+            "rank": 1,
+            "precision": 0.2,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 58.5
+          }
         }
       ]
     },
@@ -2976,10 +6298,40 @@
             "rr": 0.14285714285714285,
             "roleAccuracy": 1,
             "levelAccuracy": 1,
-            "ms": 0.0827
+            "ms": 0.1426
           },
-          "semantic": null,
-          "hybrid": null
+          "semantic": {
+            "ids": [
+              "architect-13",
+              "architect-14",
+              "architect-15",
+              "architect-17",
+              "architect-10"
+            ],
+            "rank": 1,
+            "precision": 0.2,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 63.3144
+          },
+          "hybrid": {
+            "ids": [
+              "architect-13",
+              "architect-14",
+              "architect-15",
+              "architect-17",
+              "architect-10"
+            ],
+            "rank": 1,
+            "precision": 0.2,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 63.303
+          }
         },
         {
           "language": "en",
@@ -2997,10 +6349,40 @@
             "rr": 1,
             "roleAccuracy": 1,
             "levelAccuracy": 1,
-            "ms": 0.0776
+            "ms": 0.1567
           },
-          "semantic": null,
-          "hybrid": null
+          "semantic": {
+            "ids": [
+              "architect-13",
+              "architect-14",
+              "architect-15",
+              "architect-17",
+              "architect-10"
+            ],
+            "rank": 1,
+            "precision": 0.2,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 69.0703
+          },
+          "hybrid": {
+            "ids": [
+              "architect-13",
+              "architect-14",
+              "architect-15",
+              "architect-17",
+              "architect-10"
+            ],
+            "rank": 1,
+            "precision": 0.2,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 69.065
+          }
         }
       ]
     },
@@ -3029,10 +6411,40 @@
             "rr": 1,
             "roleAccuracy": 1,
             "levelAccuracy": 1,
-            "ms": 0.0938
+            "ms": 0.1848
           },
-          "semantic": null,
-          "hybrid": null
+          "semantic": {
+            "ids": [
+              "architect-19",
+              "architect-20",
+              "architect-23",
+              "architect-25",
+              "architect-22"
+            ],
+            "rank": 1,
+            "precision": 0.2,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 59.3375
+          },
+          "hybrid": {
+            "ids": [
+              "architect-19",
+              "architect-20",
+              "architect-23",
+              "architect-22",
+              "architect-25"
+            ],
+            "rank": 1,
+            "precision": 0.2,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 59.33
+          }
         },
         {
           "language": "en",
@@ -3050,10 +6462,40 @@
             "rr": 0.5,
             "roleAccuracy": 1,
             "levelAccuracy": 1,
-            "ms": 0.091
+            "ms": 0.1445
           },
-          "semantic": null,
-          "hybrid": null
+          "semantic": {
+            "ids": [
+              "architect-19",
+              "architect-20",
+              "architect-23",
+              "architect-25",
+              "architect-22"
+            ],
+            "rank": 1,
+            "precision": 0.2,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 58.4169
+          },
+          "hybrid": {
+            "ids": [
+              "architect-19",
+              "architect-20",
+              "architect-23",
+              "architect-22",
+              "architect-25"
+            ],
+            "rank": 1,
+            "precision": 0.2,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 58.4034
+          }
         }
       ]
     },
@@ -3083,10 +6525,40 @@
             "rr": 0.5,
             "roleAccuracy": 1,
             "levelAccuracy": 1,
-            "ms": 0.0403
+            "ms": 0.1329
           },
-          "semantic": null,
-          "hybrid": null
+          "semantic": {
+            "ids": [
+              "design-08",
+              "design-02",
+              "design-01",
+              "design-06",
+              "design-07"
+            ],
+            "rank": 1,
+            "precision": 0.4,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 58.3578
+          },
+          "hybrid": {
+            "ids": [
+              "design-08",
+              "design-02",
+              "design-01",
+              "design-06",
+              "design-07"
+            ],
+            "rank": 1,
+            "precision": 0.4,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 58.3795
+          }
         },
         {
           "language": "en",
@@ -3104,10 +6576,40 @@
             "rr": 1,
             "roleAccuracy": 1,
             "levelAccuracy": 1,
-            "ms": 0.0302
+            "ms": 0.0886
           },
-          "semantic": null,
-          "hybrid": null
+          "semantic": {
+            "ids": [
+              "design-08",
+              "design-02",
+              "design-01",
+              "design-06",
+              "design-07"
+            ],
+            "rank": 1,
+            "precision": 0.4,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 56.8303
+          },
+          "hybrid": {
+            "ids": [
+              "design-08",
+              "design-02",
+              "design-01",
+              "design-06",
+              "design-07"
+            ],
+            "rank": 1,
+            "precision": 0.4,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 56.8283
+          }
         }
       ]
     },
@@ -3136,10 +6638,40 @@
             "rr": 0.25,
             "roleAccuracy": 1,
             "levelAccuracy": 1,
-            "ms": 0.0728
+            "ms": 0.2021
           },
-          "semantic": null,
-          "hybrid": null
+          "semantic": {
+            "ids": [
+              "design-12",
+              "design-15",
+              "design-13",
+              "design-16",
+              "design-11"
+            ],
+            "rank": 1,
+            "precision": 0.2,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 49.8251
+          },
+          "hybrid": {
+            "ids": [
+              "design-12",
+              "design-15",
+              "design-13",
+              "design-16",
+              "design-11"
+            ],
+            "rank": 1,
+            "precision": 0.2,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 49.837
+          }
         },
         {
           "language": "en",
@@ -3157,10 +6689,40 @@
             "rr": 1,
             "roleAccuracy": 1,
             "levelAccuracy": 1,
-            "ms": 0.1265
+            "ms": 0.1004
           },
-          "semantic": null,
-          "hybrid": null
+          "semantic": {
+            "ids": [
+              "design-12",
+              "design-15",
+              "design-13",
+              "design-16",
+              "design-11"
+            ],
+            "rank": 1,
+            "precision": 0.2,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 50.8187
+          },
+          "hybrid": {
+            "ids": [
+              "design-12",
+              "design-15",
+              "design-13",
+              "design-16",
+              "design-11"
+            ],
+            "rank": 1,
+            "precision": 0.2,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 50.8125
+          }
         }
       ]
     },
@@ -3190,10 +6752,40 @@
             "rr": 1,
             "roleAccuracy": 1,
             "levelAccuracy": 1,
-            "ms": 0.0573
+            "ms": 0.108
           },
-          "semantic": null,
-          "hybrid": null
+          "semantic": {
+            "ids": [
+              "design-22",
+              "design-18",
+              "design-25",
+              "design-23",
+              "design-21"
+            ],
+            "rank": 1,
+            "precision": 0.4,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 53.0743
+          },
+          "hybrid": {
+            "ids": [
+              "design-22",
+              "design-18",
+              "design-25",
+              "design-23",
+              "design-21"
+            ],
+            "rank": 1,
+            "precision": 0.4,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 53.114
+          }
         },
         {
           "language": "en",
@@ -3211,10 +6803,40 @@
             "rr": 1,
             "roleAccuracy": 1,
             "levelAccuracy": 1,
-            "ms": 0.0329
+            "ms": 0.1167
           },
-          "semantic": null,
-          "hybrid": null
+          "semantic": {
+            "ids": [
+              "design-22",
+              "design-18",
+              "design-23",
+              "design-25",
+              "design-21"
+            ],
+            "rank": 1,
+            "precision": 0.4,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 52.9361
+          },
+          "hybrid": {
+            "ids": [
+              "design-22",
+              "design-18",
+              "design-23",
+              "design-25",
+              "design-21"
+            ],
+            "rank": 1,
+            "precision": 0.4,
+            "recall": 1,
+            "rr": 1,
+            "roleAccuracy": 1,
+            "levelAccuracy": 1,
+            "ms": 52.9287
+          }
         }
       ]
     }
