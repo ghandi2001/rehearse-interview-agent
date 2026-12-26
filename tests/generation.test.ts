@@ -191,3 +191,12 @@ test('HR-08 Ask about the response to an obstacle without supplying a remedy', (
   assert.ok(check('با استفاده از چه روشی مشکل را بررسی کردید؟'))
   assert.ok(check('برای بررسی مشکل سرور چه راهی را در نظر گرفتید؟'))
 })
+
+test('TECH-12 Do not presume the technical answer is correct', () => {
+  const result = interview(tech, ['مرجع ورودی تغییر کرد.'])
+  const check = (feedback: string) => validated({ ...comparison, feedback }, result.turns[1],
+    result.turns.slice(0, 1), selectQuestions(tech)[0])
+  assert.equal(check('راهکار شما نادرست است، مقایسه را تکرار کنید.'), null)
+  assert.equal(check('با فرض صحت پاسخ خود، مقایسه را توضیح دهید.'), null)
+  assert.ok(check('برای سنجش درستی مقایسه یک آزمون طراحی کنید.'))
+})

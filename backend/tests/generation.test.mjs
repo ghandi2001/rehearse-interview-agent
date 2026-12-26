@@ -88,3 +88,10 @@ test('HR-08 Ask about the response to an obstacle without supplying a remedy', (
   assert.equal(check('روش حل مشکل از طریق خرید تجهیزات را شرح دهید.'), false)
   assert.equal(check('روش بررسی مشکل را با یک مثال شرح دهید.'), true)
 })
+
+test('TECH-12 Do not presume the technical answer is correct', () => {
+  const check = (follow_up) => validReply({ ...reply, follow_up }, signals)
+  assert.equal(check('چون راه حل شما درست است، مقایسه چه اثری بر رندر دارد؟'), false)
+  assert.equal(check('با توجه به نادرستی روش شما، مقایسه را چطور تغییر می‌دهید؟'), false)
+  assert.equal(check('درستی مقایسهٔ ورودی را چگونه بررسی می‌کنید؟'), true)
+})

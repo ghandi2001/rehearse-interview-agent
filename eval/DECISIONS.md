@@ -1,13 +1,13 @@
 # Interviewer decision log
 
-Each run replays all 44 synthetic cases, including technical mode. The full reply is the evidence. A pass means it matched the case’s stated wording check. See results.json for the regular expressions and exact input strings.
+Each run replays all 45 synthetic cases, including technical mode. The full reply is the evidence. A pass means it matched the case’s stated wording check. See results.json for the regular expressions and exact input strings.
 
 | Version | Passed | Improved vs baseline | Regressed vs baseline | Decision |
 | --- | --- | --- | --- | --- |
 | Baseline | 20 | 0 | 0 | Preserve for comparison |
 | Evidence | 31 | 11 | 0 | Keep word boundaries, aliases, optional-skill ordering and evidence cues |
-| Follow-ups | 42 | 22 | 0 | Keep command handling, ownership priority, metric and transferable skill probes |
-| Evidence-safe clarification | 44 | 24 | 0 | Preserve neutral clarification when the résumé has no evidence of a requirement |
+| Follow-ups | 43 | 23 | 0 | Keep command handling, ownership priority, metric and transferable skill probes |
+| Evidence-safe clarification | 45 | 25 | 0 | Preserve neutral clarification when the résumé has no evidence of a requirement |
 
 ## Remaining limitations
 
@@ -892,3 +892,23 @@ These cases guided the implementation. They do not measure performance on unseen
 **Evidence-safe clarification · Pass** “برای حل این مشکل چه کار کردید؟”
 
 **Decision** An obstacle signal establishes neither a remedy nor that it succeeded.
+
+## 45. Do not presume the technical answer is correct · Edge
+
+**Job** "React.memo"
+
+**Résumé** ""
+
+**Answer history** ["مرجع شیء ورودی تغییر می‌کند."] · 4 questions
+
+**Pass condition** Use the local comparison question if the suggestion assumes a correct approach.
+
+**Baseline · Fail** “شرح شغل و رزومه را وارد کنید.”
+
+**Evidence · Fail** “شرح شغل و رزومه را وارد کنید.”
+
+**Follow-ups · Pass** “مقایسهٔ سطحی ورودی‌های قبلی و جدید چه نتیجه‌ای می‌دهد؟”
+
+**Evidence-safe clarification · Pass** “مقایسهٔ سطحی ورودی‌های قبلی و جدید چه نتیجه‌ای می‌دهد؟”
+
+**Decision** A word match supports further inquiry. Only the candidate can explain how to check the approach.

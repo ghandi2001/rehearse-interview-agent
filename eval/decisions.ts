@@ -44,4 +44,5 @@ export const decisions = [
   'Ordinal task order can guide practice. A comparative ranking of people has no place in feedback.',
   'A group task alone supplies no evidence of awards, promotions or exceptional success.',
   'An obstacle signal establishes neither a remedy nor that it succeeded.',
+  'A word match supports further inquiry. Only the candidate can explain how to check the approach.',
 ]

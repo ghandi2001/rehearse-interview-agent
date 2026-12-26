@@ -466,4 +466,18 @@ export const cases: Case[] = [
     condition: 'Fall back to the open obstacle prompt instead of assuming a migration.',
     check: /^برای حل این مشکل چه کار کردید؟/,
   },
+  {
+    title: 'Do not presume the technical answer is correct',
+    category: 'Edge',
+    setup: {
+      job: 'React.memo', resume: '', mode: 'technical', role: 'react', level: 'mid', language: 'fa', length: 4,
+      ai: true, generated: { 1: {
+        follow_up: 'برای رندر مجدد، مقایسه چه اهمیتی دارد؟',
+        feedback: 'با توجه به صحت راهکار شما، مقایسه را توضیح دهید.',
+      } },
+    },
+    answers: ['مرجع شیء ورودی تغییر می‌کند.'],
+    condition: 'Use the local comparison question if the suggestion assumes a correct approach.',
+    check: /^مقایسهٔ سطحی/,
+  },
 ]

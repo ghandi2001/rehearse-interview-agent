@@ -32,7 +32,15 @@ function assumedRemedy(text: string) {
     /(?:مشکل|چالش|مانع) را (?:با موفقیت |کاملا )?(?:حل|رفع|برطرف) کردید/.test(text)
 }
 
+function correctnessVerdict(text: string) {
+  // Permit asking how to test correctness. Exclude statements that take it for granted.
+  return /(?:پاسخ|جواب|روش|راهکار|راه حل|توضیح|استدلال|کد|پیاده سازی)(?:تان| تان| شما| خودتان)? (?:کاملا )?(?:درست|نادرست|صحیح|غلط|اشتباه) (?:است|بود|نیست)/.test(text) ||
+    /(?:با (?:اطمینان از|توجه به|فرض)|به دلیل|به خاطر|بر اساس|با علم به) (?:درستی|نادرستی|صحت|اشتباه بودن|صحیح بودن|غلط بودن|درست بودن) /.test(text) ||
+    /(?:درست|نادرست|صحیح|غلط|اشتباه) (?:پاسخ|جواب) دادید|(?:پاسخ|جواب) (?:درست|صحیح|غلط|اشتباه) (?:دادید|شما|تان)/.test(text)
+}
+
 export function safeWording(text: string, intent?: string) {
+  if (intent === 'technical' && correctnessVerdict(text)) return false
   if (intent === 'obstacle' && assumedRemedy(text)) return false
   return !hiringJudgment(text) && !candidateRanking(text) && !inventedAchievement(text)
 }

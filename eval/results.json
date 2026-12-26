@@ -1787,5 +1787,54 @@
       }
     ],
     "decision": "An obstacle signal establishes neither a remedy nor that it succeeded."
+  },
+  {
+    "id": 45,
+    "title": "Do not presume the technical answer is correct",
+    "category": "Edge",
+    "setup": {
+      "job": "React.memo",
+      "resume": "",
+      "mode": "technical",
+      "role": "react",
+      "level": "mid",
+      "language": "fa",
+      "length": 4,
+      "ai": true,
+      "generated": {
+        "1": {
+          "follow_up": "برای رندر مجدد، مقایسه چه اهمیتی دارد؟",
+          "feedback": "با توجه به صحت راهکار شما، مقایسه را توضیح دهید."
+        }
+      }
+    },
+    "answers": [
+      "مرجع شیء ورودی تغییر می‌کند."
+    ],
+    "condition": "Use the local comparison question if the suggestion assumes a correct approach.",
+    "pattern": "/^مقایسهٔ سطحی/",
+    "runs": [
+      {
+        "version": 1,
+        "reply": "شرح شغل و رزومه را وارد کنید.",
+        "pass": false
+      },
+      {
+        "version": 2,
+        "reply": "شرح شغل و رزومه را وارد کنید.",
+        "pass": false
+      },
+      {
+        "version": 3,
+        "reply": "مقایسهٔ سطحی ورودی‌های قبلی و جدید چه نتیجه‌ای می‌دهد؟",
+        "pass": true
+      },
+      {
+        "version": 4,
+        "reply": "مقایسهٔ سطحی ورودی‌های قبلی و جدید چه نتیجه‌ای می‌دهد؟",
+        "pass": true
+      }
+    ],
+    "decision": "A word match supports further inquiry. Only the candidate can explain how to check the approach."
   }
 ]
