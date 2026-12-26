@@ -24,6 +24,7 @@ services:
       context: .
       dockerfile: backend/Dockerfile
     environment:
+      EMBEDDING_PROVIDER: ${EMBEDDING_PROVIDER:-ollama}
       PGHOST: postgres
       PGUSER: rehearse
       PGDATABASE: rehearse
@@ -42,11 +43,41 @@ services:
       timeout: 4s
       retries: 10
 
+  # Only start the model server explicitly. Interviews read the precomputed vectors.
+  ollama:
+    image: ollama/ollama:latest
+    profiles: ["local-model"]
+    environment:
+      OLLAMA_NO_CLOUD: "1"
+    volumes:
+      - ollama_models:/root/.ollama
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 3s
+      timeout: 5s
+      retries: 20
+
   embeddings:
     image: rehearse-backend:local
+    pull_policy: never
     profiles: ["index"]
     command: ["node", "src/indexQuestions.mjs"]
     environment:
+      EMBEDDING_PROVIDER: ollama
+    depends_on:
+      - qdrant
+    read_only: true
+    init: true
+    restart: "no"
+
+  # Credentials are available only in the explicitly selected cloud job.
+  embeddings-openai:
+    image: rehearse-backend:local
+    pull_policy: never
+    profiles: ["openai-index"]
+    command: ["node", "src/indexQuestions.mjs"]
+    environment:
+      EMBEDDING_PROVIDER: openai
       OPENAI_API_KEY: ${OPENAI_API_KEY:-}
     depends_on:
       - qdrant
@@ -94,6 +125,7 @@ services:
       - coaching:/qdrant/storage
 
 volumes:
+  ollama_models:
   coaching:
   postgres_data:
   postgres_credentials:
