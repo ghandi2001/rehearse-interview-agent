@@ -1,3 +1,4 @@
+import questions from '../src/data/questions.json'
 import type { Setup } from '../src/agent'
 
 type Category = 'Routine' | 'Ambiguous' | 'Edge'
@@ -353,5 +354,24 @@ export const cases: Case[] = [
     answers: ['مرجع ورودی عوض می‌شود'],
     condition: 'Keep the local comparison probe when no database questions are available.',
     check: /مقایسهٔ سطحی/,
+  },
+  {
+    title: 'Persian component performance context selects the memoized child question',
+    category: 'Routine',
+    setup: {
+      job: 'تجربه بهینه‌سازی عملکرد کامپوننت‌ها و جلوگیری از رندرهای غیرضروری',
+      resume: '',
+      mode: 'technical',
+      role: 'react',
+      level: 'mid',
+      length: 4,
+      catalog: questions
+        .filter((q) => ['react-09', 'react-10'].includes(q.id))
+        .map((q) => ({ ...q, semanticScore: q.id === 'react-10' ? 0.93 : 0.3 })),
+    },
+    answers: [],
+    condition:
+      'Use the frozen semantic scores to open with React.memo instead of the earlier useMemo question.',
+    check: /فرزند دارای React\.memo/,
   },
 ]

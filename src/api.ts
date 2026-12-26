@@ -1,3 +1,4 @@
+import { semanticSkills } from './agent/semanticSkills'
 import type { Setup, Result, Turn } from './agent'
 import { resolveRole, type Role } from './agent/roleDetector'
 import { questionById, type Question } from './agent/questionBank'
@@ -68,6 +69,30 @@ export function progressFields(turn: Turn, index: number, catalog?: Question[]) 
   }
 }
 
+type SearchInput = { role: string; level: string; skills: [number, number][] }
+type SearchResponse = { mode: string; scores: Record<string, number> }
+export async function rankedCatalog(
+  setup: Setup,
+  catalog: Question[],
+  search: (body: SearchInput) => Promise<SearchResponse> = (body) => request('retrieval', body),
+) {
+  const role = resolveRole(setup)?.id
+  if (!role) return catalog
+  const skills = semanticSkills(setup.job, setup.resume)
+  if (!skills.length) return catalog
+  try {
+    const { mode, scores } = await search({ role, level: setup.level ?? 'mid', skills })
+    if (
+      mode === 'semantic' &&
+      catalog.every((q) => Number.isFinite(scores[q.id]) && Math.abs(scores[q.id]) <= 1.00001)
+    )
+      return catalog.map((q) => ({ ...q, semanticScore: scores[q.id] }))
+  } catch {
+    // Retrieval is optional. Saving anonymous progress remains available independently.
+  }
+  return catalog
+}
+
 export type SaveState = 'local' | 'connected' | 'saving' | 'saved' | 'offline'
 export async function beginSession(setup: Setup, onStatus: (state: SaveState) => void) {
   const fields = sessionFields(setup)
@@ -96,6 +121,7 @@ export async function beginSession(setup: Setup, onStatus: (state: SaveState) =>
     ) {
       throw Error('Incomplete question set')
     }
+    catalog = await rankedCatalog(setup, catalog)
   }
   const access = await request<Access>('interviews', fields)
   try {

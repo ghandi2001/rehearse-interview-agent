@@ -1,12 +1,12 @@
 # Interviewer decision log
 
-Each run replays all 36 synthetic cases, including technical mode. The full reply is the evidence. A pass means it matched the case’s stated wording check. See results.json for the regular expressions and exact input strings.
+Each run replays all 37 synthetic cases, including technical mode. The full reply is the evidence. A pass means it matched the case’s stated wording check. See results.json for the regular expressions and exact input strings.
 
 | Version | Passed | Improved vs baseline | Regressed vs baseline | Decision |
 | --- | --- | --- | --- | --- |
 | Baseline | 16 | 0 | 0 | Preserve for comparison |
 | Evidence | 27 | 11 | 0 | Keep word boundaries, aliases, optional-skill ordering and evidence cues |
-| Follow-ups | 36 | 20 | 0 | Keep command handling, ownership priority, metric and transferable skill probes |
+| Follow-ups | 37 | 21 | 0 | Keep command handling, ownership priority, metric and transferable skill probes |
 
 ## Remaining limitations
 
@@ -659,3 +659,21 @@ These cases guided the implementation. They do not measure performance on unseen
 **Follow-ups · Pass** “مقایسهٔ سطحی ورودی‌های قبلی و جدید چه نتیجه‌ای می‌دهد؟”
 
 **Decision** Use the bundled role and level when the database returns an empty list. Preserve the existing follow-up logic.
+
+## 37. Persian component performance context selects the memoized child question · Routine
+
+**Job** "تجربه بهینه‌سازی عملکرد کامپوننت‌ها و جلوگیری از رندرهای غیرضروری"
+
+**Résumé** ""
+
+**Answer history** [] · 4 questions
+
+**Pass condition** Use the frozen semantic scores to open with React.memo instead of the earlier useMemo question.
+
+**Baseline · Fail** “شرح شغل و رزومه را وارد کنید.”
+
+**Evidence · Fail** “شرح شغل و رزومه را وارد کنید.”
+
+**Follow-ups · Pass** “چرا فرزند دارای React.memo باز هم رندر می‌شود؟”
+
+**Decision** Literal matching misses the Persian paraphrase. Use the supplied similarity scores while retaining role, level and deterministic replay.

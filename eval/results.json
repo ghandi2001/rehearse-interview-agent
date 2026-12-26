@@ -1194,5 +1194,96 @@
       }
     ],
     "decision": "Use the bundled role and level when the database returns an empty list. Preserve the existing follow-up logic."
+  },
+  {
+    "id": 37,
+    "title": "Persian component performance context selects the memoized child question",
+    "category": "Routine",
+    "setup": {
+      "job": "تجربه بهینه‌سازی عملکرد کامپوننت‌ها و جلوگیری از رندرهای غیرضروری",
+      "resume": "",
+      "mode": "technical",
+      "role": "react",
+      "level": "mid",
+      "length": 4,
+      "catalog": [
+        {
+          "id": "react-09",
+          "role": "react",
+          "level": "mid",
+          "category": "useMemo",
+          "skills": [
+            "useMemo",
+            "useCallback"
+          ],
+          "question_fa": "تفاوت useMemo و useCallback چیست؟",
+          "question_en": "How does useMemo differ from useCallback?",
+          "expected_concepts": [
+            "نتیجه",
+            "تابع"
+          ],
+          "reference_answer_fa": "اولی نتیجه محاسبه و دومی مرجع تابع را تا تغییر وابستگی‌ها حفظ می‌کند.",
+          "follow_ups": [
+            "در این مسئله چطور «نتیجه» را در نظر می‌گیرید؟",
+            "اگر بخواهید نقش «تابع» را به هم‌تیمی خود نشان دهید، چه مثالی می‌زنید؟",
+            "در چه شرایطی باید رویکردتان به «useMemo» را تغییر دهید؟"
+          ],
+          "hint_fa": "یک نمونهٔ واقعی در نظر بگیرید. تغییر «نتیجه» چه اثری روی نتیجه دارد؟",
+          "source": {
+            "dataset": "original"
+          },
+          "reported_frequency": null,
+          "semanticScore": 0.3
+        },
+        {
+          "id": "react-10",
+          "role": "react",
+          "level": "mid",
+          "category": "React.memo",
+          "skills": [
+            "React.memo"
+          ],
+          "question_fa": "چرا فرزند دارای React.memo باز هم رندر می‌شود؟",
+          "question_en": "Why can a memoized child still render?",
+          "expected_concepts": [
+            "مرجع",
+            "مقایسه"
+          ],
+          "reference_answer_fa": "ساختن شیء جدید در والد مرجع ورودی را عوض می‌کند و مقایسه سطحی تغییر را تشخیص می‌دهد.",
+          "follow_ups": [
+            "اگر والد هر بار یک شیء تازه بسازد، مرجع ورودی چه تغییری می‌کند؟",
+            "مقایسهٔ سطحی ورودی‌های قبلی و جدید چه نتیجه‌ای می‌دهد؟",
+            "در چه حالتی هزینهٔ مقایسه از رندر دوباره بیشتر می‌شود؟"
+          ],
+          "hint_fa": "دو بار رندر والد را در نظر بگیرید که هر بار یک شیء تازه با مقادیر یکسان می‌سازد.",
+          "source": {
+            "dataset": "original"
+          },
+          "reported_frequency": null,
+          "semanticScore": 0.93
+        }
+      ]
+    },
+    "answers": [],
+    "condition": "Use the frozen semantic scores to open with React.memo instead of the earlier useMemo question.",
+    "pattern": "/فرزند دارای React\\.memo/",
+    "runs": [
+      {
+        "version": 1,
+        "reply": "شرح شغل و رزومه را وارد کنید.",
+        "pass": false
+      },
+      {
+        "version": 2,
+        "reply": "شرح شغل و رزومه را وارد کنید.",
+        "pass": false
+      },
+      {
+        "version": 3,
+        "reply": "چرا فرزند دارای React.memo باز هم رندر می‌شود؟",
+        "pass": true
+      }
+    ],
+    "decision": "Literal matching misses the Persian paraphrase. Use the supplied similarity scores while retaining role, level and deterministic replay."
   }
 ]

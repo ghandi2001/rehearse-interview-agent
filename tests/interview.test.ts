@@ -184,3 +184,39 @@ test('a failed store leaves local replay usable and stops subsequent writes', as
   assert.equal(requests, 2)
   assert.equal(states.at(-1), 'offline')
 })
+
+test('one private retrieval request fixes the order for replay, including skips', async (t) => {
+  const input = { ...privateSetup, job: 'جلوگیری از رندرهای غیرضروری' }
+  const rows = selectQuestions(input)
+  let searches = 0
+  t.mock.method(globalThis, 'fetch', async (url: string, opts: RequestInit) => {
+    if (url.includes('questions?')) return Response.json(rows)
+    if (url === '/api/retrieval') {
+      searches++
+      const body = JSON.parse(String(opts.body))
+      assert.deepEqual(Object.keys(body).sort(), ['level', 'role', 'skills'])
+      assert.ok(body.skills.flat().every(Number.isInteger))
+      return Response.json({
+        mode: 'semantic',
+        scores: Object.fromEntries(rows.map((q) => [q.id, q.id === 'react-10' ? 0.9 : 0.1])),
+      })
+    }
+    return Response.json({ id: 'session', token: 'example' })
+  })
+  const { catalog } = await beginSession(input, () => {})
+  const result = interview({ ...input, catalog }, ['بعدی'])
+  assert.equal(result.turns[0].questionId, 'react-10')
+  assert.notEqual(result.turns[1].questionId, 'react-10')
+  assert.deepEqual(interview({ ...input, catalog }, ['بعدی']), result)
+  assert.equal(searches, 1)
+})
+test('a search outage does not block the database interview', async (t) => {
+  const rows = selectQuestions(privateSetup)
+  t.mock.method(globalThis, 'fetch', async (url: string) => {
+    if (url.includes('questions?')) return Response.json(rows)
+    if (url === '/api/retrieval') throw Error('offline')
+    return Response.json({ id: 'session', token: 'example' })
+  })
+  const { catalog } = await beginSession(privateSetup, () => {})
+  assert.deepEqual(catalog, rows)
+})

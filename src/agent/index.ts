@@ -13,6 +13,7 @@ export interface Setup {
   level?: Level
   offset?: number
   catalog?: Question[]
+  ranking?: 'keyword' | 'semantic' | 'hybrid'
   availableRoles?: import('./roleDetector').Role[]
   job: string
   resume: string

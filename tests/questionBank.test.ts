@@ -108,3 +108,40 @@ test('API roles can supply extra aliases without mutating local detection', () =
   assert.equal(resolveRole({ ...input, availableRoles })?.id, 'qa')
   assert.equal(resolveRole(input), undefined)
 })
+
+import { semanticSkills } from '../src/agent/semanticSkills'
+test('bilingual aliases yield only weighted known identifiers, with job priority', () => {
+  const keys = [...new Set(questions.flatMap((q) => q.skills))]
+  const skills = semanticSkills('جلوگیری از رندرهای غیرضروری', 'useMemo and Docker')
+  assert.deepEqual(
+    skills.map(([id, w]) => [keys[id], w]),
+    [
+      ['useMemo', 2],
+      ['React.memo', 2],
+      ['Docker', 1],
+    ],
+  )
+  assert.deepEqual(semanticSkills('is with all where select k', ''), [])
+  assert.equal(semanticSkills(keys.join(' '), '').length, 12)
+})
+test('semantic ranking is deterministic, filtered and rotates without duplicates', () => {
+  const setup = { job: '', resume: '', role: 'react', length: 4 }
+  const catalog = questions.map((q) => ({ ...q, semanticScore: q.id === 'react-10' ? 0.9 : 0.1 }))
+  const ranked = selectQuestions({ ...setup, catalog })
+  assert.equal(ranked[0].id, 'react-10')
+  assert.equal(new Set(ranked.map((q) => q.id)).size, 9)
+  assert.ok(ranked.every((q) => q.role === 'react' && q.level === 'mid'))
+  assert.deepEqual(selectQuestions({ ...setup, catalog, offset: 1 }), [...ranked.slice(1), ranked[0]])
+  const baseline = selectQuestions(setup).map((q) => q.id)
+  assert.deepEqual(
+    selectQuestions({ ...setup, catalog, ranking: 'keyword' }).map((q) => q.id),
+    baseline,
+  )
+  assert.deepEqual(
+    selectQuestions({
+      ...setup,
+      catalog: catalog.map((q) => (q.id === 'react-09' ? { ...q, semanticScore: undefined } : q)),
+    }).map((q) => q.id),
+    baseline,
+  )
+})
