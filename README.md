@@ -64,6 +64,7 @@ All endpoints use the app's port. Try the [role list](http://127.0.0.1:8080/api/
 | POST | `/api/retrieval` | Return scores for an eligible question set or signal keyword fallback |
 | POST | `/api/interviews` | Create a session and receive its ID and private token |
 | POST | `/api/interviews/{id}/answers` | Record turn status and keyword matches |
+| POST | `/api/interviews/{id}/generate` | Request a Persian follow-up and suggestion for the latest eligible turn |
 | POST | `/api/interviews/{id}/finish` | Mark the session as finished |
 | GET | `/api/interviews/{id}` | Review recorded turns |
 
@@ -77,6 +78,14 @@ After a reload, the setup screen shows the last session summary. Closing the tab
 - **During retrieval** — Only the role, level and up to 12 numeric skill IDs with weights reach the local search endpoint. These can reveal topics and their source. The service does not save these queries. The browser never sends interview text to OpenAI.
 - **In the database** — Rehearse records the interview type, length, timestamps, and turn status. Technical sessions also include the role, level, question ID, and two keyword-match flags. Each main question and follow-up gets a separate turn. Asking for clarification uses no extra turn.
 - **During an outage** — You can keep practicing with data already on your device. Unsaved changes from that session will not sync later. Start a new session when the service returns to record progress again.
+
+### Optional OpenAI generation
+
+Generation defaults to `INTERVIEW_PROVIDER=disabled`. Keep `EMBEDDING_PROVIDER=ollama`. To enable paid generation, supply a private `INTERVIEW_OPENAI_API_KEY` to the backend through the environment or the ignored `.env`, set `INTERVIEW_PROVIDER=openai` and run `docker compose up -d --build --wait`. Never put the key in a Vite variable. The separate embedding key cannot activate generation. Use the same command after disabling it.
+
+For an authenticated, saved opening the browser sends only `{"turn":1,"intent":"team"}` for practice or `{"turn":1}` for technical mode. GPT-5.4 mini receives fixed instructions, a schema, language, mode and task plus one of six practice intents (team, action, impact, obstacle, gap, vague) or the role, level, curated category, two concept labels and two match flags. No session identifiers, documents, answer text or transcript go to OpenAI. Signals can reveal topics and answer patterns. We use `store: false`. [OpenAI data controls](https://developers.openai.com/api/docs/guides/your-data) describe abuse monitoring retention, normally up to 30 days.
+
+The backend caps output at 200 tokens and waits up to 10 seconds. It issues no automatic retries. Duplicate protection covers the last 4,096 sessions in process memory and resets on restart. Four requests per normal interview cost about $0.0066 with 1,000 input and 200 output tokens each at [published rates](https://developers.openai.com/api/docs/models/gpt-5.4-mini). Actual charges depend on usage.
 
 ## Run locally without a database
 
@@ -116,7 +125,7 @@ The [question bank](src/data/questions.json) contains 500 questions in Persian a
 
 The [source records](src/data/sources.json) document each dataset's pinned revision, filename, license, and adaptations. To trace a question, open the file at that revision and count from the first record after the header as row 1 until you reach `source.row`. The `reported_frequency` field refers to the original report for that company. A null value means the frequency is unknown. Rehearse assigns levels and provides practice answers, hints, and follow-ups. These materials do not represent official company answers.
 
-[Question selection](src/agent/questionBank.ts) filters by role and level, then prioritizes skill matches in the job description, followed by résumé matches and finally reported frequency. [Answer feedback](src/agent/technicalFeedback.ts) matches phrases and selected synonyms. It can miss negation or valid paraphrases and may count a repeated term even when the answer shows little understanding. The interview itself makes no OpenAI requests.
+[Question selection](src/agent/questionBank.ts) filters by role and level, then prioritizes skill matches in the job description, followed by résumé matches and finally reported frequency. [Answer feedback](src/agent/technicalFeedback.ts) matches phrases and selected synonyms. It can miss negation or valid paraphrases and may count a repeated term even when the answer shows little understanding. By default interviews run without OpenAI.
 
 ### Local embeddings with Ollama
 
@@ -168,7 +177,7 @@ The runner uses the local API and never calls OpenAI. It preserves the previous 
 
 The [60 synthetic cases](eval/retrieval.cases.ts) cover every role and level in both Persian and English. Each query has one to three labeled questions among eight or nine eligible candidates. Precision and recall use the first five results. Mean reciprocal rank uses the entire eligible list. Role and level agreement check filter integrity. Cross-language agreement compares the first result for each pair. Timings exclude loading the question bank and include the shared local search for vector methods.
 
-The packaged report has keyword results only. Local model quality remains unmeasured until you install BGE-M3 and run the benchmark. Keyword recall at five was 78.47% overall, 56.94% in Persian and 100% in English. No conclusion about semantic or hybrid quality is possible from this run. These curated examples share vocabulary with the alias list and cannot establish generalization to real résumés.
+The [BGE-M3 report](eval/RETRIEVAL.md) covers 120 of 120 queries. Recall at five was 78.5% for keywords and 100% for both vector methods. Hybrid MRR was 0.996 and mean latency was 61.058 ms. These curated examples share vocabulary with the alias list and cannot establish generalization to real résumés.
 
 ## How Rehearse chooses a follow-up
 

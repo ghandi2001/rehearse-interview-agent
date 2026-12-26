@@ -57,7 +57,7 @@ createServer(async (req, res) => {
       return reply(503, { error: 'Index unavailable' })
     }
   }
-  const session = /^\/api\/interviews(?:\/[a-f0-9-]+(?:\/(answers|finish))?)?$/.test(req.url)
+  const session = /^\/api\/interviews(?:\/[a-f0-9-]+(?:\/(answers|finish|generate))?)?$/.test(req.url)
   const catalog = /^\/api\/(health|roles|skills|questions(?:\/[a-z0-9-]+)?)$/.test(path)
   if (
     process.env.BACKEND_URL &&
@@ -84,7 +84,7 @@ createServer(async (req, res) => {
         method: req.method,
         headers,
         body,
-        signal: AbortSignal.timeout(4000),
+        signal: AbortSignal.timeout(req.url.endsWith('/generate') ? 11000 : 4000),
       })
       res.setHeader('Cache-Control', 'no-store')
       return reply(result.status, await result.json())

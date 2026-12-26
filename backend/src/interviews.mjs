@@ -1,3 +1,5 @@
+import { configured } from './openaiInterviewer.mjs'
+import { generateTurn } from './generation.mjs'
 import { randomBytes, createHash } from 'node:crypto'
 import { transaction } from './database.mjs'
 
@@ -27,7 +29,7 @@ async function create(db, body) {
  VALUES ($1,$2,$3,$4,$5) RETURNING id`,
     [digest(token), mode, role, level, length],
   )
-  return [201, { id: rows[0].id, token }]
+  return [201, { id: rows[0].id, token, generationEnabled: configured() }]
 }
 
 async function record(client, session, body) {
@@ -82,7 +84,7 @@ async function record(client, session, body) {
 
 export async function interviews(db, req, reply) {
   const path = req.url.match(
-    /^\/api\/interviews(?:\/([\da-f]{8}-[\da-f]{4}-[\da-f]{4}-[\da-f]{4}-[\da-f]{12})(?:\/(answers|finish))?)?$/,
+    /^\/api\/interviews(?:\/([\da-f]{8}-[\da-f]{4}-[\da-f]{4}-[\da-f]{4}-[\da-f]{12})(?:\/(answers|finish|generate))?)?$/,
   )
   if (!path) return reply(...missing)
   const [, id, action] = path
@@ -115,6 +117,16 @@ export async function interviews(db, req, reply) {
     const session = rows[0]
     if (!session) return missing
     if (action === 'answers') return record(client, session, body)
+    if (action === 'generate') {
+      const latest = await client.query(
+        `SELECT turn,question_id,follow_up,skipped,matched
+         FROM answers LEFT JOIN evaluations USING (interview_id,turn)
+         WHERE interview_id=$1 ORDER BY turn DESC LIMIT 1`,
+        [id],
+      )
+      // Release the session lock and connection before calling the external service.
+      return () => generateTurn(session, body, latest.rows[0])
+    }
     if (action === 'finish') {
       if (!exact(body, [])) return invalid
       await client.query('UPDATE interviews SET finished_at=COALESCE(finished_at,now()) WHERE id=$1', [
@@ -129,5 +141,5 @@ export async function interviews(db, req, reply) {
     )
     return [200, { ...session, answers: answers.rows }]
   })
-  return reply(...result)
+  return reply(...(typeof result === 'function' ? await result() : result))
 }

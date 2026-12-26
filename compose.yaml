@@ -25,6 +25,11 @@ services:
       dockerfile: backend/Dockerfile
     environment:
       EMBEDDING_PROVIDER: ${EMBEDDING_PROVIDER:-ollama}
+      INTERVIEW_PROVIDER: ${INTERVIEW_PROVIDER:-disabled}
+      INTERVIEW_MODEL: ${INTERVIEW_MODEL:-gpt-5.4-mini}
+      INTERVIEW_MAX_OUTPUT_TOKENS: ${INTERVIEW_MAX_OUTPUT_TOKENS:-200}
+      INTERVIEW_TIMEOUT_MS: ${INTERVIEW_TIMEOUT_MS:-10000}
+      INTERVIEW_OPENAI_API_KEY: ${INTERVIEW_OPENAI_API_KEY:-}
       PGHOST: postgres
       PGUSER: rehearse
       PGDATABASE: rehearse
@@ -70,7 +75,7 @@ services:
     init: true
     restart: "no"
 
-  # Credentials are available only in the explicitly selected cloud job.
+  # Embedding credentials are available only in the explicitly selected cloud job.
   embeddings-openai:
     image: rehearse-backend:local
     pull_policy: never

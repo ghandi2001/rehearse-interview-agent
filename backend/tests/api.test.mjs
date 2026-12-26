@@ -128,3 +128,24 @@ test('retrieval only accepts bounded numeric skill references for known catalog 
   assert.ok(['keyword', 'semantic'].includes(mode))
   assert.deepEqual(Object.keys(scores), mode === 'semantic' ? bank.slice(0, 8).map((q) => q.id) : [])
 })
+
+test('generation requires ownership and the latest eligible answer, even when disabled', async () => {
+  const original = process.env.INTERVIEW_PROVIDER
+  process.env.INTERVIEW_PROVIDER = 'disabled'
+  try {
+    const { id, token } = await (await post('interviews', config)).json()
+    const path = 'interviews/' + id
+    const generate = (body = { turn: 1 }, key = token) => post(path + '/generate', body, key)
+    assert.equal((await generate(undefined, '0'.repeat(64))).status, 404)
+    assert.equal((await generate()).status, 409)
+    assert.equal((await post(path + '/answers', answer, token)).status, 201)
+    assert.equal((await generate({ turn: 1, answer: 'private' })).status, 400)
+    assert.equal((await generate({ turn: 1, matched: [true, true] })).status, 400)
+    assert.equal((await generate()).status, 503)
+    assert.equal((await post(path + '/finish', {}, token)).status, 200)
+    assert.equal((await generate()).status, 409)
+  } finally {
+    if (original === undefined) delete process.env.INTERVIEW_PROVIDER
+    else process.env.INTERVIEW_PROVIDER = original
+  }
+})

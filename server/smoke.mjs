@@ -54,3 +54,23 @@ const { mode, scores } = await (await search(input)).json()
 assert.ok(mode === 'semantic' || mode === 'keyword')
 assert.equal(Object.keys(scores).length, mode === 'semantic' ? 8 : 0)
 console.log('Passed retrieval privacy and response checks.', mode)
+
+// Only create an eligible synthetic answer with generation disabled.
+const post = (path, body, token) => fetch(base + '/api/interviews' + path, {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json', ...(token ? { Authorization: 'Bearer ' + token } : {}) },
+  body: JSON.stringify(body),
+})
+const { id, token, generationEnabled } = await (await post('', { mode: 'practice', role: null, level: null, length: 4 })).json()
+const path = '/' + id + '/generate'
+assert.equal((await post(path, { turn: 1, intent: 'team' })).status, 404)
+assert.equal((await post(path, { turn: 1, answer: 'synthetic' }, token)).status, 400)
+assert.equal((await post(path, { turn: 1, intent: 'team' }, token)).status, 409)
+if (generationEnabled === false) {
+  assert.equal((await post('/' + id + '/answers', {
+    turn: 1, questionId: null, followUp: false, skipped: false, matched: null,
+  }, token)).status, 201)
+  assert.equal((await post(path, { turn: 1, intent: 'team' }, token)).status, 503)
+}
+assert.equal((await post('/' + id + '/finish', {}, token)).status, 200)
+console.log('Generation authentication, field restrictions and eligibility passed.')
