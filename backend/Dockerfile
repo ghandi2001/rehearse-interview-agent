@@ -7,6 +7,7 @@ COPY backend/migrations ./migrations
 COPY backend/tests ./tests
 COPY src/data ../src/data
 COPY eval/technical.results.json ../eval/technical.results.json
+ENV QDRANT_URL=http://qdrant:6333
 USER node
 EXPOSE 3000
 CMD ["node", "src/index.mjs"]

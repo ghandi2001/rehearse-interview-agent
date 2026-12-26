@@ -54,3 +54,31 @@ test('stable point IDs and content fingerprints, no destructive collection chang
   await assert.rejects(client.ensure(questionsIndex), /Incompatible/)
   assert.deepEqual(methods, ['GET'])
 })
+
+import { indexQuestions } from '../src/indexQuestions.mjs'
+test('dry runs, retries and repeated indexing only generate missing or stale vectors', async () => {
+  const points = new Map()
+  const client = {
+    ensure: async () => true,
+    read: async (_, ids) => ids.map((id) => points.get(id)).filter(Boolean),
+    upsert: async (_, batch) => batch.forEach((p) => points.set(p.id, p)),
+  }
+  let calls = 0
+  const opts = {
+    generate: async (input) => {
+      calls++
+      return { tokens: input.length, usd: 0, vectors: input.map(() => [1]) }
+    },
+    log: () => {},
+  }
+  await indexQuestions(client, { ...opts, dry: true })
+  assert.equal(calls, 0)
+  assert.equal((await indexQuestions(client, opts)).written, 716)
+  assert.equal(points.size, 716)
+  const first = calls
+  assert.equal((await indexQuestions(client, opts)).tokens, 0)
+  assert.equal(calls, first)
+  const [point] = points.values()
+  points.set(point.id, { ...point, payload: { fingerprint: 'stale' } })
+  assert.equal((await indexQuestions(client, opts)).written, 1)
+})
