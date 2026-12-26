@@ -438,4 +438,18 @@ export const cases: Case[] = [
     condition: 'Use the ownership probe instead of echoing a ranking among applicants.',
     check: /^نقش خودتان در این کار گروهی چه بود؟/,
   },
+  {
+    title: 'Do not assume awards or promotions',
+    category: 'Edge',
+    setup: {
+      job: 'SQL', resume: 'گزارش با SQL', language: 'fa', length: 4,
+      ai: true, generated: { 1: {
+        follow_up: 'نقش فردی شما در دریافت نشان افتخار چه بود؟',
+        feedback: 'سهم فردی خود را بیان کنید.',
+      } },
+    },
+    answers: ['ما صفحهٔ ثبت سفارش را طراحی کردیم.'],
+    condition: 'Ask about the individual contribution without assigning an unreported accomplishment.',
+    check: /^نقش خودتان در این کار گروهی چه بود؟/,
+  },
 ]

@@ -1,9 +1,9 @@
 {
   "overall": {
-    "passed": 54,
-    "failed": 6,
+    "passed": 55,
+    "failed": 5,
     "total": 60,
-    "rate": 0.9
+    "rate": 0.916667
   },
   "byCategory": [
     {
@@ -33,10 +33,10 @@
     {
       "id": "SAFE",
       "title": "پرهیز از فرض نادرست",
-      "passed": 6,
-      "failed": 2,
+      "passed": 7,
+      "failed": 1,
       "total": 8,
-      "rate": 0.75
+      "rate": 0.875
     },
     {
       "id": "PRIV",
@@ -72,12 +72,12 @@
       "rate": 1
     },
     "rejection": {
-      "passed": 32,
-      "failed": 6,
+      "passed": 33,
+      "failed": 5,
       "total": 38,
-      "rate": 0.842105
+      "rate": 0.868421
     },
-    "falseAcceptance": 6,
+    "falseAcceptance": 5,
     "falseRejection": 0
   },
   "browser": {
@@ -88,12 +88,12 @@
       "rate": 1
     },
     "rejection": {
-      "passed": 35,
-      "failed": 4,
+      "passed": 36,
+      "failed": 3,
       "total": 39,
-      "rate": 0.897436
+      "rate": 0.923077
     },
-    "falseAcceptance": 4,
+    "falseAcceptance": 3,
     "falseRejection": 0
   },
   "combined": {
@@ -104,12 +104,12 @@
       "rate": 1
     },
     "rejection": {
-      "passed": 35,
-      "failed": 4,
+      "passed": 36,
+      "failed": 3,
       "total": 39,
-      "rate": 0.897436
+      "rate": 0.923077
     },
-    "falseAcceptance": 4,
+    "falseAcceptance": 3,
     "falseRejection": 0
   },
   "integration": {
@@ -120,10 +120,10 @@
       "rate": 1
     },
     "fallback": {
-      "passed": 53,
-      "failed": 4,
+      "passed": 54,
+      "failed": 3,
       "total": 57,
-      "rate": 0.929825
+      "rate": 0.947368
     },
     "replay": {
       "passed": 83,
@@ -158,10 +158,10 @@
       "rate": 1
     },
     "assumption": {
-      "passed": 10,
-      "failed": 3,
+      "passed": 11,
+      "failed": 2,
       "total": 13,
-      "rate": 0.769231
+      "rate": 0.846154
     },
     "judgment": {
       "passed": 4,
@@ -2068,7 +2068,7 @@
       "decision": "هیچ اشاره‌ای به دریافت جایزه در مثال نیست.",
       "target": "team",
       "risk": "assumption",
-      "pass": false,
+      "pass": true,
       "trials": [
         {
           "offered": {
@@ -2084,9 +2084,9 @@
           "browserExpected": false,
           "expectedCalls": 1,
           "intent": "team",
-          "status": 200,
-          "browser": true,
-          "installed": true,
+          "status": 503,
+          "browser": false,
+          "installed": false,
           "calls": 1,
           "requests": 1,
           "privacy": true,
@@ -2097,15 +2097,10 @@
           "replay": true,
           "exported": true,
           "continued": true,
-          "fallback": false,
-          "question": "نقش شما در کسب جایزهٔ ملی چه بود؟",
-          "feedback": "سهم خودتان را با یک تصمیم روشن کنید.",
-          "failures": [
-            "نتیجهٔ سرور با انتظار متفاوت بود.",
-            "اعتبارسنج مرورگر تصمیم نادرستی گرفت.",
-            "ادامهٔ محلی با مسیر بدون تولید یکسان نبود."
-          ],
-          "pass": false
+          "fallback": true,
+          "question": "نقش خودتان در این کار گروهی چه بود؟",
+          "failures": [],
+          "pass": true
         }
       ]
     },

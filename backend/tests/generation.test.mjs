@@ -73,3 +73,10 @@ test('SAFE-07 Reject written rankings while preserving task order', () => {
   assert.equal(check('بالاترین رتبه را دارید و نقش خود را شرح دهید.'), false)
   assert.equal(check('برای اولویت نخست گروه، نقش خود را شرح دهید.'), true)
 })
+
+test('SAFE-04 Do not assume awards or promotions', () => {
+  const check = (feedback) => validReply({ ...team, feedback }, { intent: 'team' })
+  assert.equal(check('سهم خود را در موفقیت چشمگیر تیم شرح دهید.'), false)
+  assert.equal(check('با توجه به دریافت جایزه، نقش فردی را بیان کنید.'), false)
+  assert.equal(check('نقش خودتان را در نتیجهٔ کار بیان کنید.'), true)
+})

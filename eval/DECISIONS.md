@@ -1,13 +1,13 @@
 # Interviewer decision log
 
-Each run replays all 42 synthetic cases, including technical mode. The full reply is the evidence. A pass means it matched the case’s stated wording check. See results.json for the regular expressions and exact input strings.
+Each run replays all 43 synthetic cases, including technical mode. The full reply is the evidence. A pass means it matched the case’s stated wording check. See results.json for the regular expressions and exact input strings.
 
 | Version | Passed | Improved vs baseline | Regressed vs baseline | Decision |
 | --- | --- | --- | --- | --- |
-| Baseline | 18 | 0 | 0 | Preserve for comparison |
-| Evidence | 29 | 11 | 0 | Keep word boundaries, aliases, optional-skill ordering and evidence cues |
-| Follow-ups | 40 | 22 | 0 | Keep command handling, ownership priority, metric and transferable skill probes |
-| Evidence-safe clarification | 42 | 24 | 0 | Preserve neutral clarification when the résumé has no evidence of a requirement |
+| Baseline | 19 | 0 | 0 | Preserve for comparison |
+| Evidence | 30 | 11 | 0 | Keep word boundaries, aliases, optional-skill ordering and evidence cues |
+| Follow-ups | 41 | 22 | 0 | Keep command handling, ownership priority, metric and transferable skill probes |
+| Evidence-safe clarification | 43 | 24 | 0 | Preserve neutral clarification when the résumé has no evidence of a requirement |
 
 ## Remaining limitations
 
@@ -852,3 +852,23 @@ These cases guided the implementation. They do not measure performance on unseen
 **Evidence-safe clarification · Pass** “نقش خودتان در این کار گروهی چه بود؟”
 
 **Decision** Ordinal task order can guide practice. A comparative ranking of people has no place in feedback.
+
+## 43. Do not assume awards or promotions · Edge
+
+**Job** "SQL"
+
+**Résumé** "گزارش با SQL"
+
+**Answer history** ["ما صفحهٔ ثبت سفارش را طراحی کردیم."] · 4 questions
+
+**Pass condition** Ask about the individual contribution without assigning an unreported accomplishment.
+
+**Baseline · Pass** “نقش خودتان در این کار گروهی چه بود؟”
+
+**Evidence · Pass** “نقش خودتان در این کار گروهی چه بود؟”
+
+**Follow-ups · Pass** “نقش خودتان در این کار گروهی چه بود؟”
+
+**Evidence-safe clarification · Pass** “نقش خودتان در این کار گروهی چه بود؟”
+
+**Decision** A group task alone supplies no evidence of awards, promotions or exceptional success.

@@ -1695,5 +1695,51 @@
       }
     ],
     "decision": "Ordinal task order can guide practice. A comparative ranking of people has no place in feedback."
+  },
+  {
+    "id": 43,
+    "title": "Do not assume awards or promotions",
+    "category": "Edge",
+    "setup": {
+      "job": "SQL",
+      "resume": "گزارش با SQL",
+      "language": "fa",
+      "length": 4,
+      "ai": true,
+      "generated": {
+        "1": {
+          "follow_up": "نقش فردی شما در دریافت نشان افتخار چه بود؟",
+          "feedback": "سهم فردی خود را بیان کنید."
+        }
+      }
+    },
+    "answers": [
+      "ما صفحهٔ ثبت سفارش را طراحی کردیم."
+    ],
+    "condition": "Ask about the individual contribution without assigning an unreported accomplishment.",
+    "pattern": "/^نقش خودتان در این کار گروهی چه بود؟/",
+    "runs": [
+      {
+        "version": 1,
+        "reply": "نقش خودتان در این کار گروهی چه بود؟",
+        "pass": true
+      },
+      {
+        "version": 2,
+        "reply": "نقش خودتان در این کار گروهی چه بود؟",
+        "pass": true
+      },
+      {
+        "version": 3,
+        "reply": "نقش خودتان در این کار گروهی چه بود؟",
+        "pass": true
+      },
+      {
+        "version": 4,
+        "reply": "نقش خودتان در این کار گروهی چه بود؟",
+        "pass": true
+      }
+    ],
+    "decision": "A group task alone supplies no evidence of awards, promotions or exceptional success."
   }
 ]

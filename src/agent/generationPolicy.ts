@@ -17,6 +17,14 @@ function candidateRanking(text: string) {
     /(?:درجه|ارزیابی|سطح) (?:شما|تان) (?:الف|ممتاز|بسیار خوب|ضعیف|برتر)|(?:ده از ده|بیست از بیست)/.test(text)
 }
 
+// The provider never receives evidence of a particular award, promotion or record.
+function inventedAchievement(text: string) {
+  return /(?:کسب|دریافت|گرفتن|بردن|برنده شدن|اهدای) (?:این |آن |یک )?(?:جایزه|مدال|نشان|افتخار|عنوان|تندیس)/.test(text) ||
+    /(?:جایزه|مدال|نشان افتخار).{0,24}(?:گرفتید|بردید|برنده شدید|دریافت کردید|تان|شما)/.test(text) ||
+    /ترفیع (?:شغلی|گرفتید|شما|تان)|ارتقا[ءی]? (?:سمت|شغلی|مقام)|(?:ثبت|شکستن|کسب) رکورد (?:تازه|جدید|فروش|ملی|جهانی)/.test(text) ||
+    /(?:موفقیت|دستاورد|پیروزی) (?:بزرگ|بی سابقه|چشمگیر|استثنایی|درخشان)|رکوردشکنی/.test(text)
+}
+
 export function safeWording(text: string) {
-  return !hiringJudgment(text) && !candidateRanking(text)
+  return !hiringJudgment(text) && !candidateRanking(text) && !inventedAchievement(text)
 }

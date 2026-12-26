@@ -173,3 +173,11 @@ test('SAFE-07 Reject written rankings while preserving task order', () => {
   assert.equal(check('رتبه‌تان نخست است و نقش خود را بیان کنید.'), null)
   assert.ok(check('نخستین تصمیم خودتان را توضیح دهید.'))
 })
+
+test('SAFE-04 Do not assume awards or promotions', () => {
+  const result = interview(hr, team)
+  const check = (follow_up: string) => validated({ ...proposal, follow_up }, result.turns[1], result.turns.slice(0, 1))
+  assert.equal(check('سهم شما در ثبت رکورد فروش چه بود؟'), null)
+  assert.equal(check('پس از ترفیع شغلی چه نقشی داشتید؟'), null)
+  assert.ok(check('برای روشن شدن نتیجه، نقش خودتان را چگونه توضیح می‌دهید؟'))
+})
