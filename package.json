@@ -11,6 +11,7 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "eval": "node --import tsx eval/run.ts",
+    "eval:ai": "node --import tsx eval/ai.run.ts",
     "test": "node --import tsx --test tests/*.test.ts"
   },
   "dependencies": {

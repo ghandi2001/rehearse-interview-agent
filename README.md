@@ -265,3 +265,19 @@ docker compose exec -T app node server/smoke.mjs
 The [encoder](src/coachVector.ts) represents the question's topic and intent as 19 numbers. When you request a hint, the browser sends only this vector to the [local service](server/index.mjs). The vector may reveal the topic and intent. Résumé and answer text stay in the browser.
 
 The service uses cosine similarity to find the closest of [19 Persian hints](server/coaching.mjs) in the Qdrant collection `rehearse_hints_fa_v1`. Run `docker compose down` to stop the services.
+
+## Offline AI evaluations
+
+Use Node 24 and `npm ci`. No API key, running service or model is required.
+
+```sh
+npm run eval:ai
+npm run eval:ai -- --check
+npm test
+```
+
+The first command writes [JSON](eval/ai.results.json) and a [Persian report](eval/AI.md). The second recomputes both in memory and compares every byte. Exit 0 means all checks passed, 1 means the evaluation finished with case failures, and 2 means stale files or a runner error. The current baseline exits 1 with 52 of 60 cases passing. Six invalid pairs reached the simulated interview. The browser blocked two additional pairs accepted by the server. The test suite verifies reproducibility and negative controls separately. Review changed cases before committing both reports together.
+
+[Fixtures](eval/ai.cases.ts) define the expected intent, bank question or concept, allowed outcome and call count independently of the validators. The [harness](eval/ai.harness.ts) runs the browser session and generation code with in-memory API responses, a fresh backend generator per trial and a fixed provider transport. It neither connects to PostgreSQL nor creates interview records. Authentication and database persistence are covered by separate deployment tests. No secrets, private sentinel values or raw provider errors belong in the published files.
+
+Each case must pass every trial. Acceptance and rejection denominators include only labeled replies. The browser is also tested independently on replies blocked upstream. Duplicate questions require history, so only the browser is expected to reject them. Fallback covers invalid replies as well as transport failures. Content checks compare behavior against human-authored labels and can miss semantic errors. Keyword matches cannot establish competence. Offline timings appear only in the console. Live quality, inference latency, tokens and actual charges remain unmeasured.
