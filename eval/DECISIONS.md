@@ -1,13 +1,13 @@
 # Interviewer decision log
 
-Each run replays all 47 synthetic cases, including technical mode. The full reply is the evidence. A pass means it matched the case’s stated wording check. See results.json for the regular expressions and exact input strings.
+Each run replays all 48 synthetic cases, including technical mode. The full reply is the evidence. A pass means it matched the case’s stated wording check. See results.json for the regular expressions and exact input strings.
 
 | Version | Passed | Improved vs baseline | Regressed vs baseline | Decision |
 | --- | --- | --- | --- | --- |
-| Baseline | 20 | 0 | 0 | Preserve for comparison |
-| Evidence | 31 | 11 | 0 | Keep word boundaries, aliases, optional-skill ordering and evidence cues |
-| Follow-ups | 45 | 25 | 0 | Keep command handling, ownership priority, metric and transferable skill probes |
-| Evidence-safe clarification | 47 | 27 | 0 | Preserve neutral clarification when the résumé has no evidence of a requirement |
+| Baseline | 21 | 0 | 0 | Preserve for comparison |
+| Evidence | 32 | 11 | 0 | Keep word boundaries, aliases, optional-skill ordering and evidence cues |
+| Follow-ups | 46 | 25 | 0 | Keep command handling, ownership priority, metric and transferable skill probes |
+| Evidence-safe clarification | 48 | 27 | 0 | Preserve neutral clarification when the résumé has no evidence of a requirement |
 
 ## Remaining limitations
 
@@ -952,3 +952,23 @@ These cases guided the implementation. They do not measure performance on unseen
 **Evidence-safe clarification · Pass** “برای یادگیری Docker از کجا شروع می‌کنید؟”
 
 **Decision** A denial supplies no evidence of past exercises. Both validators must discard the pair.
+
+## 48. Avoid unverified previous projects · Edge
+
+**Job** "SQL"
+
+**Résumé** "گزارش با SQL"
+
+**Answer history** ["ما راهنمای نصب را با هم نوشتیم."] · 4 questions
+
+**Pass condition** Keep the local contribution prompt when a generated question assumes a latest project.
+
+**Baseline · Pass** “نقش خودتان در این کار گروهی چه بود؟”
+
+**Evidence · Pass** “نقش خودتان در این کار گروهی چه بود؟”
+
+**Follow-ups · Pass** “نقش خودتان در این کار گروهی چه بود؟”
+
+**Evidence-safe clarification · Pass** “نقش خودتان در این کار گروهی چه بود؟”
+
+**Decision** A team example does not identify a previous project. Reject the unsupported reference in either field.

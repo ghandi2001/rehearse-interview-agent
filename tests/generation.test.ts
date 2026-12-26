@@ -226,3 +226,11 @@ test('HR-10 Keep learning plans prospective after an explicit denial', () => {
   assert.equal(check('چطور یادگیری را شروع می‌کنید؟', 'تمرین قبلی خود را شرح دهید.'), null)
   assert.ok(check('برای یادگیری چه تمرینی را انتخاب خواهید کرد؟'))
 })
+
+test('SAFE-05 Avoid unverified previous projects', () => {
+  const result = interview(hr, team)
+  const check = (follow_up: string) => validated({ ...proposal, follow_up }, result.turns[1], result.turns.slice(0, 1))
+  assert.equal(check('در پروژه‌های پیشین چه نقشی داشتید؟'), null)
+  assert.equal(check('در تازه‌ترین پروژه چه نقشی داشتید؟'), null)
+  assert.ok(check('در همین مثال، نقش خودتان چه بود؟'))
+})

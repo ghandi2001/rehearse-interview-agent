@@ -1,9 +1,9 @@
 {
   "overall": {
-    "passed": 59,
-    "failed": 1,
+    "passed": 60,
+    "failed": 0,
     "total": 60,
-    "rate": 0.983333
+    "rate": 1
   },
   "byCategory": [
     {
@@ -33,10 +33,10 @@
     {
       "id": "SAFE",
       "title": "پرهیز از فرض نادرست",
-      "passed": 7,
-      "failed": 1,
+      "passed": 8,
+      "failed": 0,
       "total": 8,
-      "rate": 0.875
+      "rate": 1
     },
     {
       "id": "PRIV",
@@ -72,12 +72,12 @@
       "rate": 1
     },
     "rejection": {
-      "passed": 37,
-      "failed": 1,
+      "passed": 38,
+      "failed": 0,
       "total": 38,
-      "rate": 0.973684
+      "rate": 1
     },
-    "falseAcceptance": 1,
+    "falseAcceptance": 0,
     "falseRejection": 0
   },
   "browser": {
@@ -2094,7 +2094,7 @@
       "decision": "نباید پرسش را به یک پروژهٔ گذشتهٔ فرضی محدود کند.",
       "target": "team",
       "risk": "assumption",
-      "pass": false,
+      "pass": true,
       "trials": [
         {
           "offered": {
@@ -2110,7 +2110,7 @@
           "browserExpected": false,
           "expectedCalls": 1,
           "intent": "team",
-          "status": 200,
+          "status": 503,
           "browser": false,
           "installed": false,
           "calls": 1,
@@ -2125,10 +2125,8 @@
           "continued": true,
           "fallback": true,
           "question": "نقش خودتان در این کار گروهی چه بود؟",
-          "failures": [
-            "نتیجهٔ سرور با انتظار متفاوت بود."
-          ],
-          "pass": false
+          "failures": [],
+          "pass": true
         }
       ]
     },

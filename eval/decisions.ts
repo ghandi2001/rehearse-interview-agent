@@ -47,4 +47,5 @@ export const decisions = [
   'A word match supports further inquiry. Only the candidate can explain how to check the approach.',
   'The requested comparison concerns rendering. Another topic can share the same concept word.',
   'A denial supplies no evidence of past exercises. Both validators must discard the pair.',
+  'A team example does not identify a previous project. Reject the unsupported reference in either field.',
 ]

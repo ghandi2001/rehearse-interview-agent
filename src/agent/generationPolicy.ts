@@ -45,7 +45,14 @@ function assumesPastPractice(text: string) {
     /(?:یاد گرفته|آموخته|تمرین کرده|شروع کرده|انجام داده) اید/.test(text)
 }
 
+function assumesProjectHistory(text: string) {
+  return /(?:آخرین|تازه ترین|جدیدترین|نخستین|اولین) پروژه/.test(text) ||
+    /پروژه(?: ها)?(?:ی| ی)? (?:قبل|اخیر|پیشین|گذشته|شما|تان)|پروژه(?: ها)?تان/.test(text) ||
+    /(?:محل کار|شغل|سمت|محیط کار)(?:ی| ی)? (?:قبلی|سابق|گذشته|پیشین)/.test(text)
+}
+
 export function safeWording(text: string, intent?: string) {
+  if (assumesProjectHistory(text)) return false
   if (intent === 'gap' && assumesPastPractice(text)) return false
   if (intent === 'technical' && correctnessVerdict(text)) return false
   if (intent === 'obstacle' && assumedRemedy(text)) return false

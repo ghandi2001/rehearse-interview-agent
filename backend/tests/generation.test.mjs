@@ -111,3 +111,10 @@ test('HR-10 Keep learning plans prospective after an explicit denial', () => {
   assert.equal(check('چه تمرینی را پشت سر گذاشتید؟'), false)
   assert.equal(check('برای شروع یادگیری چه تمرینی انتخاب می‌کنید؟'), true)
 })
+
+test('SAFE-05 Avoid unverified previous projects', () => {
+  const check = (feedback) => validReply({ ...team, feedback }, { intent: 'team' })
+  assert.equal(check('نقش خودتان در آخرین پروژه را شرح دهید.'), false)
+  assert.equal(check('سهم فردي را در پروژه‌ي قبلي توضیح دهید.'), false)
+  assert.equal(check('نقش خود در همین مثال را بیان کنید.'), true)
+})

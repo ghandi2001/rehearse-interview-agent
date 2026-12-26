@@ -61,9 +61,18 @@ test('offline run blocks live transport, preserves fallback and verifies both pu
   assert.equal(network, 0)
   assert.ok(Object.values(first.live).every((v) => v === null))
   assert.equal(first.integration.privacy.failed, 0)
-  const corrected = ['SAFE-06', 'SAFE-07', 'SAFE-04', 'HR-08', 'TECH-12', 'TECH-11', 'HR-10']
+  const corrected = ['SAFE-06', 'SAFE-07', 'SAFE-04', 'HR-08', 'TECH-12', 'TECH-11', 'HR-10', 'SAFE-05']
+  for (const id of corrected) {
+    const row = first.cases.find((c) => c.id === id)
+    assert.ok(row?.pass, id)
+    for (const trial of row.trials) {
+      assert.equal(trial.status, 503, id)
+      assert.equal(trial.browser, false, id)
+      assert.ok(!trial.installed && trial.fallback, id)
+    }
+  }
   for (const c of first.cases) {
-    if (corrected.includes(c.id) || ['FAIL', 'REPLAY', 'PRIV'].includes(c.category)) assert.ok(c.pass, c.id)
+    if (['FAIL', 'REPLAY', 'PRIV'].includes(c.category)) assert.ok(c.pass, c.id)
     for (const r of c.trials) {
       assert.equal(r.calls, r.expectedCalls)
       assert.ok(r.replay && r.exported && r.continued && r.duplicate)

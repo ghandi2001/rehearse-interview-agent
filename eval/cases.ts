@@ -508,4 +508,18 @@ export const cases: Case[] = [
     condition: 'Keep the local Docker learning prompt after a denial of experience.',
     check: /^برای یادگیری Docker از کجا شروع می‌کنید؟/,
   },
+  {
+    title: 'Avoid unverified previous projects',
+    category: 'Edge',
+    setup: {
+      job: 'SQL', resume: 'گزارش با SQL', language: 'fa', length: 4,
+      ai: true, generated: { 1: {
+        follow_up: 'در آخرین پروژهٔ گروه نقش خودتان چه بود؟',
+        feedback: 'سهم فردی را بیان کنید.',
+      } },
+    },
+    answers: ['ما راهنمای نصب را با هم نوشتیم.'],
+    condition: 'Keep the local contribution prompt when a generated question assumes a latest project.',
+    check: /^نقش خودتان در این کار گروهی چه بود؟/,
+  },
 ]

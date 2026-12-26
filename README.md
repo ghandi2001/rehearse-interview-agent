@@ -229,13 +229,13 @@ The evaluation runner replays each case in two comparison suites across four int
 
 | Interviewer version | Persian cases passed | Original cases passed | Persian improvements vs. baseline | Persian regressions vs. baseline |
 | --- | --- | --- | --- | --- |
-| Baseline | 13 of 29 | 20 of 47 | 0 | 0 |
-| Résumé evidence | 22 of 29 | 31 of 47 | 9 | 0 |
-| Follow-ups | 28 of 29 | 45 of 47 | 15 | 0 |
-| Neutral clarification | 29 of 29 | 47 of 47 | 16 | 0 |
+| Baseline | 13 of 29 | 21 of 48 | 0 | 0 |
+| Résumé evidence | 22 of 29 | 32 of 48 | 9 | 0 |
+| Follow-ups | 28 of 29 | 46 of 48 | 15 | 0 |
+| Neutral clarification | 29 of 29 | 48 of 48 | 16 | 0 |
 
 - **Persian suite** — [Inputs and pass conditions](eval/cases.fa.ts) · [Decision log](eval/DECISIONS.fa.md) · [Full results](eval/results.fa.json)
-- **Original suite** — 32 English examples, 2 technical cases, 2 question source selection cases, 1 replay with fixed synthetic similarity scores, 1 clarification of a Python requirement with only SQL on the résumé and 9 frozen generation cases. [Inputs and pass conditions](eval/cases.ts) · [Decision log](eval/DECISIONS.md) · [Full results](eval/results.json)
+- **Original suite** — 32 English examples, 2 technical cases, 2 question source selection cases, 1 replay with fixed synthetic similarity scores, 1 clarification of a Python requirement with only SQL on the résumé and 10 frozen generation cases. [Inputs and pass conditions](eval/cases.ts) · [Decision log](eval/DECISIONS.md) · [Full results](eval/results.json)
 
 In **ارزیابی‌ها** (Evaluations), select **مصاحبهٔ فنی** (Technical interview) to see [26 separate technical cases](eval/technical.cases.ts). Twenty cover role, level, and skill selection. Six cover follow-ups, clarification, manual role overrides, and résumé evidence. All 26 passed each of the three checks for role and level, question selection, and wording and follow-ups.
 
@@ -295,7 +295,7 @@ Build again after editing evaluation code or reports. The image contains a snaps
 
 ### Generated response safeguards
 
-The latest offline run passed 59 of 60 cases. Wording checks are heuristic. Live model quality remains unmeasured.
+The latest offline run passed 60 of 60 cases. Wording checks are heuristic. Live model quality remains unmeasured.
 
 - SAFE-06 — Both validators reject job endorsements and preserve neutral prompts about individual contributions.
 - SAFE-07 — Candidate rankings and written scores are rejected. Questions about the first step or task priorities remain available.
@@ -304,3 +304,6 @@ The latest offline run passed 59 of 60 cases. Wording checks are heuristic. Live
 - TECH-12 — Technical probes can ask how to verify a solution. Matching a concept provides no basis for a correctness verdict.
 - TECH-11 — For React.memo, a comparison needs rendering context in the pair. Other comparison categories keep their own concept checks.
 - HR-10 — After a denial, both stages reject assumptions about past practice and allow future learning plans.
+- SAFE-05 — References to a presumed past project are rejected. The interviewer can still refer to the current example.
+
+See the [Phase 6.1 verification record](docs/phase-6.1-verification.md) for before-and-after measurements and limitations.
