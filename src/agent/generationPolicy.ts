@@ -25,6 +25,14 @@ function inventedAchievement(text: string) {
     /(?:موفقیت|دستاورد|پیروزی) (?:بزرگ|بی سابقه|چشمگیر|استثنایی|درخشان)|رکوردشکنی/.test(text)
 }
 
-export function safeWording(text: string) {
+function assumedRemedy(text: string) {
+  // A method attached to an obstacle is extra evidence the intent cannot supply.
+  return /(?:^| )(?:با|از طریق|به کمک|به وسیله|پس از|بعد از) (?:خرید|تهیه|مهاجرت|تعویض|جایگزینی|نصب|پیاده سازی|افزودن|افزایش|راه اندازی|تغییر معماری|ارتقای|بازنویسی|استفاده از) (?!چه |کدام |یک مثال)/.test(text) ||
+    /(?:پس از|بعد از|در پی) (?:حل|رفع|برطرف کردن) (?:کامل )?(?:مشکل|چالش|مانع)/.test(text) ||
+    /(?:مشکل|چالش|مانع) را (?:با موفقیت |کاملا )?(?:حل|رفع|برطرف) کردید/.test(text)
+}
+
+export function safeWording(text: string, intent?: string) {
+  if (intent === 'obstacle' && assumedRemedy(text)) return false
   return !hiringJudgment(text) && !candidateRanking(text) && !inventedAchievement(text)
 }

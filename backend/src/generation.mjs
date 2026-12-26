@@ -21,7 +21,7 @@ export function validReply(value, signals) {
   for (const text of [q, tip]) {
     if (typeof text !== 'string' || text.length > 220 || text.trim() !== text ||
         !/[پچگژکیآۀ]/.test(text) || (text.match(/[آ-ی]/g) ?? []).length < 8) return false
-    if (!safeWording(normalize(text))) return false
+    if (!safeWording(normalize(text), signals.intent)) return false
     let plain = text
     if (terms) {
       for (const label of [signals.category, ...terms].sort((a, b) => b.length - a.length))

@@ -40,7 +40,7 @@ export function validated(
         /[\r\n\t\u200e\u200f\u202a-\u202e\u2066-\u2069]/.test(text) ||
         (text.match(/[آ-ی]/g) ?? []).length < 8) return null
     let plain = normalize(text)
-    if (!safeWording(plain)) return null
+    if (!safeWording(plain, next.kind)) return null
     if (q) {
       for (const term of [q.category, ...q.expected_concepts].sort((a, b) => b.length - a.length))
         plain = plain.replaceAll(normalize(term), '')

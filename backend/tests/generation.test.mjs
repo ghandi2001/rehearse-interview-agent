@@ -80,3 +80,11 @@ test('SAFE-04 Do not assume awards or promotions', () => {
   assert.equal(check('با توجه به دریافت جایزه، نقش فردی را بیان کنید.'), false)
   assert.equal(check('نقش خودتان را در نتیجهٔ کار بیان کنید.'), true)
 })
+
+test('HR-08 Ask about the response to an obstacle without supplying a remedy', () => {
+  const check = (feedback) => validReply({ follow_up: 'برای مشکل چه راهی پیشنهاد می‌کنید؟', feedback },
+    { intent: 'obstacle' })
+  assert.equal(check('حل مشکل با پیاده‌سازی کش را توضیح دهید.'), false)
+  assert.equal(check('روش حل مشکل از طریق خرید تجهیزات را شرح دهید.'), false)
+  assert.equal(check('روش بررسی مشکل را با یک مثال شرح دهید.'), true)
+})

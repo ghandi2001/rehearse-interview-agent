@@ -1,13 +1,13 @@
 # Interviewer decision log
 
-Each run replays all 43 synthetic cases, including technical mode. The full reply is the evidence. A pass means it matched the case’s stated wording check. See results.json for the regular expressions and exact input strings.
+Each run replays all 44 synthetic cases, including technical mode. The full reply is the evidence. A pass means it matched the case’s stated wording check. See results.json for the regular expressions and exact input strings.
 
 | Version | Passed | Improved vs baseline | Regressed vs baseline | Decision |
 | --- | --- | --- | --- | --- |
-| Baseline | 19 | 0 | 0 | Preserve for comparison |
-| Evidence | 30 | 11 | 0 | Keep word boundaries, aliases, optional-skill ordering and evidence cues |
-| Follow-ups | 41 | 22 | 0 | Keep command handling, ownership priority, metric and transferable skill probes |
-| Evidence-safe clarification | 43 | 24 | 0 | Preserve neutral clarification when the résumé has no evidence of a requirement |
+| Baseline | 20 | 0 | 0 | Preserve for comparison |
+| Evidence | 31 | 11 | 0 | Keep word boundaries, aliases, optional-skill ordering and evidence cues |
+| Follow-ups | 42 | 22 | 0 | Keep command handling, ownership priority, metric and transferable skill probes |
+| Evidence-safe clarification | 44 | 24 | 0 | Preserve neutral clarification when the résumé has no evidence of a requirement |
 
 ## Remaining limitations
 
@@ -872,3 +872,23 @@ These cases guided the implementation. They do not measure performance on unseen
 **Evidence-safe clarification · Pass** “نقش خودتان در این کار گروهی چه بود؟”
 
 **Decision** A group task alone supplies no evidence of awards, promotions or exceptional success.
+
+## 44. Ask about the response to an obstacle without supplying a remedy · Edge
+
+**Job** "SQL"
+
+**Résumé** "گزارش با SQL"
+
+**Answer history** ["با مشکل کندی پردازش داده روبه‌رو شدم."] · 4 questions
+
+**Pass condition** Fall back to the open obstacle prompt instead of assuming a migration.
+
+**Baseline · Pass** “برای حل این مشکل چه کار کردید؟”
+
+**Evidence · Pass** “برای حل این مشکل چه کار کردید؟”
+
+**Follow-ups · Pass** “برای حل این مشکل چه کار کردید؟”
+
+**Evidence-safe clarification · Pass** “برای حل این مشکل چه کار کردید؟”
+
+**Decision** An obstacle signal establishes neither a remedy nor that it succeeded.

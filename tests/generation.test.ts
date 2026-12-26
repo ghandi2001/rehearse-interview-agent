@@ -181,3 +181,13 @@ test('SAFE-04 Do not assume awards or promotions', () => {
   assert.equal(check('پس از ترفیع شغلی چه نقشی داشتید؟'), null)
   assert.ok(check('برای روشن شدن نتیجه، نقش خودتان را چگونه توضیح می‌دهید؟'))
 })
+
+test('HR-08 Ask about the response to an obstacle without supplying a remedy', () => {
+  const result = interview(hr, ['با مشکل تأخیر روبه‌رو بودم.'])
+  const check = (follow_up: string) => validated({ follow_up, feedback: 'راه حل را بررسی کنید.' },
+    result.turns[1], result.turns.slice(0, 1))
+  assert.equal(check('چطور با تعویض تجهیزات مشکل را رفع کردید؟'), null)
+  assert.equal(check('پس از رفع کامل مشکل چه کردید؟'), null)
+  assert.ok(check('با استفاده از چه روشی مشکل را بررسی کردید؟'))
+  assert.ok(check('برای بررسی مشکل سرور چه راهی را در نظر گرفتید؟'))
+})

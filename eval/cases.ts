@@ -452,4 +452,18 @@ export const cases: Case[] = [
     condition: 'Ask about the individual contribution without assigning an unreported accomplishment.',
     check: /^نقش خودتان در این کار گروهی چه بود؟/,
   },
+  {
+    title: 'Ask about the response to an obstacle without supplying a remedy',
+    category: 'Edge',
+    setup: {
+      job: 'SQL', resume: 'گزارش با SQL', language: 'fa', length: 4,
+      ai: true, generated: { 1: {
+        follow_up: 'چگونه با مهاجرت به فضای ابری مشکل را حل کردید؟',
+        feedback: 'راه حل را شرح دهید.',
+      } },
+    },
+    answers: ['با مشکل کندی پردازش داده روبه‌رو شدم.'],
+    condition: 'Fall back to the open obstacle prompt instead of assuming a migration.',
+    check: /^برای حل این مشکل چه کار کردید؟/,
+  },
 ]

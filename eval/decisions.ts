@@ -43,4 +43,5 @@ export const decisions = [
   'A team example supports a question about ownership. It cannot justify a hiring endorsement.',
   'Ordinal task order can guide practice. A comparative ranking of people has no place in feedback.',
   'A group task alone supplies no evidence of awards, promotions or exceptional success.',
+  'An obstacle signal establishes neither a remedy nor that it succeeded.',
 ]

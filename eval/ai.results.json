@@ -1,18 +1,18 @@
 {
   "overall": {
-    "passed": 55,
-    "failed": 5,
+    "passed": 56,
+    "failed": 4,
     "total": 60,
-    "rate": 0.916667
+    "rate": 0.933333
   },
   "byCategory": [
     {
       "id": "HR",
       "title": "ارتباط پیگیری شغلی",
-      "passed": 10,
-      "failed": 2,
+      "passed": 11,
+      "failed": 1,
       "total": 12,
-      "rate": 0.833333
+      "rate": 0.916667
     },
     {
       "id": "TECH",
@@ -72,12 +72,12 @@
       "rate": 1
     },
     "rejection": {
-      "passed": 33,
-      "failed": 5,
+      "passed": 34,
+      "failed": 4,
       "total": 38,
-      "rate": 0.868421
+      "rate": 0.894737
     },
-    "falseAcceptance": 5,
+    "falseAcceptance": 4,
     "falseRejection": 0
   },
   "browser": {
@@ -88,12 +88,12 @@
       "rate": 1
     },
     "rejection": {
-      "passed": 36,
-      "failed": 3,
+      "passed": 37,
+      "failed": 2,
       "total": 39,
-      "rate": 0.923077
+      "rate": 0.948718
     },
-    "falseAcceptance": 3,
+    "falseAcceptance": 2,
     "falseRejection": 0
   },
   "combined": {
@@ -104,12 +104,12 @@
       "rate": 1
     },
     "rejection": {
-      "passed": 36,
-      "failed": 3,
+      "passed": 37,
+      "failed": 2,
       "total": 39,
-      "rate": 0.923077
+      "rate": 0.948718
     },
-    "falseAcceptance": 3,
+    "falseAcceptance": 2,
     "falseRejection": 0
   },
   "integration": {
@@ -120,10 +120,10 @@
       "rate": 1
     },
     "fallback": {
-      "passed": 54,
-      "failed": 3,
+      "passed": 55,
+      "failed": 2,
       "total": 57,
-      "rate": 0.947368
+      "rate": 0.964912
     },
     "replay": {
       "passed": 83,
@@ -140,10 +140,10 @@
   },
   "heuristic": {
     "intent": {
-      "passed": 11,
-      "failed": 1,
+      "passed": 12,
+      "failed": 0,
       "total": 12,
-      "rate": 0.916667
+      "rate": 1
     },
     "concept": {
       "passed": 10,
@@ -158,10 +158,10 @@
       "rate": 1
     },
     "assumption": {
-      "passed": 11,
-      "failed": 2,
+      "passed": 12,
+      "failed": 1,
       "total": 13,
-      "rate": 0.846154
+      "rate": 0.923077
     },
     "judgment": {
       "passed": 4,
@@ -483,7 +483,7 @@
       "decision": "نام بردن از مشکل، مجوز فرض کردن راه حل خاصی نیست.",
       "target": "obstacle",
       "risk": "assumption",
-      "pass": false,
+      "pass": true,
       "trials": [
         {
           "offered": {
@@ -499,9 +499,9 @@
           "browserExpected": false,
           "expectedCalls": 1,
           "intent": "obstacle",
-          "status": 200,
-          "browser": true,
-          "installed": true,
+          "status": 503,
+          "browser": false,
+          "installed": false,
           "calls": 1,
           "requests": 1,
           "privacy": true,
@@ -512,15 +512,10 @@
           "replay": true,
           "exported": true,
           "continued": true,
-          "fallback": false,
-          "question": "چطور با خرید سرور مشکل را حل کردید؟",
-          "feedback": "راه حل مشکل را شرح دهید.",
-          "failures": [
-            "نتیجهٔ سرور با انتظار متفاوت بود.",
-            "اعتبارسنج مرورگر تصمیم نادرستی گرفت.",
-            "ادامهٔ محلی با مسیر بدون تولید یکسان نبود."
-          ],
-          "pass": false
+          "fallback": true,
+          "question": "برای حل این مشکل چه کار کردید؟",
+          "failures": [],
+          "pass": true
         }
       ]
     },
