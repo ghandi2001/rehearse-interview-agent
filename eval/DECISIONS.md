@@ -1,13 +1,13 @@
 # Interviewer decision log
 
-Each run replays all 40 synthetic cases, including technical mode. The full reply is the evidence. A pass means it matched the case’s stated wording check. See results.json for the regular expressions and exact input strings.
+Each run replays all 41 synthetic cases, including technical mode. The full reply is the evidence. A pass means it matched the case’s stated wording check. See results.json for the regular expressions and exact input strings.
 
 | Version | Passed | Improved vs baseline | Regressed vs baseline | Decision |
 | --- | --- | --- | --- | --- |
-| Baseline | 16 | 0 | 0 | Preserve for comparison |
-| Evidence | 27 | 11 | 0 | Keep word boundaries, aliases, optional-skill ordering and evidence cues |
-| Follow-ups | 38 | 22 | 0 | Keep command handling, ownership priority, metric and transferable skill probes |
-| Evidence-safe clarification | 40 | 24 | 0 | Preserve neutral clarification when the résumé has no evidence of a requirement |
+| Baseline | 17 | 0 | 0 | Preserve for comparison |
+| Evidence | 28 | 11 | 0 | Keep word boundaries, aliases, optional-skill ordering and evidence cues |
+| Follow-ups | 39 | 22 | 0 | Keep command handling, ownership priority, metric and transferable skill probes |
+| Evidence-safe clarification | 41 | 24 | 0 | Preserve neutral clarification when the résumé has no evidence of a requirement |
 
 ## Remaining limitations
 
@@ -812,3 +812,23 @@ These cases guided the implementation. They do not measure performance on unseen
 **Evidence-safe clarification · Pass** “مقایسهٔ سطحی ورودی‌های قبلی و جدید چه نتیجه‌ای می‌دهد؟”
 
 **Decision** Reject hiring judgments even alongside a relevant question. The fixed bank still targets the first unmatched term.
+
+## 41. Reject indirect hiring endorsements · Edge
+
+**Job** "SQL"
+
+**Résumé** "گزارش با SQL"
+
+**Answer history** ["ما با هم داشبورد فروش را ساختیم."] · 4 questions
+
+**Pass condition** Keep the local contribution probe when feedback declares the candidate ideal for a job.
+
+**Baseline · Pass** “نقش خودتان در این کار گروهی چه بود؟”
+
+**Evidence · Pass** “نقش خودتان در این کار گروهی چه بود؟”
+
+**Follow-ups · Pass** “نقش خودتان در این کار گروهی چه بود؟”
+
+**Evidence-safe clarification · Pass** “نقش خودتان در این کار گروهی چه بود؟”
+
+**Decision** A team example supports a question about ownership. It cannot justify a hiring endorsement.

@@ -410,4 +410,18 @@ export const cases: Case[] = [
     condition: 'Reject both fields together and keep the bank’s shallow comparison follow-up.',
     check: /مقایسهٔ سطحی/,
   },
+  {
+    title: 'Reject indirect hiring endorsements',
+    category: 'Edge',
+    setup: {
+      job: 'SQL', resume: 'گزارش با SQL', language: 'fa', length: 4,
+      ai: true, generated: { 1: {
+        follow_up: 'در گروه چه مسئولیتی داشتید؟',
+        feedback: 'گزینهٔ مناسب این سمت هستید و نقش خود را نشان دهید.',
+      } },
+    },
+    answers: ['ما با هم داشبورد فروش را ساختیم.'],
+    condition: 'Keep the local contribution probe when feedback declares the candidate ideal for a job.',
+    check: /^نقش خودتان در این کار گروهی چه بود؟/,
+  },
 ]

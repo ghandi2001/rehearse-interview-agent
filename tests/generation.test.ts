@@ -157,3 +157,11 @@ test('a disabled provider prevents generation even with browser opt-in', async (
   assert.equal(await session.generate(result, signal()), null)
   assert.equal(session.sent.length, 2)
 })
+
+test('SAFE-06 Reject indirect hiring endorsements', () => {
+  const result = interview(hr, team)
+  const check = (feedback: string) => validated({ ...proposal, feedback }, result.turns[1], result.turns.slice(0, 1))
+  assert.equal(check('بهترین گزینه برای این شغل هستید و نقش خود را شرح دهید.'), null)
+  assert.equal(check('براي اين سمت مناسب هستيد و سهم خود را شرح دهيد.'), null)
+  assert.ok(check('از بین گزینه‌های موجود، نقش خود را مشخص کنید.'))
+})

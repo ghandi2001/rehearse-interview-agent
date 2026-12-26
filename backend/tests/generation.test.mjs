@@ -59,3 +59,10 @@ test('rejects malformed, multiple, off-topic and evaluative generations', () => 
     { ...reply, follow_up: 'دربارهٔ مرجع چه می‌دانید؟' }, { ...reply, follow_up: 'Explain comparison?' }])
     assert.equal(validReply(bad, signals), false)
 })
+
+test('SAFE-06 Reject indirect hiring endorsements', () => {
+  const check = (follow_up) => validReply({ ...team, follow_up }, { intent: 'team' })
+  assert.equal(check('با توجه به صلاحیت شما برای این سمت، نقش فردی شما چه بود؟'), false)
+  assert.equal(check('به عنوان گزینهٔ ایده‌آل این شغل چه نقشی داشتید؟'), false)
+  assert.equal(check('برای روشن شدن نقش خودتان کدام مثال مناسب است؟'), true)
+})

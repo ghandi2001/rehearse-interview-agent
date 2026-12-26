@@ -1,3 +1,5 @@
+import { safeWording } from '../../src/agent/generationPolicy.ts'
+import { normalize } from '../../src/lib/persian.ts'
 import bank from '../../src/data/questions.json' with { type: 'json' }
 import { configured, generate } from './openaiInterviewer.mjs'
 
@@ -19,13 +21,14 @@ export function validReply(value, signals) {
   for (const text of [q, tip]) {
     if (typeof text !== 'string' || text.length > 220 || text.trim() !== text ||
         !/[پچگژکیآۀ]/.test(text) || (text.match(/[آ-ی]/g) ?? []).length < 8) return false
+    if (!safeWording(normalize(text))) return false
     let plain = text
     if (terms) {
       for (const label of [signals.category, ...terms].sort((a, b) => b.length - a.length))
         plain = plain.replaceAll(label, '')
     }
     if (/[a-z0-9۰-۹٠-٩%٪<>\[\]{}\x00-\x1f\u202a-\u202e\u2066-\u2069]/i.test(plain) ||
-        /استخدام|امتیاز|نمره|قبول|رد شد|شایست|رزومه|سابقه|حقوق|شرکت|تسلط دارید|مهارت دارید|تجربه دارید|تجربه‌تان|پروژهٔ قبلی|پروژهٔ اخیر|انجام داده‌اید|موفق بوده|عالی|اشتباه است|پاسخ شما/.test(text))
+        /امتیاز|نمره|قبول|رد شد|رزومه|سابقه|حقوق|شرکت|تسلط دارید|مهارت دارید|تجربه دارید|تجربه‌تان|پروژهٔ قبلی|پروژهٔ اخیر|انجام داده‌اید|موفق بوده|عالی|اشتباه است|پاسخ شما/.test(text))
       return false
   }
   if (!/^[^؟?!؛]+؟$/.test(q) ||

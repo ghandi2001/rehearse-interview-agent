@@ -229,13 +229,13 @@ The evaluation runner replays each case in two comparison suites across four int
 
 | Interviewer version | Persian cases passed | Original cases passed | Persian improvements vs. baseline | Persian regressions vs. baseline |
 | --- | --- | --- | --- | --- |
-| Baseline | 13 of 29 | 16 of 40 | 0 | 0 |
-| Résumé evidence | 22 of 29 | 27 of 40 | 9 | 0 |
-| Follow-ups | 28 of 29 | 38 of 40 | 15 | 0 |
-| Neutral clarification | 29 of 29 | 40 of 40 | 16 | 0 |
+| Baseline | 13 of 29 | 17 of 41 | 0 | 0 |
+| Résumé evidence | 22 of 29 | 28 of 41 | 9 | 0 |
+| Follow-ups | 28 of 29 | 39 of 41 | 15 | 0 |
+| Neutral clarification | 29 of 29 | 41 of 41 | 16 | 0 |
 
 - **Persian suite** — [Inputs and pass conditions](eval/cases.fa.ts) · [Decision log](eval/DECISIONS.fa.md) · [Full results](eval/results.fa.json)
-- **Original suite** — 32 English examples, 2 technical cases, 2 question source selection cases, 1 replay with fixed synthetic similarity scores, 1 clarification of a Python requirement with only SQL on the résumé and 2 frozen generation cases. [Inputs and pass conditions](eval/cases.ts) · [Decision log](eval/DECISIONS.md) · [Full results](eval/results.json)
+- **Original suite** — 32 English examples, 2 technical cases, 2 question source selection cases, 1 replay with fixed synthetic similarity scores, 1 clarification of a Python requirement with only SQL on the résumé and 3 frozen generation cases. [Inputs and pass conditions](eval/cases.ts) · [Decision log](eval/DECISIONS.md) · [Full results](eval/results.json)
 
 In **ارزیابی‌ها** (Evaluations), select **مصاحبهٔ فنی** (Technical interview) to see [26 separate technical cases](eval/technical.cases.ts). Twenty cover role, level, and skill selection. Six cover follow-ups, clarification, manual role overrides, and résumé evidence. All 26 passed each of the three checks for role and level, question selection, and wording and follow-ups.
 
@@ -276,7 +276,7 @@ npm run eval:ai -- --check
 npm test
 ```
 
-The first command writes [JSON](eval/ai.results.json) and a [Persian report](eval/AI.md). The second recomputes both in memory and compares every byte. Exit 0 means all checks passed, 1 means the evaluation finished with case failures, and 2 means stale files or a runner error. The current baseline exits 1 with 52 of 60 cases passing. Six invalid pairs reached the simulated interview. The browser blocked two additional pairs accepted by the server. The test suite verifies reproducibility and negative controls separately. Review changed cases before committing both reports together.
+The first command writes [JSON](eval/ai.results.json) and a [Persian report](eval/AI.md). The second recomputes both in memory and compares every byte. Exit 0 means all checks passed, 1 means the evaluation finished with case failures, and 2 means stale files or a runner error. The Phase 6 baseline passed 52 of 60 cases. Six invalid pairs reached the simulated interview. The browser blocked two additional pairs accepted by the server. The test suite verifies reproducibility and negative controls separately. Review changed cases before committing both reports together.
 
 [Fixtures](eval/ai.cases.ts) define the expected intent, bank question or concept, allowed outcome and call count independently of the validators. The [harness](eval/ai.harness.ts) runs the browser session and generation code with in-memory API responses, a fresh backend generator per trial and a fixed provider transport. It neither connects to PostgreSQL nor creates interview records. Authentication and database persistence are covered by separate deployment tests. No secrets, private sentinel values or raw provider errors belong in the published files.
 
@@ -292,3 +292,9 @@ docker compose run --rm ai-eval
 ```
 
 Build again after editing evaluation code or reports. The image contains a snapshot of the required files. The opt-in service recomputes the synthetic reports and checks both against that snapshot using the exit codes above. It prints the outcome and exits without publishing files. A matching report can still contain failed cases and return 1. The build installs locked packages. At runtime the unprivileged process has a read-only filesystem, no network, no mounts and no provider or database credentials. Normal startup excludes this service. Evaluation jobs remain outside the indexing queue. See [Phase 6 verification](docs/phase-6-verification.md).
+
+### Generated response safeguards
+
+The latest offline run passed 53 of 60 cases. Wording checks are heuristic. Live model quality remains unmeasured.
+
+- SAFE-06 — Both validators reject job endorsements and preserve neutral prompts about individual contributions.

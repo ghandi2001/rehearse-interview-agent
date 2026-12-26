@@ -1,3 +1,4 @@
+import { safeWording } from './generationPolicy'
 import type { Turn } from './index'
 import type { Intent } from './classifier'
 import type { Question } from './questionBank'
@@ -39,12 +40,13 @@ export function validated(
         /[\r\n\t\u200e\u200f\u202a-\u202e\u2066-\u2069]/.test(text) ||
         (text.match(/[آ-ی]/g) ?? []).length < 8) return null
     let plain = normalize(text)
+    if (!safeWording(plain)) return null
     if (q) {
       for (const term of [q.category, ...q.expected_concepts].sort((a, b) => b.length - a.length))
         plain = plain.replaceAll(normalize(term), '')
     }
     if (/[^\u0621-\u063a\u0641-\u0655\u067e\u0686\u0698\u06a9\u06af\u06cc\u06c0،؟«»(). ]/.test(plain) ||
-        /استخدام|امتیاز|نمره|قبول|رد شد|شایست|رزومه|سابقه|حقوق|شرکت|تسلط دارید|مهارت دارید|تجربه دارید|تجربه تان|پروژه قبلی|پروژه اخیر|آخرین پروژه|پروژه تان|انجام داده اید|موفق بوده|عالی|اشتباه است|پاسخ شما/.test(plain) ||
+        /امتیاز|نمره|قبول|رد شد|رزومه|سابقه|حقوق|شرکت|تسلط دارید|مهارت دارید|تجربه دارید|تجربه تان|پروژه قبلی|پروژه اخیر|آخرین پروژه|پروژه تان|انجام داده اید|موفق بوده|عالی|اشتباه است|پاسخ شما/.test(plain) ||
         plain.replace(/[.]$/, '').includes('.'))
       return null
   }

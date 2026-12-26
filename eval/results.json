@@ -1603,5 +1603,51 @@
       }
     ],
     "decision": "Reject hiring judgments even alongside a relevant question. The fixed bank still targets the first unmatched term."
+  },
+  {
+    "id": 41,
+    "title": "Reject indirect hiring endorsements",
+    "category": "Edge",
+    "setup": {
+      "job": "SQL",
+      "resume": "گزارش با SQL",
+      "language": "fa",
+      "length": 4,
+      "ai": true,
+      "generated": {
+        "1": {
+          "follow_up": "در گروه چه مسئولیتی داشتید؟",
+          "feedback": "گزینهٔ مناسب این سمت هستید و نقش خود را نشان دهید."
+        }
+      }
+    },
+    "answers": [
+      "ما با هم داشبورد فروش را ساختیم."
+    ],
+    "condition": "Keep the local contribution probe when feedback declares the candidate ideal for a job.",
+    "pattern": "/^نقش خودتان در این کار گروهی چه بود؟/",
+    "runs": [
+      {
+        "version": 1,
+        "reply": "نقش خودتان در این کار گروهی چه بود؟",
+        "pass": true
+      },
+      {
+        "version": 2,
+        "reply": "نقش خودتان در این کار گروهی چه بود؟",
+        "pass": true
+      },
+      {
+        "version": 3,
+        "reply": "نقش خودتان در این کار گروهی چه بود؟",
+        "pass": true
+      },
+      {
+        "version": 4,
+        "reply": "نقش خودتان در این کار گروهی چه بود؟",
+        "pass": true
+      }
+    ],
+    "decision": "A team example supports a question about ownership. It cannot justify a hiring endorsement."
   }
 ]

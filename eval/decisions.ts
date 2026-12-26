@@ -40,4 +40,5 @@ export const decisions = [
   'Clarification must preserve the absence of résumé evidence and ask about exposure without consuming a turn.',
   'Replay the validated question and suggestion from browser memory. The evaluator never contacts a model.',
   'Reject hiring judgments even alongside a relevant question. The fixed bank still targets the first unmatched term.',
+  'A team example supports a question about ownership. It cannot justify a hiring endorsement.',
 ]
